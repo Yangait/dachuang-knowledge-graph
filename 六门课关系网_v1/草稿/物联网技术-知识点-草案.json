@@ -1,0 +1,2011 @@
+{
+  "note": "物联网技术知识点草案：只含课程、模块与知识点节点，不含关系；确认后再合并进 data/knowledge-graph.json。",
+  "course": {
+    "id": "iot",
+    "label": "物联网技术",
+    "domain": "software",
+    "color_dark": "#e0a080",
+    "color_light": "#8a5a3f"
+  },
+  "sources": [
+    {
+      "id": "iot_atzori",
+      "title": "The Internet of Things: A Survey",
+      "url": "https://www.sciencedirect.com/science/article/pii/S1389128610001568",
+      "note": "物联网体系结构、感知、网络与应用。"
+    },
+    {
+      "id": "iot_mqtt",
+      "title": "MQTT Specification",
+      "url": "https://mqtt.org/",
+      "note": "发布/订阅、QoS 与物联网消息协议。"
+    },
+    {
+      "id": "iot_lorawan",
+      "title": "LoRaWAN Specification",
+      "url": "https://www.lorawan.com/",
+      "note": "LPWAN、LoRa 调制与网络架构。"
+    },
+    {
+      "id": "iot_aws",
+      "title": "AWS IoT Documentation",
+      "url": "https://docs.aws.amazon.com/iot/",
+      "note": "设备接入、影子、规则与云平台。"
+    },
+    {
+      "id": "iot_edge",
+      "title": "Edge Computing: Vision and Challenges",
+      "url": "https://ieeexplore.ieee.org/document/7488250",
+      "note": "边缘计算、卸载与云边协同。"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "iot.intro",
+      "label": "物联网概述与体系架构",
+      "kind": "module",
+      "course": "iot",
+      "parent": "course.iot",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.iot",
+      "label": "物联网",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.intro",
+      "origin": "refined",
+      "original_labels": [
+        "物联网"
+      ],
+      "aliases": [
+        "IoT"
+      ],
+      "source_refs": [
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.architecture",
+      "label": "物联网体系架构",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.intro",
+      "origin": "refined",
+      "original_labels": [
+        "四层架构"
+      ],
+      "aliases": [
+        "四层架构"
+      ],
+      "source_refs": [
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.perception_layer",
+      "label": "感知识别层",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.intro",
+      "origin": "refined",
+      "original_labels": [
+        "感知识别层"
+      ],
+      "aliases": [
+        "Perception"
+      ],
+      "source_refs": [
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.network_layer",
+      "label": "网络构建层",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.intro",
+      "origin": "refined",
+      "original_labels": [
+        "网络构建层"
+      ],
+      "aliases": [
+        "Network"
+      ],
+      "source_refs": [
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.platform_layer",
+      "label": "管理服务层",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.intro",
+      "origin": "refined",
+      "original_labels": [
+        "管理服务层"
+      ],
+      "aliases": [
+        "Platform"
+      ],
+      "source_refs": [
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.application_layer",
+      "label": "综合应用层",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.intro",
+      "origin": "refined",
+      "original_labels": [
+        "综合应用层"
+      ],
+      "aliases": [
+        "Application"
+      ],
+      "source_refs": [
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.characteristics",
+      "label": "物联网特点",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.intro",
+      "origin": "refined",
+      "original_labels": [
+        "智能化"
+      ],
+      "aliases": [
+        "泛在化",
+        "智能化"
+      ],
+      "source_refs": [
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.history",
+      "label": "发展历程",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.intro",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "1G-5G"
+      ],
+      "source_refs": [
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.cps",
+      "label": "信息物理系统",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.intro",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "CPS"
+      ],
+      "source_refs": [
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.applications",
+      "label": "物联网应用",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.intro",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.sensing",
+      "label": "感知识别与传感器",
+      "kind": "module",
+      "course": "iot",
+      "parent": "course.iot",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.sensor",
+      "label": "传感器",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.sensing",
+      "origin": "refined",
+      "original_labels": [
+        "传感器"
+      ],
+      "aliases": [
+        "Sensor"
+      ],
+      "source_refs": [
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.sensor_types",
+      "label": "传感器类型",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.sensing",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "温度",
+        "加速度"
+      ],
+      "source_refs": [
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.sampling",
+      "label": "物联网采样",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.sensing",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.adc",
+      "label": "物联网 ADC",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.sensing",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.signal_conditioning",
+      "label": "信号调理",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.sensing",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Signal Conditioning"
+      ],
+      "source_refs": [
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.mems",
+      "label": "MEMS",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.sensing",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "MEMS"
+      ],
+      "source_refs": [
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.acoustic_sensing",
+      "label": "声波感知",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.sensing",
+      "origin": "refined",
+      "original_labels": [
+        "声波感知"
+      ],
+      "aliases": [
+        "Acoustic Sensing"
+      ],
+      "source_refs": [
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.mmwave",
+      "label": "毫米波感知",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.sensing",
+      "origin": "refined",
+      "original_labels": [
+        "毫米波感知"
+      ],
+      "aliases": [
+        "mmWave"
+      ],
+      "source_refs": [
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.visible_light",
+      "label": "可见光感知",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.sensing",
+      "origin": "refined",
+      "original_labels": [
+        "LiFi"
+      ],
+      "aliases": [
+        "LiFi"
+      ],
+      "source_refs": [
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.camera",
+      "label": "视觉感知",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.sensing",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Camera"
+      ],
+      "source_refs": [
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.sensor_node",
+      "label": "传感节点",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.sensing",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Sensor Node"
+      ],
+      "source_refs": [
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.rfid_tech",
+      "label": "RFID 与自动识别",
+      "kind": "module",
+      "course": "iot",
+      "parent": "course.iot",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.rfid",
+      "label": "RFID",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.rfid_tech",
+      "origin": "refined",
+      "original_labels": [
+        "RFID"
+      ],
+      "aliases": [
+        "RFID"
+      ],
+      "source_refs": [
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.rfid_component",
+      "label": "RFID 组成",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.rfid_tech",
+      "origin": "refined",
+      "original_labels": [
+        "RFID的组成"
+      ],
+      "aliases": [
+        "标签",
+        "读写器"
+      ],
+      "source_refs": [
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.rfid_principle",
+      "label": "RFID 工作原理",
+      "kind": "detail",
+      "course": "iot",
+      "parent": "iot.rfid",
+      "origin": "refined",
+      "original_labels": [
+        "电感耦合",
+        "电磁耦合"
+      ],
+      "aliases": [
+        "电感耦合",
+        "电磁耦合"
+      ],
+      "source_refs": [
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.tag",
+      "label": "电子标签",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.rfid_tech",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Tag"
+      ],
+      "source_refs": [
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.reader",
+      "label": "读写器",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.rfid_tech",
+      "origin": "refined",
+      "original_labels": [
+        "阅读器"
+      ],
+      "aliases": [
+        "Reader"
+      ],
+      "source_refs": [
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.antenna",
+      "label": "天线",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.rfid_tech",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Antenna"
+      ],
+      "source_refs": [
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.epc",
+      "label": "EPC",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.rfid_tech",
+      "origin": "refined",
+      "original_labels": [
+        "EPC协议"
+      ],
+      "aliases": [
+        "EPC"
+      ],
+      "source_refs": [
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.nfc",
+      "label": "NFC",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.rfid_tech",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "NFC"
+      ],
+      "source_refs": [
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.barcode",
+      "label": "条码与二维码",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.rfid_tech",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Barcode"
+      ],
+      "source_refs": [
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.anti_collision",
+      "label": "防碰撞",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.rfid_tech",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Anti-collision"
+      ],
+      "source_refs": [
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.wsn_tech",
+      "label": "无线传感网 WSN",
+      "kind": "module",
+      "course": "iot",
+      "parent": "course.iot",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.wsn",
+      "label": "无线传感网",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.wsn_tech",
+      "origin": "refined",
+      "original_labels": [
+        "无线传感网"
+      ],
+      "aliases": [
+        "WSN"
+      ],
+      "source_refs": [
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.wsn_node",
+      "label": "WSN 节点",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.wsn_tech",
+      "origin": "refined",
+      "original_labels": [
+        "无线传感器节点的组成"
+      ],
+      "aliases": [
+        "Node"
+      ],
+      "source_refs": [
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.wsn_topology",
+      "label": "WSN 拓扑",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.wsn_tech",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Topology"
+      ],
+      "source_refs": [
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.mac",
+      "label": "WSN MAC 协议",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.wsn_tech",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.wsn_routing",
+      "label": "WSN 路由",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.wsn_tech",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Routing"
+      ],
+      "source_refs": [
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.data_collection",
+      "label": "数据收集",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.wsn_tech",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "CTP"
+      ],
+      "source_refs": [
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.time_sync",
+      "label": "时间同步",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.wsn_tech",
+      "origin": "refined",
+      "original_labels": [
+        "时间同步协议"
+      ],
+      "aliases": [
+        "Time Sync"
+      ],
+      "source_refs": [
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.localization",
+      "label": "物联网定位",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.wsn_tech",
+      "origin": "refined",
+      "original_labels": [
+        "定位"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.coverage",
+      "label": "覆盖",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.wsn_tech",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Coverage"
+      ],
+      "source_refs": [
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.wsn_os",
+      "label": "TinyOS",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.wsn_tech",
+      "origin": "refined",
+      "original_labels": [
+        "TinyOS"
+      ],
+      "aliases": [
+        "TinyOS"
+      ],
+      "source_refs": [
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.wireless",
+      "label": "短距离无线与组网",
+      "kind": "module",
+      "course": "iot",
+      "parent": "course.iot",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "iot_lorawan",
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.bluetooth",
+      "label": "蓝牙",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.wireless",
+      "origin": "refined",
+      "original_labels": [
+        "蓝牙"
+      ],
+      "aliases": [
+        "Bluetooth"
+      ],
+      "source_refs": [
+        "iot_lorawan",
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.ble",
+      "label": "低功耗蓝牙 BLE",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.wireless",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "BLE"
+      ],
+      "source_refs": [
+        "iot_lorawan",
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.zigbee",
+      "label": "ZigBee",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.wireless",
+      "origin": "refined",
+      "original_labels": [
+        "ZigBee"
+      ],
+      "aliases": [
+        "ZigBee"
+      ],
+      "source_refs": [
+        "iot_lorawan",
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.wifi",
+      "label": "Wi-Fi",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.wireless",
+      "origin": "refined",
+      "original_labels": [
+        "Wi-Fi"
+      ],
+      "aliases": [
+        "Wi-Fi"
+      ],
+      "source_refs": [
+        "iot_lorawan",
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.uwb",
+      "label": "UWB",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.wireless",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "UWB"
+      ],
+      "source_refs": [
+        "iot_lorawan",
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.lora",
+      "label": "LoRa",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.wireless",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "LoRa"
+      ],
+      "source_refs": [
+        "iot_lorawan",
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.nb_iot",
+      "label": "NB-IoT",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.wireless",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "NB-IoT"
+      ],
+      "source_refs": [
+        "iot_lorawan",
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.lpwan",
+      "label": "LPWAN",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.wireless",
+      "origin": "refined",
+      "original_labels": [
+        "LPWAN"
+      ],
+      "aliases": [
+        "LPWAN"
+      ],
+      "source_refs": [
+        "iot_lorawan",
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.five_g",
+      "label": "5G 物联网",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.wireless",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "iot_lorawan",
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.lorawan",
+      "label": "LoRaWAN",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.wireless",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "LoRaWAN"
+      ],
+      "source_refs": [
+        "iot_lorawan",
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.protocols",
+      "label": "物联网协议栈",
+      "kind": "module",
+      "course": "iot",
+      "parent": "course.iot",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "iot_mqtt",
+        "iot_aws"
+      ]
+    },
+    {
+      "id": "iot.mqtt",
+      "label": "MQTT",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.protocols",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "MQTT"
+      ],
+      "source_refs": [
+        "iot_mqtt",
+        "iot_aws"
+      ]
+    },
+    {
+      "id": "iot.coap",
+      "label": "CoAP",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.protocols",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "CoAP"
+      ],
+      "source_refs": [
+        "iot_mqtt",
+        "iot_aws"
+      ]
+    },
+    {
+      "id": "iot.http_iot",
+      "label": "物联网 HTTP",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.protocols",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "iot_mqtt",
+        "iot_aws"
+      ]
+    },
+    {
+      "id": "iot.amqp",
+      "label": "AMQP",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.protocols",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "AMQP"
+      ],
+      "source_refs": [
+        "iot_mqtt",
+        "iot_aws"
+      ]
+    },
+    {
+      "id": "iot.modbus_iot",
+      "label": "Modbus",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.protocols",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Modbus"
+      ],
+      "source_refs": [
+        "iot_mqtt",
+        "iot_aws"
+      ]
+    },
+    {
+      "id": "iot.mqtt_qos",
+      "label": "MQTT QoS",
+      "kind": "detail",
+      "course": "iot",
+      "parent": "iot.mqtt",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "QoS 0/1/2"
+      ],
+      "source_refs": [
+        "iot_mqtt",
+        "iot_aws"
+      ]
+    },
+    {
+      "id": "iot.publish_subscribe",
+      "label": "发布/订阅",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.protocols",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Pub/Sub"
+      ],
+      "source_refs": [
+        "iot_mqtt",
+        "iot_aws"
+      ]
+    },
+    {
+      "id": "iot.rest",
+      "label": "REST",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.protocols",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "REST"
+      ],
+      "source_refs": [
+        "iot_mqtt",
+        "iot_aws"
+      ]
+    },
+    {
+      "id": "iot.message_queue_iot",
+      "label": "消息队列",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.protocols",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Message Queue"
+      ],
+      "source_refs": [
+        "iot_mqtt",
+        "iot_aws"
+      ]
+    },
+    {
+      "id": "iot.network",
+      "label": "网络互联与边缘",
+      "kind": "module",
+      "course": "iot",
+      "parent": "course.iot",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "iot_aws",
+        "iot_edge"
+      ]
+    },
+    {
+      "id": "iot.ipv6",
+      "label": "物联网 IPv6",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.network",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "iot_aws",
+        "iot_edge"
+      ]
+    },
+    {
+      "id": "iot.six_lowpan",
+      "label": "6LoWPAN",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.network",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "6LoWPAN"
+      ],
+      "source_refs": [
+        "iot_aws",
+        "iot_edge"
+      ]
+    },
+    {
+      "id": "iot.thread",
+      "label": "Thread",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.network",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Thread"
+      ],
+      "source_refs": [
+        "iot_aws",
+        "iot_edge"
+      ]
+    },
+    {
+      "id": "iot.gateway",
+      "label": "物联网网关",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.network",
+      "origin": "refined",
+      "original_labels": [
+        "多模网关"
+      ],
+      "aliases": [
+        "Gateway"
+      ],
+      "source_refs": [
+        "iot_aws",
+        "iot_edge"
+      ]
+    },
+    {
+      "id": "iot.edge",
+      "label": "物联网边缘计算",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.network",
+      "origin": "refined",
+      "original_labels": [
+        "边缘计算"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "iot_aws",
+        "iot_edge"
+      ]
+    },
+    {
+      "id": "iot.cloud",
+      "label": "物联网云平台",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.network",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Cloud Platform"
+      ],
+      "source_refs": [
+        "iot_aws",
+        "iot_edge"
+      ]
+    },
+    {
+      "id": "iot.fog",
+      "label": "雾计算",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.network",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Fog Computing"
+      ],
+      "source_refs": [
+        "iot_aws",
+        "iot_edge"
+      ]
+    },
+    {
+      "id": "iot.sdn",
+      "label": "物联网 SDN",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.network",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "iot_aws",
+        "iot_edge"
+      ]
+    },
+    {
+      "id": "iot.nfv",
+      "label": "NFV",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.network",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "NFV"
+      ],
+      "source_refs": [
+        "iot_aws",
+        "iot_edge"
+      ]
+    },
+    {
+      "id": "iot.network_slicing",
+      "label": "网络切片",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.network",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Network Slicing"
+      ],
+      "source_refs": [
+        "iot_aws",
+        "iot_edge"
+      ]
+    },
+    {
+      "id": "iot.data",
+      "label": "边缘计算与数据处理",
+      "kind": "module",
+      "course": "iot",
+      "parent": "course.iot",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "iot_edge",
+        "iot_aws"
+      ]
+    },
+    {
+      "id": "iot.edge_computing",
+      "label": "边缘计算架构",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.data",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Edge"
+      ],
+      "source_refs": [
+        "iot_edge",
+        "iot_aws"
+      ]
+    },
+    {
+      "id": "iot.edge_storage",
+      "label": "边缘存储",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.data",
+      "origin": "refined",
+      "original_labels": [
+        "边缘存储"
+      ],
+      "aliases": [
+        "Edge Storage"
+      ],
+      "source_refs": [
+        "iot_edge",
+        "iot_aws"
+      ]
+    },
+    {
+      "id": "iot.edge_cache",
+      "label": "边缘缓存",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.data",
+      "origin": "refined",
+      "original_labels": [
+        "边缘缓存"
+      ],
+      "aliases": [
+        "Edge Cache"
+      ],
+      "source_refs": [
+        "iot_edge",
+        "iot_aws"
+      ]
+    },
+    {
+      "id": "iot.cloud_computing",
+      "label": "物联网云计算",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.data",
+      "origin": "refined",
+      "original_labels": [
+        "云计算"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "iot_edge",
+        "iot_aws"
+      ]
+    },
+    {
+      "id": "iot.data_processing",
+      "label": "数据处理",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.data",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Data Processing"
+      ],
+      "source_refs": [
+        "iot_edge",
+        "iot_aws"
+      ]
+    },
+    {
+      "id": "iot.stream_processing",
+      "label": "物联网流处理",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.data",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "iot_edge",
+        "iot_aws"
+      ]
+    },
+    {
+      "id": "iot.digital_twin",
+      "label": "数字孪生",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.data",
+      "origin": "refined",
+      "original_labels": [
+        "数字孪生"
+      ],
+      "aliases": [
+        "Digital Twin"
+      ],
+      "source_refs": [
+        "iot_edge",
+        "iot_aws"
+      ]
+    },
+    {
+      "id": "iot.data_visualization",
+      "label": "物联网数据可视化",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.data",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "iot_edge",
+        "iot_aws"
+      ]
+    },
+    {
+      "id": "iot.ai_iot",
+      "label": "AIoT",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.data",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "AIoT"
+      ],
+      "source_refs": [
+        "iot_edge",
+        "iot_aws"
+      ]
+    },
+    {
+      "id": "iot.serverless_iot",
+      "label": "物联网 Serverless",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.data",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "iot_edge",
+        "iot_aws"
+      ]
+    },
+    {
+      "id": "iot.security",
+      "label": "物联网安全与隐私",
+      "kind": "module",
+      "course": "iot",
+      "parent": "course.iot",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "iot_atzori",
+        "iot_aws"
+      ]
+    },
+    {
+      "id": "iot.iot_security",
+      "label": "物联网安全体系",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.security",
+      "origin": "refined",
+      "original_labels": [
+        "物联网安全"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "iot_atzori",
+        "iot_aws"
+      ]
+    },
+    {
+      "id": "iot.rfid_security",
+      "label": "RFID 安全",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.security",
+      "origin": "refined",
+      "original_labels": [
+        "RFID安全"
+      ],
+      "aliases": [
+        "RFID Security"
+      ],
+      "source_refs": [
+        "iot_atzori",
+        "iot_aws"
+      ]
+    },
+    {
+      "id": "iot.authentication",
+      "label": "物联网认证",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.security",
+      "origin": "refined",
+      "original_labels": [
+        "身份认证"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "iot_atzori",
+        "iot_aws"
+      ]
+    },
+    {
+      "id": "iot.encryption",
+      "label": "物联网加密",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.security",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Encryption"
+      ],
+      "source_refs": [
+        "iot_atzori",
+        "iot_aws"
+      ]
+    },
+    {
+      "id": "iot.access_control",
+      "label": "物联网访问控制",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.security",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "iot_atzori",
+        "iot_aws"
+      ]
+    },
+    {
+      "id": "iot.privacy",
+      "label": "物联网隐私保护",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.security",
+      "origin": "refined",
+      "original_labels": [
+        "隐私保护"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "iot_atzori",
+        "iot_aws"
+      ]
+    },
+    {
+      "id": "iot.dos",
+      "label": "DoS 攻击",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.security",
+      "origin": "refined",
+      "original_labels": [
+        "拒绝服务攻击(DoS)"
+      ],
+      "aliases": [
+        "DoS"
+      ],
+      "source_refs": [
+        "iot_atzori",
+        "iot_aws"
+      ]
+    },
+    {
+      "id": "iot.mitm",
+      "label": "物联网中间人攻击",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.security",
+      "origin": "refined",
+      "original_labels": [
+        "中间人攻击"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "iot_atzori",
+        "iot_aws"
+      ]
+    },
+    {
+      "id": "iot.apps",
+      "label": "应用与产业",
+      "kind": "module",
+      "course": "iot",
+      "parent": "course.iot",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "iot_aws",
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.smart_home",
+      "label": "智能家居",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.apps",
+      "origin": "refined",
+      "original_labels": [
+        "智能家居"
+      ],
+      "aliases": [
+        "Smart Home"
+      ],
+      "source_refs": [
+        "iot_aws",
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.smart_city",
+      "label": "智慧城市",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.apps",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Smart City"
+      ],
+      "source_refs": [
+        "iot_aws",
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.industrial_iot",
+      "label": "工业物联网",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.apps",
+      "origin": "refined",
+      "original_labels": [
+        "工业物联网"
+      ],
+      "aliases": [
+        "IIoT"
+      ],
+      "source_refs": [
+        "iot_aws",
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.smart_agriculture",
+      "label": "智慧农业",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.apps",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Agriculture"
+      ],
+      "source_refs": [
+        "iot_aws",
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.healthcare",
+      "label": "智慧医疗",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.apps",
+      "origin": "refined",
+      "original_labels": [
+        "智慧医疗"
+      ],
+      "aliases": [
+        "Healthcare"
+      ],
+      "source_refs": [
+        "iot_aws",
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.logistics",
+      "label": "智慧物流",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.apps",
+      "origin": "refined",
+      "original_labels": [
+        "智慧物流"
+      ],
+      "aliases": [
+        "Logistics"
+      ],
+      "source_refs": [
+        "iot_aws",
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.wearables",
+      "label": "可穿戴设备",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.apps",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Wearables"
+      ],
+      "source_refs": [
+        "iot_aws",
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.connected_car",
+      "label": "车联网",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.apps",
+      "origin": "refined",
+      "original_labels": [
+        "车联网"
+      ],
+      "aliases": [
+        "V2X"
+      ],
+      "source_refs": [
+        "iot_aws",
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.environment",
+      "label": "环境监测",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.apps",
+      "origin": "refined",
+      "original_labels": [
+        "环境监测"
+      ],
+      "aliases": [
+        "Environment"
+      ],
+      "source_refs": [
+        "iot_aws",
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.standards",
+      "label": "物联网标准",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.apps",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Standards"
+      ],
+      "source_refs": [
+        "iot_aws",
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.digital_twin_app",
+      "label": "数字孪生应用",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.apps",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Digital Twin"
+      ],
+      "source_refs": [
+        "iot_aws",
+        "iot_atzori"
+      ]
+    },
+    {
+      "id": "iot.project",
+      "label": "物联网项目与趋势",
+      "kind": "module",
+      "course": "iot",
+      "parent": "course.iot",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "iot_edge",
+        "iot_aws"
+      ]
+    },
+    {
+      "id": "iot.iot_project",
+      "label": "物联网项目",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.project",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Project"
+      ],
+      "source_refs": [
+        "iot_edge",
+        "iot_aws"
+      ]
+    },
+    {
+      "id": "iot.requirement_analysis",
+      "label": "物联网需求分析",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.project",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "iot_edge",
+        "iot_aws"
+      ]
+    },
+    {
+      "id": "iot.deployment",
+      "label": "物联网部署",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.project",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "iot_edge",
+        "iot_aws"
+      ]
+    },
+    {
+      "id": "iot.interoperability",
+      "label": "互操作性",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.project",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Interoperability"
+      ],
+      "source_refs": [
+        "iot_edge",
+        "iot_aws"
+      ]
+    },
+    {
+      "id": "iot.compliance",
+      "label": "物联网合规",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.project",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "iot_edge",
+        "iot_aws"
+      ]
+    },
+    {
+      "id": "iot.edge_ai",
+      "label": "边缘智能",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.project",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Edge AI"
+      ],
+      "source_refs": [
+        "iot_edge",
+        "iot_aws"
+      ]
+    },
+    {
+      "id": "iot.six_g",
+      "label": "6G",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.project",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "6G"
+      ],
+      "source_refs": [
+        "iot_edge",
+        "iot_aws"
+      ]
+    },
+    {
+      "id": "iot.green_iot",
+      "label": "绿色物联网",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.project",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Green IoT"
+      ],
+      "source_refs": [
+        "iot_edge",
+        "iot_aws"
+      ]
+    },
+    {
+      "id": "iot.business_model",
+      "label": "商业模式",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.project",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Business Model"
+      ],
+      "source_refs": [
+        "iot_edge",
+        "iot_aws"
+      ]
+    },
+    {
+      "id": "iot.trends",
+      "label": "发展趋势",
+      "kind": "concept",
+      "course": "iot",
+      "parent": "iot.project",
+      "origin": "retained",
+      "original_labels": [
+        "发展趋势"
+      ],
+      "aliases": [
+        "Trends"
+      ],
+      "source_refs": [
+        "iot_edge",
+        "iot_aws"
+      ]
+    }
+  ],
+  "summary": {
+    "modules": 11,
+    "knowledge_points": 109,
+    "details": 2,
+    "from_svg": 44,
+    "added": 65,
+    "per_module": [
+      {
+        "module": "iot.intro",
+        "label": "物联网概述与体系架构",
+        "points": 10
+      },
+      {
+        "module": "iot.sensing",
+        "label": "感知识别与传感器",
+        "points": 11
+      },
+      {
+        "module": "iot.rfid_tech",
+        "label": "RFID 与自动识别",
+        "points": 10
+      },
+      {
+        "module": "iot.wsn_tech",
+        "label": "无线传感网 WSN",
+        "points": 10
+      },
+      {
+        "module": "iot.wireless",
+        "label": "短距离无线与组网",
+        "points": 10
+      },
+      {
+        "module": "iot.protocols",
+        "label": "物联网协议栈",
+        "points": 9
+      },
+      {
+        "module": "iot.network",
+        "label": "网络互联与边缘",
+        "points": 10
+      },
+      {
+        "module": "iot.data",
+        "label": "边缘计算与数据处理",
+        "points": 10
+      },
+      {
+        "module": "iot.security",
+        "label": "物联网安全与隐私",
+        "points": 8
+      },
+      {
+        "module": "iot.apps",
+        "label": "应用与产业",
+        "points": 11
+      },
+      {
+        "module": "iot.project",
+        "label": "物联网项目与趋势",
+        "points": 10
+      }
+    ],
+    "errors": []
+  }
+}

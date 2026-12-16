@@ -1,0 +1,14 @@
+﻿import { chromium } from "@playwright/test";
+const browser = await chromium.launch({ channel: "msedge" });
+const page = await browser.newPage({ viewport: { width: 1600, height: 1000 } });
+await page.goto("http://127.0.0.1:4176/", { waitUntil: "load" });
+await page.waitForSelector('#graph-status[data-loading="false"]', { timeout: 60000 });
+await page.waitForTimeout(800);
+await page.screenshot({ path: "C:/Users/30275/Desktop/大创二dsh/__nobrand.png" });
+const desktop = { title: await page.title(), brand: await page.locator('.brand').count(), header: await page.locator('.topbar').innerText() };
+await page.setViewportSize({ width: 390, height: 844 });
+await page.waitForTimeout(900);
+await page.screenshot({ path: "C:/Users/30275/Desktop/大创二dsh/__nobrand-mobile.png" });
+const mobile = { header: await page.locator('.topbar').innerText(), overflow: await page.evaluate(() => document.documentElement.scrollWidth > innerWidth) };
+console.log(JSON.stringify({ desktop, mobile }, null, 1));
+await browser.close();

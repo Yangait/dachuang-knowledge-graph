@@ -1,0 +1,1700 @@
+{
+  "note": "大学物理知识点草案：只含课程、模块与知识点节点，不含关系；确认后再合并进 data/knowledge-graph.json。",
+  "course": {
+    "id": "phys",
+    "label": "大学物理",
+    "domain": "science",
+    "color_dark": "#b0a0c9",
+    "color_light": "#5f507a"
+  },
+  "sources": [
+    {
+      "id": "phys_mit801",
+      "title": "MIT 8.01：Classical Mechanics",
+      "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/",
+      "note": "质点、刚体、振动与波。"
+    },
+    {
+      "id": "phys_mit802",
+      "title": "MIT 8.02：Electricity and Magnetism",
+      "url": "https://ocw.mit.edu/courses/8-02sc-physics-ii-electricity-and-magnetism-fall-2010/",
+      "note": "静电场、磁场、电磁感应。"
+    },
+    {
+      "id": "phys_resnick",
+      "title": "Fundamentals of Physics（Halliday/Resnick）",
+      "url": "https://www.wiley.com/en-us/Fundamentals+of+Physics%2C+11th+Edition-p-9781119455015",
+      "note": "力学、电磁、光学与相对论。"
+    },
+    {
+      "id": "phys_feynman",
+      "title": "The Feynman Lectures on Physics",
+      "url": "https://www.feynmanlectures.caltech.edu/",
+      "note": "物理直觉与场论。"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "phys.kinematics",
+      "label": "质点运动学基础",
+      "kind": "module",
+      "course": "phys",
+      "parent": "course.phys",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "phys_mit801"
+      ]
+    },
+    {
+      "id": "phys.particle_kinematics",
+      "label": "质点运动学",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.kinematics",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Kinematics"
+      ],
+      "source_refs": [
+        "phys_mit801"
+      ]
+    },
+    {
+      "id": "phys.position_vector",
+      "label": "位置矢量",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.kinematics",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Position"
+      ],
+      "source_refs": [
+        "phys_mit801"
+      ]
+    },
+    {
+      "id": "phys.velocity",
+      "label": "速度",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.kinematics",
+      "origin": "refined",
+      "original_labels": [
+        "速度"
+      ],
+      "aliases": [
+        "Velocity"
+      ],
+      "source_refs": [
+        "phys_mit801"
+      ]
+    },
+    {
+      "id": "phys.acceleration",
+      "label": "质点加速度",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.kinematics",
+      "origin": "refined",
+      "original_labels": [
+        "加速度"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "phys_mit801"
+      ]
+    },
+    {
+      "id": "phys.projectile",
+      "label": "抛体运动",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.kinematics",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Projectile"
+      ],
+      "source_refs": [
+        "phys_mit801"
+      ]
+    },
+    {
+      "id": "phys.circular_motion",
+      "label": "圆周运动",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.kinematics",
+      "origin": "refined",
+      "original_labels": [
+        "圆周运动"
+      ],
+      "aliases": [
+        "Circular"
+      ],
+      "source_refs": [
+        "phys_mit801"
+      ]
+    },
+    {
+      "id": "phys.relative_motion",
+      "label": "相对运动",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.kinematics",
+      "origin": "refined",
+      "original_labels": [
+        "相对运动"
+      ],
+      "aliases": [
+        "Relative"
+      ],
+      "source_refs": [
+        "phys_mit801"
+      ]
+    },
+    {
+      "id": "phys.coordinate_system",
+      "label": "物理坐标系",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.kinematics",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "phys_mit801"
+      ]
+    },
+    {
+      "id": "phys.motion_equations",
+      "label": "运动方程",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.kinematics",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Equations"
+      ],
+      "source_refs": [
+        "phys_mit801"
+      ]
+    },
+    {
+      "id": "phys.dynamics",
+      "label": "质点动力学",
+      "kind": "module",
+      "course": "phys",
+      "parent": "course.phys",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "phys_mit801"
+      ]
+    },
+    {
+      "id": "phys.newton_laws",
+      "label": "牛顿运动定律",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.dynamics",
+      "origin": "refined",
+      "original_labels": [
+        "牛顿运动定律"
+      ],
+      "aliases": [
+        "Newton's Laws"
+      ],
+      "source_refs": [
+        "phys_mit801"
+      ]
+    },
+    {
+      "id": "phys.force",
+      "label": "力",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.dynamics",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Force"
+      ],
+      "source_refs": [
+        "phys_mit801"
+      ]
+    },
+    {
+      "id": "phys.momentum",
+      "label": "动量",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.dynamics",
+      "origin": "refined",
+      "original_labels": [
+        "动量"
+      ],
+      "aliases": [
+        "Momentum"
+      ],
+      "source_refs": [
+        "phys_mit801"
+      ]
+    },
+    {
+      "id": "phys.impulse",
+      "label": "冲量",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.dynamics",
+      "origin": "refined",
+      "original_labels": [
+        "冲量"
+      ],
+      "aliases": [
+        "Impulse"
+      ],
+      "source_refs": [
+        "phys_mit801"
+      ]
+    },
+    {
+      "id": "phys.work",
+      "label": "功",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.dynamics",
+      "origin": "refined",
+      "original_labels": [
+        "功"
+      ],
+      "aliases": [
+        "Work"
+      ],
+      "source_refs": [
+        "phys_mit801"
+      ]
+    },
+    {
+      "id": "phys.kinetic_energy",
+      "label": "动能",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.dynamics",
+      "origin": "refined",
+      "original_labels": [
+        "动能"
+      ],
+      "aliases": [
+        "Kinetic Energy"
+      ],
+      "source_refs": [
+        "phys_mit801"
+      ]
+    },
+    {
+      "id": "phys.potential_energy",
+      "label": "势能",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.dynamics",
+      "origin": "refined",
+      "original_labels": [
+        "势能"
+      ],
+      "aliases": [
+        "Potential Energy"
+      ],
+      "source_refs": [
+        "phys_mit801"
+      ]
+    },
+    {
+      "id": "phys.energy_conservation",
+      "label": "能量守恒",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.dynamics",
+      "origin": "refined",
+      "original_labels": [
+        "能量守恒定律"
+      ],
+      "aliases": [
+        "Energy Conservation"
+      ],
+      "source_refs": [
+        "phys_mit801"
+      ]
+    },
+    {
+      "id": "phys.momentum_conservation",
+      "label": "动量守恒",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.dynamics",
+      "origin": "refined",
+      "original_labels": [
+        "动量守恒定律"
+      ],
+      "aliases": [
+        "Momentum Conservation"
+      ],
+      "source_refs": [
+        "phys_mit801"
+      ]
+    },
+    {
+      "id": "phys.collisions",
+      "label": "碰撞",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.dynamics",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Collisions"
+      ],
+      "source_refs": [
+        "phys_mit801"
+      ]
+    },
+    {
+      "id": "phys.rigid",
+      "label": "刚体力学",
+      "kind": "module",
+      "course": "phys",
+      "parent": "course.phys",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "phys_mit801"
+      ]
+    },
+    {
+      "id": "phys.rigid_body",
+      "label": "刚体",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.rigid",
+      "origin": "refined",
+      "original_labels": [
+        "刚体"
+      ],
+      "aliases": [
+        "Rigid Body"
+      ],
+      "source_refs": [
+        "phys_mit801"
+      ]
+    },
+    {
+      "id": "phys.rigid_translation",
+      "label": "刚体平动",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.rigid",
+      "origin": "retained",
+      "original_labels": [
+        "刚体平动"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "phys_mit801"
+      ]
+    },
+    {
+      "id": "phys.rigid_rotation",
+      "label": "刚体转动",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.rigid",
+      "origin": "refined",
+      "original_labels": [
+        "刚体转动"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "phys_mit801"
+      ]
+    },
+    {
+      "id": "phys.torque",
+      "label": "力矩",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.rigid",
+      "origin": "refined",
+      "original_labels": [
+        "力矩"
+      ],
+      "aliases": [
+        "Torque"
+      ],
+      "source_refs": [
+        "phys_mit801"
+      ]
+    },
+    {
+      "id": "phys.moment_inertia",
+      "label": "转动惯量",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.rigid",
+      "origin": "refined",
+      "original_labels": [
+        "转动惯量"
+      ],
+      "aliases": [
+        "Moment of Inertia"
+      ],
+      "source_refs": [
+        "phys_mit801"
+      ]
+    },
+    {
+      "id": "phys.rotational_energy",
+      "label": "转动动能",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.rigid",
+      "origin": "retained",
+      "original_labels": [
+        "转动动能"
+      ],
+      "aliases": [
+        "Rotational Energy"
+      ],
+      "source_refs": [
+        "phys_mit801"
+      ]
+    },
+    {
+      "id": "phys.angular_momentum",
+      "label": "角动量",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.rigid",
+      "origin": "refined",
+      "original_labels": [
+        "角动量"
+      ],
+      "aliases": [
+        "Angular Momentum"
+      ],
+      "source_refs": [
+        "phys_mit801"
+      ]
+    },
+    {
+      "id": "phys.angular_conservation",
+      "label": "角动量守恒",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.rigid",
+      "origin": "refined",
+      "original_labels": [
+        "角动量守恒定律"
+      ],
+      "aliases": [
+        "Angular Conservation"
+      ],
+      "source_refs": [
+        "phys_mit801"
+      ]
+    },
+    {
+      "id": "phys.rolling",
+      "label": "滚动",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.rigid",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Rolling"
+      ],
+      "source_refs": [
+        "phys_mit801"
+      ]
+    },
+    {
+      "id": "phys.oscillation",
+      "label": "机械振动",
+      "kind": "module",
+      "course": "phys",
+      "parent": "course.phys",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "phys_mit801"
+      ]
+    },
+    {
+      "id": "phys.shm",
+      "label": "简谐振动",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.oscillation",
+      "origin": "refined",
+      "original_labels": [
+        "简谐振动"
+      ],
+      "aliases": [
+        "SHM"
+      ],
+      "source_refs": [
+        "phys_mit801"
+      ]
+    },
+    {
+      "id": "phys.shm_equation",
+      "label": "简谐振动方程",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.oscillation",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "x=Acos(ωt+φ)"
+      ],
+      "source_refs": [
+        "phys_mit801"
+      ]
+    },
+    {
+      "id": "phys.shm_detail",
+      "label": "简谐振动相位与能量",
+      "kind": "detail",
+      "course": "phys",
+      "parent": "phys.shm",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "相位/能量"
+      ],
+      "source_refs": [
+        "phys_mit801"
+      ]
+    },
+    {
+      "id": "phys.pendulum",
+      "label": "单摆与复摆",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.oscillation",
+      "origin": "refined",
+      "original_labels": [
+        "单摆与复摆"
+      ],
+      "aliases": [
+        "Pendulum"
+      ],
+      "source_refs": [
+        "phys_mit801"
+      ]
+    },
+    {
+      "id": "phys.spring_oscillator",
+      "label": "弹簧振子",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.oscillation",
+      "origin": "refined",
+      "original_labels": [
+        "弹簧振子模型"
+      ],
+      "aliases": [
+        "Spring"
+      ],
+      "source_refs": [
+        "phys_mit801"
+      ]
+    },
+    {
+      "id": "phys.damped",
+      "label": "阻尼振动",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.oscillation",
+      "origin": "refined",
+      "original_labels": [
+        "阻尼振动"
+      ],
+      "aliases": [
+        "Damped"
+      ],
+      "source_refs": [
+        "phys_mit801"
+      ]
+    },
+    {
+      "id": "phys.forced",
+      "label": "受迫振动",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.oscillation",
+      "origin": "refined",
+      "original_labels": [
+        "受迫振动"
+      ],
+      "aliases": [
+        "Forced"
+      ],
+      "source_refs": [
+        "phys_mit801"
+      ]
+    },
+    {
+      "id": "phys.resonance",
+      "label": "共振",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.oscillation",
+      "origin": "refined",
+      "original_labels": [
+        "共振"
+      ],
+      "aliases": [
+        "Resonance"
+      ],
+      "source_refs": [
+        "phys_mit801"
+      ]
+    },
+    {
+      "id": "phys.shm_superposition",
+      "label": "简谐振动合成",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.oscillation",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Superposition"
+      ],
+      "source_refs": [
+        "phys_mit801"
+      ]
+    },
+    {
+      "id": "phys.waves",
+      "label": "机械波与声",
+      "kind": "module",
+      "course": "phys",
+      "parent": "course.phys",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "phys_mit801"
+      ]
+    },
+    {
+      "id": "phys.mechanical_wave",
+      "label": "机械波",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.waves",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Mechanical Wave"
+      ],
+      "source_refs": [
+        "phys_mit801"
+      ]
+    },
+    {
+      "id": "phys.wave_function",
+      "label": "波函数",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.waves",
+      "origin": "refined",
+      "original_labels": [
+        "平面简谐波的波函数"
+      ],
+      "aliases": [
+        "Wave Function"
+      ],
+      "source_refs": [
+        "phys_mit801"
+      ]
+    },
+    {
+      "id": "phys.wave_speed",
+      "label": "波速",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.waves",
+      "origin": "refined",
+      "original_labels": [
+        "波速"
+      ],
+      "aliases": [
+        "Wave Speed"
+      ],
+      "source_refs": [
+        "phys_mit801"
+      ]
+    },
+    {
+      "id": "phys.wave_energy",
+      "label": "波的能量",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.waves",
+      "origin": "retained",
+      "original_labels": [
+        "波的能量"
+      ],
+      "aliases": [
+        "Wave Energy"
+      ],
+      "source_refs": [
+        "phys_mit801"
+      ]
+    },
+    {
+      "id": "phys.wave_interference",
+      "label": "波的干涉",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.waves",
+      "origin": "refined",
+      "original_labels": [
+        "波的干涉"
+      ],
+      "aliases": [
+        "Interference"
+      ],
+      "source_refs": [
+        "phys_mit801"
+      ]
+    },
+    {
+      "id": "phys.standing_wave",
+      "label": "驻波",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.waves",
+      "origin": "refined",
+      "original_labels": [
+        "驻波"
+      ],
+      "aliases": [
+        "Standing Wave"
+      ],
+      "source_refs": [
+        "phys_mit801"
+      ]
+    },
+    {
+      "id": "phys.doppler",
+      "label": "多普勒效应",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.waves",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Doppler"
+      ],
+      "source_refs": [
+        "phys_mit801"
+      ]
+    },
+    {
+      "id": "phys.sound",
+      "label": "声波",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.waves",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Sound"
+      ],
+      "source_refs": [
+        "phys_mit801"
+      ]
+    },
+    {
+      "id": "phys.wave_types",
+      "label": "横波与纵波",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.waves",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Transverse/Longitudinal"
+      ],
+      "source_refs": [
+        "phys_mit801"
+      ]
+    },
+    {
+      "id": "phys.electrostatics",
+      "label": "静电场",
+      "kind": "module",
+      "course": "phys",
+      "parent": "course.phys",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "phys_mit802"
+      ]
+    },
+    {
+      "id": "phys.coulomb",
+      "label": "库仑定律",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.electrostatics",
+      "origin": "retained",
+      "original_labels": [
+        "库仑定律"
+      ],
+      "aliases": [
+        "Coulomb"
+      ],
+      "source_refs": [
+        "phys_mit802"
+      ]
+    },
+    {
+      "id": "phys.electric_field",
+      "label": "电场",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.electrostatics",
+      "origin": "refined",
+      "original_labels": [
+        "电场"
+      ],
+      "aliases": [
+        "Electric Field"
+      ],
+      "source_refs": [
+        "phys_mit802"
+      ]
+    },
+    {
+      "id": "phys.field_lines",
+      "label": "电场线",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.electrostatics",
+      "origin": "retained",
+      "original_labels": [
+        "电场线"
+      ],
+      "aliases": [
+        "Field Lines"
+      ],
+      "source_refs": [
+        "phys_mit802"
+      ]
+    },
+    {
+      "id": "phys.gauss_law",
+      "label": "高斯定理",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.electrostatics",
+      "origin": "refined",
+      "original_labels": [
+        "高斯定理"
+      ],
+      "aliases": [
+        "Gauss Law"
+      ],
+      "source_refs": [
+        "phys_mit802"
+      ]
+    },
+    {
+      "id": "phys.gauss_detail",
+      "label": "高斯定理应用",
+      "kind": "detail",
+      "course": "phys",
+      "parent": "phys.gauss_law",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "phys_mit802"
+      ]
+    },
+    {
+      "id": "phys.potential",
+      "label": "电势",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.electrostatics",
+      "origin": "refined",
+      "original_labels": [
+        "电势"
+      ],
+      "aliases": [
+        "Potential"
+      ],
+      "source_refs": [
+        "phys_mit802"
+      ]
+    },
+    {
+      "id": "phys.potential_energy_electric",
+      "label": "电势能",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.electrostatics",
+      "origin": "retained",
+      "original_labels": [
+        "电势能"
+      ],
+      "aliases": [
+        "Potential Energy"
+      ],
+      "source_refs": [
+        "phys_mit802"
+      ]
+    },
+    {
+      "id": "phys.conductor",
+      "label": "静电场中的导体",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.electrostatics",
+      "origin": "refined",
+      "original_labels": [
+        "电场中的导体"
+      ],
+      "aliases": [
+        "Conductor"
+      ],
+      "source_refs": [
+        "phys_mit802"
+      ]
+    },
+    {
+      "id": "phys.capacitance",
+      "label": "电容",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.electrostatics",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Capacitance"
+      ],
+      "source_refs": [
+        "phys_mit802"
+      ]
+    },
+    {
+      "id": "phys.dielectric",
+      "label": "电介质",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.electrostatics",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Dielectric"
+      ],
+      "source_refs": [
+        "phys_mit802"
+      ]
+    },
+    {
+      "id": "phys.magnetism",
+      "label": "稳恒磁场",
+      "kind": "module",
+      "course": "phys",
+      "parent": "course.phys",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "phys_mit802"
+      ]
+    },
+    {
+      "id": "phys.magnetic_field",
+      "label": "磁场",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.magnetism",
+      "origin": "refined",
+      "original_labels": [
+        "磁场"
+      ],
+      "aliases": [
+        "Magnetic Field"
+      ],
+      "source_refs": [
+        "phys_mit802"
+      ]
+    },
+    {
+      "id": "phys.biot_savart",
+      "label": "毕奥—萨伐尔定律",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.magnetism",
+      "origin": "refined",
+      "original_labels": [
+        "毕奥-萨伐尔定律"
+      ],
+      "aliases": [
+        "Biot-Savart"
+      ],
+      "source_refs": [
+        "phys_mit802"
+      ]
+    },
+    {
+      "id": "phys.ampere_law",
+      "label": "安培环路定理",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.magnetism",
+      "origin": "refined",
+      "original_labels": [
+        "安培环流定理"
+      ],
+      "aliases": [
+        "Ampère"
+      ],
+      "source_refs": [
+        "phys_mit802"
+      ]
+    },
+    {
+      "id": "phys.lorentz",
+      "label": "洛伦兹力",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.magnetism",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Lorentz"
+      ],
+      "source_refs": [
+        "phys_mit802"
+      ]
+    },
+    {
+      "id": "phys.moving_charge",
+      "label": "运动电荷在磁场中",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.magnetism",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Moving Charge"
+      ],
+      "source_refs": [
+        "phys_mit802"
+      ]
+    },
+    {
+      "id": "phys.current_loop",
+      "label": "载流线圈",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.magnetism",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Current Loop"
+      ],
+      "source_refs": [
+        "phys_mit802"
+      ]
+    },
+    {
+      "id": "phys.magnetic_material",
+      "label": "磁介质",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.magnetism",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Magnetic Material"
+      ],
+      "source_refs": [
+        "phys_mit802"
+      ]
+    },
+    {
+      "id": "phys.hall",
+      "label": "霍尔效应",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.magnetism",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Hall"
+      ],
+      "source_refs": [
+        "phys_mit802"
+      ]
+    },
+    {
+      "id": "phys.magnetic_applications",
+      "label": "磁场应用",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.magnetism",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "应用"
+      ],
+      "source_refs": [
+        "phys_mit802"
+      ]
+    },
+    {
+      "id": "phys.em_induction",
+      "label": "电磁感应与麦克斯韦",
+      "kind": "module",
+      "course": "phys",
+      "parent": "course.phys",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "phys_mit802"
+      ]
+    },
+    {
+      "id": "phys.induction",
+      "label": "电磁感应",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.em_induction",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Induction"
+      ],
+      "source_refs": [
+        "phys_mit802"
+      ]
+    },
+    {
+      "id": "phys.faraday",
+      "label": "法拉第电磁感应定律",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.em_induction",
+      "origin": "refined",
+      "original_labels": [
+        "法拉第电磁感应定律"
+      ],
+      "aliases": [
+        "Faraday"
+      ],
+      "source_refs": [
+        "phys_mit802"
+      ]
+    },
+    {
+      "id": "phys.lenz",
+      "label": "楞次定律",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.em_induction",
+      "origin": "refined",
+      "original_labels": [
+        "楞次定律"
+      ],
+      "aliases": [
+        "Lenz"
+      ],
+      "source_refs": [
+        "phys_mit802"
+      ]
+    },
+    {
+      "id": "phys.motional_emf",
+      "label": "动生电动势",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.em_induction",
+      "origin": "retained",
+      "original_labels": [
+        "动生电动势"
+      ],
+      "aliases": [
+        "Motional EMF"
+      ],
+      "source_refs": [
+        "phys_mit802"
+      ]
+    },
+    {
+      "id": "phys.induced_emf",
+      "label": "感生电动势",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.em_induction",
+      "origin": "retained",
+      "original_labels": [
+        "感生电动势"
+      ],
+      "aliases": [
+        "Induced EMF"
+      ],
+      "source_refs": [
+        "phys_mit802"
+      ]
+    },
+    {
+      "id": "phys.self_inductance",
+      "label": "自感",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.em_induction",
+      "origin": "refined",
+      "original_labels": [
+        "自感电动势"
+      ],
+      "aliases": [
+        "Self Inductance"
+      ],
+      "source_refs": [
+        "phys_mit802"
+      ]
+    },
+    {
+      "id": "phys.mutual_inductance",
+      "label": "互感",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.em_induction",
+      "origin": "refined",
+      "original_labels": [
+        "互感电动势"
+      ],
+      "aliases": [
+        "Mutual Inductance"
+      ],
+      "source_refs": [
+        "phys_mit802"
+      ]
+    },
+    {
+      "id": "phys.maxwell",
+      "label": "麦克斯韦方程组",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.em_induction",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Maxwell"
+      ],
+      "source_refs": [
+        "phys_mit802"
+      ]
+    },
+    {
+      "id": "phys.eddy",
+      "label": "涡流",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.em_induction",
+      "origin": "retained",
+      "original_labels": [
+        "涡流"
+      ],
+      "aliases": [
+        "Eddy Current"
+      ],
+      "source_refs": [
+        "phys_mit802"
+      ]
+    },
+    {
+      "id": "phys.optics",
+      "label": "光的干涉、衍射与偏振",
+      "kind": "module",
+      "course": "phys",
+      "parent": "course.phys",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "phys_mit802",
+        "phys_resnick"
+      ]
+    },
+    {
+      "id": "phys.light_wave",
+      "label": "光波",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.optics",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Light Wave"
+      ],
+      "source_refs": [
+        "phys_mit802",
+        "phys_resnick"
+      ]
+    },
+    {
+      "id": "phys.coherence",
+      "label": "相干光",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.optics",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Coherence"
+      ],
+      "source_refs": [
+        "phys_mit802",
+        "phys_resnick"
+      ]
+    },
+    {
+      "id": "phys.young_double_slit",
+      "label": "杨氏双缝干涉",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.optics",
+      "origin": "refined",
+      "original_labels": [
+        "杨氏双缝干涉"
+      ],
+      "aliases": [
+        "Double Slit"
+      ],
+      "source_refs": [
+        "phys_mit802",
+        "phys_resnick"
+      ]
+    },
+    {
+      "id": "phys.thin_film",
+      "label": "薄膜干涉",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.optics",
+      "origin": "refined",
+      "original_labels": [
+        "薄膜干涉"
+      ],
+      "aliases": [
+        "Thin Film"
+      ],
+      "source_refs": [
+        "phys_mit802",
+        "phys_resnick"
+      ]
+    },
+    {
+      "id": "phys.newton_rings",
+      "label": "牛顿环",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.optics",
+      "origin": "refined",
+      "original_labels": [
+        "牛顿环"
+      ],
+      "aliases": [
+        "Newton Rings"
+      ],
+      "source_refs": [
+        "phys_mit802",
+        "phys_resnick"
+      ]
+    },
+    {
+      "id": "phys.single_slit",
+      "label": "单缝衍射",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.optics",
+      "origin": "refined",
+      "original_labels": [
+        "单缝衍射"
+      ],
+      "aliases": [
+        "Single Slit"
+      ],
+      "source_refs": [
+        "phys_mit802",
+        "phys_resnick"
+      ]
+    },
+    {
+      "id": "phys.grating",
+      "label": "光栅衍射",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.optics",
+      "origin": "refined",
+      "original_labels": [
+        "光栅衍射"
+      ],
+      "aliases": [
+        "Grating"
+      ],
+      "source_refs": [
+        "phys_mit802",
+        "phys_resnick"
+      ]
+    },
+    {
+      "id": "phys.circular_aperture",
+      "label": "圆孔衍射",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.optics",
+      "origin": "refined",
+      "original_labels": [
+        "圆孔衍射"
+      ],
+      "aliases": [
+        "Circular Aperture"
+      ],
+      "source_refs": [
+        "phys_mit802",
+        "phys_resnick"
+      ]
+    },
+    {
+      "id": "phys.polarization",
+      "label": "光的偏振",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.optics",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Polarization"
+      ],
+      "source_refs": [
+        "phys_mit802",
+        "phys_resnick"
+      ]
+    },
+    {
+      "id": "phys.malus",
+      "label": "马吕斯定律",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.optics",
+      "origin": "refined",
+      "original_labels": [
+        "马吕斯定律"
+      ],
+      "aliases": [
+        "Malus"
+      ],
+      "source_refs": [
+        "phys_mit802",
+        "phys_resnick"
+      ]
+    },
+    {
+      "id": "phys.relativity_ch",
+      "label": "狭义相对论基础",
+      "kind": "module",
+      "course": "phys",
+      "parent": "course.phys",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "phys_resnick",
+        "phys_feynman"
+      ]
+    },
+    {
+      "id": "phys.relativity",
+      "label": "狭义相对论",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.relativity_ch",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Special Relativity"
+      ],
+      "source_refs": [
+        "phys_resnick",
+        "phys_feynman"
+      ]
+    },
+    {
+      "id": "phys.relativity_postulate",
+      "label": "相对性原理与光速不变",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.relativity_ch",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Postulates"
+      ],
+      "source_refs": [
+        "phys_resnick",
+        "phys_feynman"
+      ]
+    },
+    {
+      "id": "phys.lorentz_transform",
+      "label": "洛伦兹变换",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.relativity_ch",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Lorentz"
+      ],
+      "source_refs": [
+        "phys_resnick",
+        "phys_feynman"
+      ]
+    },
+    {
+      "id": "phys.time_dilation",
+      "label": "时间延缓",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.relativity_ch",
+      "origin": "refined",
+      "original_labels": [
+        "时间延缓公式"
+      ],
+      "aliases": [
+        "Time Dilation"
+      ],
+      "source_refs": [
+        "phys_resnick",
+        "phys_feynman"
+      ]
+    },
+    {
+      "id": "phys.length_contraction",
+      "label": "长度收缩",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.relativity_ch",
+      "origin": "refined",
+      "original_labels": [
+        "长度收缩公式"
+      ],
+      "aliases": [
+        "Length Contraction"
+      ],
+      "source_refs": [
+        "phys_resnick",
+        "phys_feynman"
+      ]
+    },
+    {
+      "id": "phys.mass_energy",
+      "label": "质能关系",
+      "kind": "concept",
+      "course": "phys",
+      "parent": "phys.relativity_ch",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "E=mc²"
+      ],
+      "source_refs": [
+        "phys_resnick",
+        "phys_feynman"
+      ]
+    }
+  ],
+  "summary": {
+    "modules": 10,
+    "knowledge_points": 90,
+    "details": 2,
+    "from_svg": 57,
+    "added": 33,
+    "per_module": [
+      {
+        "module": "phys.kinematics",
+        "label": "质点运动学基础",
+        "points": 9
+      },
+      {
+        "module": "phys.dynamics",
+        "label": "质点动力学",
+        "points": 10
+      },
+      {
+        "module": "phys.rigid",
+        "label": "刚体力学",
+        "points": 9
+      },
+      {
+        "module": "phys.oscillation",
+        "label": "机械振动",
+        "points": 9
+      },
+      {
+        "module": "phys.waves",
+        "label": "机械波与声",
+        "points": 9
+      },
+      {
+        "module": "phys.electrostatics",
+        "label": "静电场",
+        "points": 10
+      },
+      {
+        "module": "phys.magnetism",
+        "label": "稳恒磁场",
+        "points": 9
+      },
+      {
+        "module": "phys.em_induction",
+        "label": "电磁感应与麦克斯韦",
+        "points": 9
+      },
+      {
+        "module": "phys.optics",
+        "label": "光的干涉、衍射与偏振",
+        "points": 10
+      },
+      {
+        "module": "phys.relativity_ch",
+        "label": "狭义相对论基础",
+        "points": 6
+      }
+    ],
+    "errors": []
+  }
+}

@@ -1,0 +1,14 @@
+﻿import { chromium } from "@playwright/test";
+const browser = await chromium.launch({ channel: "msedge" });
+const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+await page.goto("http://127.0.0.1:4176/", { waitUntil: "load" });
+await page.waitForSelector('#graph-status[data-loading="false"]', { timeout: 60000 });
+await page.waitForTimeout(900);
+await page.screenshot({ path: "C:/Users/30275/Desktop/大创二dsh/__db-mobile-default.png" });
+await page.setViewportSize({ width: 1600, height: 1000 });
+await page.getByRole('tab', { name: '专题', exact: true }).click();
+await page.locator('[data-theme-scope="formal_compiler"]').click();
+await page.waitForSelector('#graph-status[data-loading="false"]');
+await page.waitForTimeout(1200);
+await page.screenshot({ path: "C:/Users/30275/Desktop/大创二dsh/__db-theme.png" });
+await browser.close();

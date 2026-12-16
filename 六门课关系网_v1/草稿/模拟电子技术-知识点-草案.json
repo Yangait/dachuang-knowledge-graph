@@ -1,0 +1,1896 @@
+{
+  "note": "模拟电子技术知识点草案：只含课程、模块与知识点节点，不含关系；确认后再合并进 data/knowledge-graph.json。",
+  "course": {
+    "id": "analog",
+    "label": "模拟电子技术",
+    "domain": "hardware",
+    "color_dark": "#d19a6a",
+    "color_light": "#7a4f2f"
+  },
+  "sources": [
+    {
+      "id": "analog_sedra",
+      "title": "Microelectronic Circuits（Sedra/Smith）",
+      "url": "https://global.oup.com/academic/product/microelectronic-circuits-9780190853464",
+      "note": "器件、放大、反馈、运放与电源。"
+    },
+    {
+      "id": "analog_razavi",
+      "title": "Fundamentals of Microelectronics",
+      "url": "https://www.wiley.com/en-us/Fundamentals+of+Microelectronics%2C+2nd+Edition-p-9781118156326",
+      "note": "半导体器件与模拟电路。"
+    },
+    {
+      "id": "analog_ti",
+      "title": "TI Analog Design Resources",
+      "url": "https://www.ti.com/analog",
+      "note": "运放、电源与数据转换器。"
+    },
+    {
+      "id": "analog_opamp",
+      "title": "Op Amps for Everyone",
+      "url": "https://www.ti.com/lit/sloa089",
+      "note": "运放电路与反馈。"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "analog.semiconductors",
+      "label": "半导体基础",
+      "kind": "module",
+      "course": "analog",
+      "parent": "course.analog",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "analog_sedra",
+        "analog_razavi"
+      ]
+    },
+    {
+      "id": "analog.semiconductor",
+      "label": "半导体",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.semiconductors",
+      "origin": "refined",
+      "original_labels": [
+        "半导体"
+      ],
+      "aliases": [
+        "Semiconductor"
+      ],
+      "source_refs": [
+        "analog_sedra",
+        "analog_razavi"
+      ]
+    },
+    {
+      "id": "analog.intrinsic",
+      "label": "本征半导体",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.semiconductors",
+      "origin": "refined",
+      "original_labels": [
+        "本征半导体"
+      ],
+      "aliases": [
+        "Intrinsic"
+      ],
+      "source_refs": [
+        "analog_sedra",
+        "analog_razavi"
+      ]
+    },
+    {
+      "id": "analog.extrinsic",
+      "label": "杂质半导体",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.semiconductors",
+      "origin": "refined",
+      "original_labels": [
+        "杂质半导体"
+      ],
+      "aliases": [
+        "Extrinsic"
+      ],
+      "source_refs": [
+        "analog_sedra",
+        "analog_razavi"
+      ]
+    },
+    {
+      "id": "analog.pn_junction",
+      "label": "PN 结",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.semiconductors",
+      "origin": "refined",
+      "original_labels": [
+        "PN结"
+      ],
+      "aliases": [
+        "PN Junction"
+      ],
+      "source_refs": [
+        "analog_sedra",
+        "analog_razavi"
+      ]
+    },
+    {
+      "id": "analog.depletion",
+      "label": "耗尽层",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.semiconductors",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Depletion"
+      ],
+      "source_refs": [
+        "analog_sedra",
+        "analog_razavi"
+      ]
+    },
+    {
+      "id": "analog.barrier",
+      "label": "势垒",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.semiconductors",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Barrier"
+      ],
+      "source_refs": [
+        "analog_sedra",
+        "analog_razavi"
+      ]
+    },
+    {
+      "id": "analog.forward_reverse",
+      "label": "正偏与反偏",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.semiconductors",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Forward/Reverse"
+      ],
+      "source_refs": [
+        "analog_sedra",
+        "analog_razavi"
+      ]
+    },
+    {
+      "id": "analog.junction_capacitance",
+      "label": "结电容",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.semiconductors",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Junction Capacitance"
+      ],
+      "source_refs": [
+        "analog_sedra",
+        "analog_razavi"
+      ]
+    },
+    {
+      "id": "analog.temperature_effect",
+      "label": "温度影响",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.semiconductors",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Temperature"
+      ],
+      "source_refs": [
+        "analog_sedra",
+        "analog_razavi"
+      ]
+    },
+    {
+      "id": "analog.carriers",
+      "label": "载流子",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.semiconductors",
+      "origin": "refined",
+      "original_labels": [
+        "载流子"
+      ],
+      "aliases": [
+        "Carriers"
+      ],
+      "source_refs": [
+        "analog_sedra",
+        "analog_razavi"
+      ]
+    },
+    {
+      "id": "analog.diode_app",
+      "label": "二极管及其应用",
+      "kind": "module",
+      "course": "analog",
+      "parent": "course.analog",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "analog_sedra",
+        "analog_razavi"
+      ]
+    },
+    {
+      "id": "analog.diode",
+      "label": "二极管",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.diode_app",
+      "origin": "refined",
+      "original_labels": [
+        "二极管"
+      ],
+      "aliases": [
+        "Diode"
+      ],
+      "source_refs": [
+        "analog_sedra",
+        "analog_razavi"
+      ]
+    },
+    {
+      "id": "analog.diode_curve",
+      "label": "伏安特性",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.diode_app",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "V-I Curve"
+      ],
+      "source_refs": [
+        "analog_sedra",
+        "analog_razavi"
+      ]
+    },
+    {
+      "id": "analog.ideal_diode",
+      "label": "理想二极管",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.diode_app",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Ideal Diode"
+      ],
+      "source_refs": [
+        "analog_sedra",
+        "analog_razavi"
+      ]
+    },
+    {
+      "id": "analog.clipper",
+      "label": "限幅电路",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.diode_app",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Clipper"
+      ],
+      "source_refs": [
+        "analog_sedra",
+        "analog_razavi"
+      ]
+    },
+    {
+      "id": "analog.clamper",
+      "label": "钳位电路",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.diode_app",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Clamper"
+      ],
+      "source_refs": [
+        "analog_sedra",
+        "analog_razavi"
+      ]
+    },
+    {
+      "id": "analog.rectifier",
+      "label": "整流电路",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.diode_app",
+      "origin": "refined",
+      "original_labels": [
+        "整流电路"
+      ],
+      "aliases": [
+        "Rectifier"
+      ],
+      "source_refs": [
+        "analog_sedra",
+        "analog_razavi"
+      ]
+    },
+    {
+      "id": "analog.zener",
+      "label": "稳压二极管",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.diode_app",
+      "origin": "refined",
+      "original_labels": [
+        "稳压二极管"
+      ],
+      "aliases": [
+        "Zener"
+      ],
+      "source_refs": [
+        "analog_sedra",
+        "analog_razavi"
+      ]
+    },
+    {
+      "id": "analog.led",
+      "label": "LED",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.diode_app",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "LED"
+      ],
+      "source_refs": [
+        "analog_sedra",
+        "analog_razavi"
+      ]
+    },
+    {
+      "id": "analog.photodiode",
+      "label": "光电二极管",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.diode_app",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Photodiode"
+      ],
+      "source_refs": [
+        "analog_sedra",
+        "analog_razavi"
+      ]
+    },
+    {
+      "id": "analog.diode_selection",
+      "label": "二极管选型",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.diode_app",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Selection"
+      ],
+      "source_refs": [
+        "analog_sedra",
+        "analog_razavi"
+      ]
+    },
+    {
+      "id": "analog.bjt_amp",
+      "label": "双极型晶体管",
+      "kind": "module",
+      "course": "analog",
+      "parent": "course.analog",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "analog_sedra",
+        "analog_razavi"
+      ]
+    },
+    {
+      "id": "analog.bjt",
+      "label": "三极管 BJT",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.bjt_amp",
+      "origin": "refined",
+      "original_labels": [
+        "晶体三极管"
+      ],
+      "aliases": [
+        "BJT"
+      ],
+      "source_refs": [
+        "analog_sedra",
+        "analog_razavi"
+      ]
+    },
+    {
+      "id": "analog.bjt_structure",
+      "label": "结构与类型",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.bjt_amp",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "NPN/PNP"
+      ],
+      "source_refs": [
+        "analog_sedra",
+        "analog_razavi"
+      ]
+    },
+    {
+      "id": "analog.current_gain",
+      "label": "电流放大系数",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.bjt_amp",
+      "origin": "refined",
+      "original_labels": [
+        "电流分配关系"
+      ],
+      "aliases": [
+        "β"
+      ],
+      "source_refs": [
+        "analog_sedra",
+        "analog_razavi"
+      ]
+    },
+    {
+      "id": "analog.bjt_characteristic",
+      "label": "输入/输出特性",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.bjt_amp",
+      "origin": "refined",
+      "original_labels": [
+        "共射特性曲线"
+      ],
+      "aliases": [
+        "Characteristics"
+      ],
+      "source_refs": [
+        "analog_sedra",
+        "analog_razavi"
+      ]
+    },
+    {
+      "id": "analog.operating_regions",
+      "label": "工作区",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.bjt_amp",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "放大/饱和/截止"
+      ],
+      "source_refs": [
+        "analog_sedra",
+        "analog_razavi"
+      ]
+    },
+    {
+      "id": "analog.bjt_biasing",
+      "label": "偏置电路",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.bjt_amp",
+      "origin": "refined",
+      "original_labels": [
+        "偏置电路"
+      ],
+      "aliases": [
+        "Biasing"
+      ],
+      "source_refs": [
+        "analog_sedra",
+        "analog_razavi"
+      ]
+    },
+    {
+      "id": "analog.common_emitter",
+      "label": "共射组态",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.bjt_amp",
+      "origin": "refined",
+      "original_labels": [
+        "单管共射放大电路"
+      ],
+      "aliases": [
+        "Common Emitter"
+      ],
+      "source_refs": [
+        "analog_sedra",
+        "analog_razavi"
+      ]
+    },
+    {
+      "id": "analog.common_base",
+      "label": "共基组态",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.bjt_amp",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Common Base"
+      ],
+      "source_refs": [
+        "analog_sedra",
+        "analog_razavi"
+      ]
+    },
+    {
+      "id": "analog.common_collector",
+      "label": "共集组态",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.bjt_amp",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Common Collector"
+      ],
+      "source_refs": [
+        "analog_sedra",
+        "analog_razavi"
+      ]
+    },
+    {
+      "id": "analog.bjt_switch",
+      "label": "三极管开关",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.bjt_amp",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Switch"
+      ],
+      "source_refs": [
+        "analog_sedra",
+        "analog_razavi"
+      ]
+    },
+    {
+      "id": "analog.fet_amp",
+      "label": "场效应管",
+      "kind": "module",
+      "course": "analog",
+      "parent": "course.analog",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "analog_sedra",
+        "analog_razavi"
+      ]
+    },
+    {
+      "id": "analog.fet",
+      "label": "场效应管 FET",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.fet_amp",
+      "origin": "refined",
+      "original_labels": [
+        "场效应管"
+      ],
+      "aliases": [
+        "FET"
+      ],
+      "source_refs": [
+        "analog_sedra",
+        "analog_razavi"
+      ]
+    },
+    {
+      "id": "analog.jfet",
+      "label": "结型场效应管",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.fet_amp",
+      "origin": "refined",
+      "original_labels": [
+        "结型场效应管"
+      ],
+      "aliases": [
+        "JFET"
+      ],
+      "source_refs": [
+        "analog_sedra",
+        "analog_razavi"
+      ]
+    },
+    {
+      "id": "analog.mosfet",
+      "label": "MOSFET",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.fet_amp",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "MOSFET"
+      ],
+      "source_refs": [
+        "analog_sedra",
+        "analog_razavi"
+      ]
+    },
+    {
+      "id": "analog.transfer_characteristic",
+      "label": "转移特性",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.fet_amp",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Transfer"
+      ],
+      "source_refs": [
+        "analog_sedra",
+        "analog_razavi"
+      ]
+    },
+    {
+      "id": "analog.fet_biasing",
+      "label": "场效应管偏置",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.fet_amp",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Biasing"
+      ],
+      "source_refs": [
+        "analog_sedra",
+        "analog_razavi"
+      ]
+    },
+    {
+      "id": "analog.common_source",
+      "label": "共源放大",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.fet_amp",
+      "origin": "refined",
+      "original_labels": [
+        "单管共源放大电路"
+      ],
+      "aliases": [
+        "Common Source"
+      ],
+      "source_refs": [
+        "analog_sedra",
+        "analog_razavi"
+      ]
+    },
+    {
+      "id": "analog.fet_switch",
+      "label": "场效应管开关",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.fet_amp",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Switch"
+      ],
+      "source_refs": [
+        "analog_sedra",
+        "analog_razavi"
+      ]
+    },
+    {
+      "id": "analog.fet_comparison",
+      "label": "FET 与 BJT 比较",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.fet_amp",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Comparison"
+      ],
+      "source_refs": [
+        "analog_sedra",
+        "analog_razavi"
+      ]
+    },
+    {
+      "id": "analog.amplifiers",
+      "label": "基本放大电路",
+      "kind": "module",
+      "course": "analog",
+      "parent": "course.analog",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "analog_sedra"
+      ]
+    },
+    {
+      "id": "analog.amplifier",
+      "label": "放大电路",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.amplifiers",
+      "origin": "refined",
+      "original_labels": [
+        "放大电路"
+      ],
+      "aliases": [
+        "Amplifier"
+      ],
+      "source_refs": [
+        "analog_sedra"
+      ]
+    },
+    {
+      "id": "analog.performance_metrics",
+      "label": "放大电路指标",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.amplifiers",
+      "origin": "refined",
+      "original_labels": [
+        "放大电路的性能指标"
+      ],
+      "aliases": [
+        "增益/输入输出电阻"
+      ],
+      "source_refs": [
+        "analog_sedra"
+      ]
+    },
+    {
+      "id": "analog.ce_amplifier",
+      "label": "共射放大电路",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.amplifiers",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "CE Amplifier"
+      ],
+      "source_refs": [
+        "analog_sedra"
+      ]
+    },
+    {
+      "id": "analog.static_analysis",
+      "label": "放大电路静态分析",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.amplifiers",
+      "origin": "refined",
+      "original_labels": [
+        "静态工作点"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "analog_sedra"
+      ]
+    },
+    {
+      "id": "analog.static_detail",
+      "label": "共射静态工作点",
+      "kind": "detail",
+      "course": "analog",
+      "parent": "analog.static_analysis",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "IB/IC/UCE"
+      ],
+      "source_refs": [
+        "analog_sedra"
+      ]
+    },
+    {
+      "id": "analog.dynamic_analysis",
+      "label": "动态分析",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.amplifiers",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "微变等效"
+      ],
+      "source_refs": [
+        "analog_sedra"
+      ]
+    },
+    {
+      "id": "analog.equivalent_circuit",
+      "label": "等效电路法",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.amplifiers",
+      "origin": "refined",
+      "original_labels": [
+        "等效电路法"
+      ],
+      "aliases": [
+        "Hybrid-π"
+      ],
+      "source_refs": [
+        "analog_sedra"
+      ]
+    },
+    {
+      "id": "analog.multistage",
+      "label": "多级放大",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.amplifiers",
+      "origin": "refined",
+      "original_labels": [
+        "多级放大电路"
+      ],
+      "aliases": [
+        "Multistage"
+      ],
+      "source_refs": [
+        "analog_sedra"
+      ]
+    },
+    {
+      "id": "analog.coupling",
+      "label": "耦合方式",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.amplifiers",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "阻容/直接"
+      ],
+      "source_refs": [
+        "analog_sedra"
+      ]
+    },
+    {
+      "id": "analog.differential_amp",
+      "label": "差分放大",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.amplifiers",
+      "origin": "refined",
+      "original_labels": [
+        "差分放大电路"
+      ],
+      "aliases": [
+        "Differential"
+      ],
+      "source_refs": [
+        "analog_sedra"
+      ]
+    },
+    {
+      "id": "analog.cmrr",
+      "label": "共模抑制比",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.amplifiers",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "CMRR"
+      ],
+      "source_refs": [
+        "analog_sedra"
+      ]
+    },
+    {
+      "id": "analog.current_source",
+      "label": "电流源",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.amplifiers",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Current Source"
+      ],
+      "source_refs": [
+        "analog_sedra"
+      ]
+    },
+    {
+      "id": "analog.frequency",
+      "label": "频率响应与多级放大",
+      "kind": "module",
+      "course": "analog",
+      "parent": "course.analog",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "analog_sedra"
+      ]
+    },
+    {
+      "id": "analog.frequency_response",
+      "label": "频率响应",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.frequency",
+      "origin": "refined",
+      "original_labels": [
+        "频率响应"
+      ],
+      "aliases": [
+        "Frequency Response"
+      ],
+      "source_refs": [
+        "analog_sedra"
+      ]
+    },
+    {
+      "id": "analog.bode",
+      "label": "波特图",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.frequency",
+      "origin": "refined",
+      "original_labels": [
+        "波特图"
+      ],
+      "aliases": [
+        "Bode"
+      ],
+      "source_refs": [
+        "analog_sedra"
+      ]
+    },
+    {
+      "id": "analog.low_frequency",
+      "label": "低频响应",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.frequency",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Low Frequency"
+      ],
+      "source_refs": [
+        "analog_sedra"
+      ]
+    },
+    {
+      "id": "analog.high_frequency",
+      "label": "高频响应",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.frequency",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "High Frequency"
+      ],
+      "source_refs": [
+        "analog_sedra"
+      ]
+    },
+    {
+      "id": "analog.miller",
+      "label": "密勒效应",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.frequency",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Miller"
+      ],
+      "source_refs": [
+        "analog_sedra"
+      ]
+    },
+    {
+      "id": "analog.gain_bandwidth",
+      "label": "增益带宽积",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.frequency",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "GBW"
+      ],
+      "source_refs": [
+        "analog_sedra"
+      ]
+    },
+    {
+      "id": "analog.slew_rate",
+      "label": "压摆率",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.frequency",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Slew Rate"
+      ],
+      "source_refs": [
+        "analog_sedra"
+      ]
+    },
+    {
+      "id": "analog.stability",
+      "label": "稳定性",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.frequency",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "analog_sedra"
+      ]
+    },
+    {
+      "id": "analog.compensation",
+      "label": "频率补偿",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.frequency",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Compensation"
+      ],
+      "source_refs": [
+        "analog_sedra"
+      ]
+    },
+    {
+      "id": "analog.feedback_amp",
+      "label": "反馈放大电路",
+      "kind": "module",
+      "course": "analog",
+      "parent": "course.analog",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "analog_sedra"
+      ]
+    },
+    {
+      "id": "analog.feedback",
+      "label": "反馈",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.feedback_amp",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Feedback"
+      ],
+      "source_refs": [
+        "analog_sedra"
+      ]
+    },
+    {
+      "id": "analog.negative_feedback",
+      "label": "负反馈",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.feedback_amp",
+      "origin": "refined",
+      "original_labels": [
+        "负反馈放大电路"
+      ],
+      "aliases": [
+        "Negative Feedback"
+      ],
+      "source_refs": [
+        "analog_sedra"
+      ]
+    },
+    {
+      "id": "analog.feedback_types",
+      "label": "反馈组态",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.feedback_amp",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "电压/电流/串联/并联"
+      ],
+      "source_refs": [
+        "analog_sedra"
+      ]
+    },
+    {
+      "id": "analog.feedback_judgment",
+      "label": "反馈极性判断",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.feedback_amp",
+      "origin": "refined",
+      "original_labels": [
+        "反馈极性的判断"
+      ],
+      "aliases": [
+        "瞬时极性法"
+      ],
+      "source_refs": [
+        "analog_sedra"
+      ]
+    },
+    {
+      "id": "analog.feedback_detail",
+      "label": "负反馈判断方法",
+      "kind": "detail",
+      "course": "analog",
+      "parent": "analog.feedback",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "有无/极性/组态"
+      ],
+      "source_refs": [
+        "analog_sedra"
+      ]
+    },
+    {
+      "id": "analog.feedback_effect",
+      "label": "负反馈对性能影响",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.feedback_amp",
+      "origin": "refined",
+      "original_labels": [
+        "负反馈对放大电路性能的影响"
+      ],
+      "aliases": [
+        "增益/带宽/失真"
+      ],
+      "source_refs": [
+        "analog_sedra"
+      ]
+    },
+    {
+      "id": "analog.input_output_resistance",
+      "label": "输入/输出电阻",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.feedback_amp",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Ri/Ro"
+      ],
+      "source_refs": [
+        "analog_sedra"
+      ]
+    },
+    {
+      "id": "analog.bandwidth_feedback",
+      "label": "展宽频带",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.feedback_amp",
+      "origin": "retained",
+      "original_labels": [
+        "展宽频带"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "analog_sedra"
+      ]
+    },
+    {
+      "id": "analog.distortion_feedback",
+      "label": "减小失真",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.feedback_amp",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Distortion"
+      ],
+      "source_refs": [
+        "analog_sedra"
+      ]
+    },
+    {
+      "id": "analog.oscillation_condition",
+      "label": "自激振荡条件",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.feedback_amp",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Oscillation"
+      ],
+      "source_refs": [
+        "analog_sedra"
+      ]
+    },
+    {
+      "id": "analog.opamp_circuits",
+      "label": "集成运放与运算电路",
+      "kind": "module",
+      "course": "analog",
+      "parent": "course.analog",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "analog_opamp",
+        "analog_ti"
+      ]
+    },
+    {
+      "id": "analog.opamp",
+      "label": "集成运放",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.opamp_circuits",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Op-Amp"
+      ],
+      "source_refs": [
+        "analog_opamp",
+        "analog_ti"
+      ]
+    },
+    {
+      "id": "analog.ideal_opamp",
+      "label": "理想运放",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.opamp_circuits",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Virtual Short"
+      ],
+      "source_refs": [
+        "analog_opamp",
+        "analog_ti"
+      ]
+    },
+    {
+      "id": "analog.virtual_short",
+      "label": "虚短与虚断",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.opamp_circuits",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Virtual Short/Open"
+      ],
+      "source_refs": [
+        "analog_opamp",
+        "analog_ti"
+      ]
+    },
+    {
+      "id": "analog.virtual_short_detail",
+      "label": "虚短虚断应用",
+      "kind": "detail",
+      "course": "analog",
+      "parent": "analog.virtual_short",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "节点法"
+      ],
+      "source_refs": [
+        "analog_opamp",
+        "analog_ti"
+      ]
+    },
+    {
+      "id": "analog.inverting",
+      "label": "反相比例运算",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.opamp_circuits",
+      "origin": "refined",
+      "original_labels": [
+        "反相比例运算电路"
+      ],
+      "aliases": [
+        "Inverting"
+      ],
+      "source_refs": [
+        "analog_opamp",
+        "analog_ti"
+      ]
+    },
+    {
+      "id": "analog.noninverting",
+      "label": "同相比例运算",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.opamp_circuits",
+      "origin": "refined",
+      "original_labels": [
+        "同相比例运算电路"
+      ],
+      "aliases": [
+        "Non-inverting"
+      ],
+      "source_refs": [
+        "analog_opamp",
+        "analog_ti"
+      ]
+    },
+    {
+      "id": "analog.follower",
+      "label": "电压跟随器",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.opamp_circuits",
+      "origin": "refined",
+      "original_labels": [
+        "电压跟随器"
+      ],
+      "aliases": [
+        "Follower"
+      ],
+      "source_refs": [
+        "analog_opamp",
+        "analog_ti"
+      ]
+    },
+    {
+      "id": "analog.summing",
+      "label": "求和运算",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.opamp_circuits",
+      "origin": "refined",
+      "original_labels": [
+        "求和运算电路"
+      ],
+      "aliases": [
+        "Summing"
+      ],
+      "source_refs": [
+        "analog_opamp",
+        "analog_ti"
+      ]
+    },
+    {
+      "id": "analog.differential_circuit",
+      "label": "差分运算",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.opamp_circuits",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Differential"
+      ],
+      "source_refs": [
+        "analog_opamp",
+        "analog_ti"
+      ]
+    },
+    {
+      "id": "analog.integrator",
+      "label": "积分运算",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.opamp_circuits",
+      "origin": "refined",
+      "original_labels": [
+        "积分运算电路"
+      ],
+      "aliases": [
+        "Integrator"
+      ],
+      "source_refs": [
+        "analog_opamp",
+        "analog_ti"
+      ]
+    },
+    {
+      "id": "analog.differentiator",
+      "label": "微分运算",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.opamp_circuits",
+      "origin": "refined",
+      "original_labels": [
+        "微分运算电路"
+      ],
+      "aliases": [
+        "Differentiator"
+      ],
+      "source_refs": [
+        "analog_opamp",
+        "analog_ti"
+      ]
+    },
+    {
+      "id": "analog.log_antilog",
+      "label": "对数/指数运算",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.opamp_circuits",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Log/Antilog"
+      ],
+      "source_refs": [
+        "analog_opamp",
+        "analog_ti"
+      ]
+    },
+    {
+      "id": "analog.comparator",
+      "label": "比较器",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.opamp_circuits",
+      "origin": "refined",
+      "original_labels": [
+        "电压比较器"
+      ],
+      "aliases": [
+        "Comparator"
+      ],
+      "source_refs": [
+        "analog_opamp",
+        "analog_ti"
+      ]
+    },
+    {
+      "id": "analog.power",
+      "label": "功率放大与直流电源",
+      "kind": "module",
+      "course": "analog",
+      "parent": "course.analog",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "analog_sedra",
+        "analog_ti"
+      ]
+    },
+    {
+      "id": "analog.power_amp",
+      "label": "功率放大",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.power",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Power Amplifier"
+      ],
+      "source_refs": [
+        "analog_sedra",
+        "analog_ti"
+      ]
+    },
+    {
+      "id": "analog.class_a",
+      "label": "甲类功放",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.power",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Class A"
+      ],
+      "source_refs": [
+        "analog_sedra",
+        "analog_ti"
+      ]
+    },
+    {
+      "id": "analog.class_b",
+      "label": "乙类功放",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.power",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Class B"
+      ],
+      "source_refs": [
+        "analog_sedra",
+        "analog_ti"
+      ]
+    },
+    {
+      "id": "analog.class_ab",
+      "label": "甲乙类功放",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.power",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Class AB"
+      ],
+      "source_refs": [
+        "analog_sedra",
+        "analog_ti"
+      ]
+    },
+    {
+      "id": "analog.ocl",
+      "label": "OCL 电路",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.power",
+      "origin": "refined",
+      "original_labels": [
+        "OCL电路"
+      ],
+      "aliases": [
+        "OCL"
+      ],
+      "source_refs": [
+        "analog_sedra",
+        "analog_ti"
+      ]
+    },
+    {
+      "id": "analog.otl",
+      "label": "OTL 电路",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.power",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "OTL"
+      ],
+      "source_refs": [
+        "analog_sedra",
+        "analog_ti"
+      ]
+    },
+    {
+      "id": "analog.efficiency",
+      "label": "效率",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.power",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "analog_sedra",
+        "analog_ti"
+      ]
+    },
+    {
+      "id": "analog.distortion_power",
+      "label": "非线性失真",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.power",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Distortion"
+      ],
+      "source_refs": [
+        "analog_sedra",
+        "analog_ti"
+      ]
+    },
+    {
+      "id": "analog.rectifier_filter",
+      "label": "整流滤波",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.power",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Rectifier/Filter"
+      ],
+      "source_refs": [
+        "analog_sedra",
+        "analog_ti"
+      ]
+    },
+    {
+      "id": "analog.linear_regulator",
+      "label": "线性稳压",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.power",
+      "origin": "refined",
+      "original_labels": [
+        "串联型稳压电路"
+      ],
+      "aliases": [
+        "Linear Regulator"
+      ],
+      "source_refs": [
+        "analog_sedra",
+        "analog_ti"
+      ]
+    },
+    {
+      "id": "analog.switching_regulator",
+      "label": "开关稳压",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.power",
+      "origin": "refined",
+      "original_labels": [
+        "开关型稳压电路"
+      ],
+      "aliases": [
+        "Switching Regulator"
+      ],
+      "source_refs": [
+        "analog_sedra",
+        "analog_ti"
+      ]
+    },
+    {
+      "id": "analog.oscillators",
+      "label": "波形发生与信号转换",
+      "kind": "module",
+      "course": "analog",
+      "parent": "course.analog",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "analog_sedra"
+      ]
+    },
+    {
+      "id": "analog.oscillator",
+      "label": "振荡电路",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.oscillators",
+      "origin": "refined",
+      "original_labels": [
+        "正弦波振荡电路"
+      ],
+      "aliases": [
+        "Oscillator"
+      ],
+      "source_refs": [
+        "analog_sedra"
+      ]
+    },
+    {
+      "id": "analog.rc_oscillator",
+      "label": "RC 振荡",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.oscillators",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "RC Oscillator"
+      ],
+      "source_refs": [
+        "analog_sedra"
+      ]
+    },
+    {
+      "id": "analog.lc_oscillator",
+      "label": "LC 振荡",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.oscillators",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "LC Oscillator"
+      ],
+      "source_refs": [
+        "analog_sedra"
+      ]
+    },
+    {
+      "id": "analog.crystal_oscillator",
+      "label": "石英晶体振荡",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.oscillators",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Crystal"
+      ],
+      "source_refs": [
+        "analog_sedra"
+      ]
+    },
+    {
+      "id": "analog.waveform_generator",
+      "label": "波形发生器",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.oscillators",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Waveform"
+      ],
+      "source_refs": [
+        "analog_sedra"
+      ]
+    },
+    {
+      "id": "analog.square_triangle",
+      "label": "方波/三角波",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.oscillators",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Square/Triangle"
+      ],
+      "source_refs": [
+        "analog_sedra"
+      ]
+    },
+    {
+      "id": "analog.vco",
+      "label": "压控振荡",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.oscillators",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "VCO"
+      ],
+      "source_refs": [
+        "analog_sedra"
+      ]
+    },
+    {
+      "id": "analog.pll",
+      "label": "锁相环",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.oscillators",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "PLL"
+      ],
+      "source_refs": [
+        "analog_sedra"
+      ]
+    },
+    {
+      "id": "analog.signal_conversion",
+      "label": "信号转换",
+      "kind": "concept",
+      "course": "analog",
+      "parent": "analog.oscillators",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Conversion"
+      ],
+      "source_refs": [
+        "analog_sedra"
+      ]
+    }
+  ],
+  "summary": {
+    "modules": 10,
+    "knowledge_points": 102,
+    "details": 3,
+    "from_svg": 39,
+    "added": 63,
+    "per_module": [
+      {
+        "module": "analog.semiconductors",
+        "label": "半导体基础",
+        "points": 10
+      },
+      {
+        "module": "analog.diode_app",
+        "label": "二极管及其应用",
+        "points": 10
+      },
+      {
+        "module": "analog.bjt_amp",
+        "label": "双极型晶体管",
+        "points": 10
+      },
+      {
+        "module": "analog.fet_amp",
+        "label": "场效应管",
+        "points": 8
+      },
+      {
+        "module": "analog.amplifiers",
+        "label": "基本放大电路",
+        "points": 12
+      },
+      {
+        "module": "analog.frequency",
+        "label": "频率响应与多级放大",
+        "points": 9
+      },
+      {
+        "module": "analog.feedback_amp",
+        "label": "反馈放大电路",
+        "points": 10
+      },
+      {
+        "module": "analog.opamp_circuits",
+        "label": "集成运放与运算电路",
+        "points": 13
+      },
+      {
+        "module": "analog.power",
+        "label": "功率放大与直流电源",
+        "points": 11
+      },
+      {
+        "module": "analog.oscillators",
+        "label": "波形发生与信号转换",
+        "points": 9
+      }
+    ],
+    "errors": []
+  }
+}

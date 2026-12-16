@@ -1,0 +1,50 @@
+[
+  {
+    "course": "dm",
+    "filename": "离散数学.svg",
+    "bytes": 691299,
+    "sha256": "d8eb0d57bb81e159b87efa1570da3719dae6f020c5f9d524a0c7a5cc4b17f0d9",
+    "text_count": 441,
+    "unique_text_count": 330
+  },
+  {
+    "course": "de",
+    "filename": "数字电子技术.svg",
+    "bytes": 2546376,
+    "sha256": "bda49184fd5ebb2b8aa034c3e81cd0dfd3ade7b7f57a412fbe04b855ab1b1c17",
+    "text_count": 541,
+    "unique_text_count": 454
+  },
+  {
+    "course": "co",
+    "filename": "计算机组成原理.svg",
+    "bytes": 2154541,
+    "sha256": "8682960be18c52b93547e9894ca348eefd2445eb0576059979505df3febe5844",
+    "text_count": 1103,
+    "unique_text_count": 731
+  },
+  {
+    "course": "c",
+    "filename": "高级语言程序设计（c语言）.svg",
+    "bytes": 972998,
+    "sha256": "7adf763c290cf1e9bf346b7d09af70b279245dcd7385799a86b636658b9d706b",
+    "text_count": 523,
+    "unique_text_count": 339
+  },
+  {
+    "course": "cp",
+    "filename": "编译原理.svg",
+    "bytes": 52587662,
+    "sha256": "6ee85c2fc7f9c53aeb42087afe895032b92a7cedce8acf7d5e5bc91f365c264b",
+    "text_count": 1823,
+    "unique_text_count": 1605
+  },
+  {
+    "course": "os",
+    "filename": "操作系统.svg",
+    "bytes": 1628553,
+    "sha256": "0d4fc831fc395e19b68d9c15a3a187934345b85064cd87cb4ec40e1a3ab92993",
+    "text_count": 489,
+    "unique_text_count": 467
+  }
+]

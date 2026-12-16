@@ -1,0 +1,50 @@
+{
+  "date": "2026-10-28",
+  "renderer": "AntV G6 5.1.1",
+  "view_version": "网络视图 v2",
+  "data_version": "核心关系 v1",
+  "checks": {
+    "full_graph_nodes": 646,
+    "knowledge_points": 582,
+    "modules": 58,
+    "semantic_relations": 604,
+    "hierarchy_edges": 640,
+    "cross_course_relations": 107,
+    "course_projection_nodes": 6,
+    "course_aggregate_edges": 13,
+    "course_internal_relations": 497,
+    "module_projection_nodes": 64,
+    "themes_strict_scope": {
+      "compile_execute": 33,
+      "logic_hardware": 25,
+      "memory": 30,
+      "calls": 22,
+      "concurrency": 16,
+      "formal_compiler": 24
+    },
+    "type_filter_transformation": 53,
+    "alias_search_TLB": true,
+    "search_outside_theme_returns_all": true,
+    "node_click_and_expand": true,
+    "aggregated_edge_click_original_relations": true,
+    "local_neighbors_and_ancestors": true,
+    "clear_selection_clears_hash_and_details": true,
+    "dark_light_switch": true,
+    "png_download": true,
+    "mobile_390x844_no_horizontal_overflow": true,
+    "keyboard_search_zoom_and_fit": true,
+    "mobile_panel_focus_return": true,
+    "desktop_1600x1000": true,
+    "console_errors": 0,
+    "browser_data_equals_json": true,
+    "external_script_dependencies": 0
+  },
+  "testing_note": "浏览器自动验收通过本机 HTTP 完成；主网页内嵌全部运行代码和数据。没有用自动化浏览器验证 file:// 协议。",
+  "sha256": {
+    "network-engine.js": "71a68dc908108345518a2c7771e0f49954653c5cedf14bbdd35e05c610868ae0",
+    "network-viewer.html": "a26c4045e6e91f911ebaa587c6fd7f51407b5fc384b795e1c10452b7b4419e26",
+    "知识关系浏览.html": "abc2602adc44c88e4206329a61f6382c2f4bd7420920522025c1d8385b28b15b",
+    "data/knowledge-graph.json": "3dfdc8652fcc90929b6f10bb4bd05ba792bd925d14eab672d3132e62ba1125e6",
+    "vendor/g6-5.1.1.min.js": "3e091a94fd08994a383ff34bfba256bb8e382e4be4042197a206d2ecc0957331"
+  }
+}

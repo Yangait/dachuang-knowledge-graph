@@ -1,0 +1,11 @@
+﻿import { chromium } from "@playwright/test";
+const browser = await chromium.launch({ channel: "msedge" });
+const page = await browser.newPage({ viewport: { width: 320, height: 700 } });
+await page.goto("http://127.0.0.1:4176/", { waitUntil: "load" });
+await page.waitForSelector('#graph-status[data-loading="false"]', { timeout: 60000 });
+await page.waitForTimeout(700);
+await page.screenshot({ path: "C:/Users/30275/Desktop/大创二dsh/__m320.png" });
+const box = await page.locator('.topbar').boundingBox();
+const title = await page.locator('#scope-title').boundingBox();
+console.log(JSON.stringify({ headerH: box?.height, titleTop: title?.y, overflow: await page.evaluate(() => document.documentElement.scrollWidth > innerWidth) }));
+await browser.close();

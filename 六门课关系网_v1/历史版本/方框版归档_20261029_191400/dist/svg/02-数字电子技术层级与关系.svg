@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="3930" viewBox="0 0 1560 3930" role="img"><title>数字电子技术知识层级与跨课程关系摘选</title><rect width="100%" height="100%" fill="#fff"/><g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif"><text x="48" y="63" font-size="32" fill="#b76b24" font-weight="700">数字电子技术 · 知识层级</text>
+<text x="48" y="104" font-size="17" fill="#24364b" font-weight="400">模块 → 知识点；底部列出部分跨课连接。完整关系与适用条件见阅读入口。</text>
+<rect x="36" y="145" width="1488" height="175" rx="9" fill="#f3f6fa"/>
+<text x="55" y="180" font-size="21" fill="#b76b24" font-weight="700">数制与编码</text>
+<text x="60" y="217" font-size="18" fill="#24364b" font-weight="400">• 二进制</text>
+<text x="550" y="217" font-size="18" fill="#24364b" font-weight="400">• 十进制</text>
+<text x="1040" y="217" font-size="18" fill="#24364b" font-weight="400">• 十六进制</text>
+<text x="60" y="254" font-size="18" fill="#24364b" font-weight="400">• 进制转换</text>
+<text x="550" y="254" font-size="18" fill="#24364b" font-weight="400">• 8421 BCD码</text>
+<text x="1040" y="254" font-size="18" fill="#24364b" font-weight="400">• 格雷码</text>
+<text x="60" y="291" font-size="18" fill="#24364b" font-weight="400">• 有符号数编码</text>
+<text x="550" y="291" font-size="18" fill="#24364b" font-weight="400">• 补码</text>
+<rect x="36" y="338" width="1488" height="212" rx="9" fill="#f3f6fa"/>
+<text x="55" y="373" font-size="21" fill="#b76b24" font-weight="700">逻辑函数与化简</text>
+<text x="60" y="410" font-size="18" fill="#24364b" font-weight="400">• 布尔变量</text>
+<text x="550" y="410" font-size="18" fill="#24364b" font-weight="400">• 与逻辑</text>
+<text x="1040" y="410" font-size="18" fill="#24364b" font-weight="400">• 或逻辑</text>
+<text x="60" y="447" font-size="18" fill="#24364b" font-weight="400">• 非逻辑</text>
+<text x="550" y="447" font-size="18" fill="#24364b" font-weight="400">• 异或逻辑</text>
+<text x="1040" y="447" font-size="18" fill="#24364b" font-weight="400">• 同或逻辑</text>
+<text x="60" y="484" font-size="18" fill="#24364b" font-weight="400">• 逻辑函数</text>
+<text x="550" y="484" font-size="18" fill="#24364b" font-weight="400">• 逻辑真值表</text>
+<text x="1040" y="484" font-size="18" fill="#24364b" font-weight="400">• 最小项</text>
+<text x="60" y="521" font-size="18" fill="#24364b" font-weight="400">• 无关项</text>
+<text x="550" y="521" font-size="18" fill="#24364b" font-weight="400">• 卡诺图</text>
+<text x="1040" y="521" font-size="18" fill="#24364b" font-weight="400">• 逻辑函数化简</text>
+<rect x="36" y="568" width="1488" height="249" rx="9" fill="#f3f6fa"/>
+<text x="55" y="603" font-size="21" fill="#b76b24" font-weight="700">门电路与电气约束</text>
+<text x="60" y="640" font-size="18" fill="#24364b" font-weight="400">• 与门</text>
+<text x="550" y="640" font-size="18" fill="#24364b" font-weight="400">• 或门</text>
+<text x="1040" y="640" font-size="18" fill="#24364b" font-weight="400">• 非门</text>
+<text x="60" y="677" font-size="18" fill="#24364b" font-weight="400">• 与非门</text>
+<text x="550" y="677" font-size="18" fill="#24364b" font-weight="400">• 或非门</text>
+<text x="1040" y="677" font-size="18" fill="#24364b" font-weight="400">• 异或门</text>
+<text x="60" y="714" font-size="18" fill="#24364b" font-weight="400">• CMOS反相器</text>
+<text x="550" y="714" font-size="18" fill="#24364b" font-weight="400">• TTL门电路</text>
+<text x="1040" y="714" font-size="18" fill="#24364b" font-weight="400">• 噪声容限</text>
+<text x="60" y="751" font-size="18" fill="#24364b" font-weight="400">• 扇出</text>
+<text x="550" y="751" font-size="18" fill="#24364b" font-weight="400">• 传播延迟</text>
+<text x="1040" y="751" font-size="18" fill="#24364b" font-weight="400">• 三态门</text>
+<text x="60" y="788" font-size="18" fill="#24364b" font-weight="400">• 电平转换</text>
+<rect x="36" y="835" width="1488" height="249" rx="9" fill="#f3f6fa"/>
+<text x="55" y="870" font-size="21" fill="#b76b24" font-weight="700">组合逻辑与运算单元</text>
+<text x="60" y="907" font-size="18" fill="#24364b" font-weight="400">• 组合逻辑电路</text>
+<text x="550" y="907" font-size="18" fill="#24364b" font-weight="400">• 编码器</text>
+<text x="1040" y="907" font-size="18" fill="#24364b" font-weight="400">• 优先编码器</text>
+<text x="60" y="944" font-size="18" fill="#24364b" font-weight="400">• 译码器</text>
+<text x="550" y="944" font-size="18" fill="#24364b" font-weight="400">• 多路选择器</text>
+<text x="1040" y="944" font-size="18" fill="#24364b" font-weight="400">• 半加器</text>
+<text x="60" y="981" font-size="18" fill="#24364b" font-weight="400">• ↳ 和位</text>
+<text x="550" y="981" font-size="18" fill="#24364b" font-weight="400">• ↳ 进位位</text>
+<text x="1040" y="981" font-size="18" fill="#24364b" font-weight="400">• 全加器</text>
+<text x="60" y="1018" font-size="18" fill="#24364b" font-weight="400">• ↳ 输入进位</text>
+<text x="550" y="1018" font-size="18" fill="#24364b" font-weight="400">• 串行进位加法器</text>
+<text x="1040" y="1018" font-size="18" fill="#24364b" font-weight="400">• 超前进位加法器</text>
+<text x="60" y="1055" font-size="18" fill="#24364b" font-weight="400">• 数值比较器</text>
+<rect x="36" y="1102" width="1488" height="175" rx="9" fill="#f3f6fa"/>
+<text x="55" y="1137" font-size="21" fill="#b76b24" font-weight="700">锁存器、触发器与寄存器</text>
+<text x="60" y="1174" font-size="18" fill="#24364b" font-weight="400">• SR锁存器</text>
+<text x="550" y="1174" font-size="18" fill="#24364b" font-weight="400">• D锁存器</text>
+<text x="1040" y="1174" font-size="18" fill="#24364b" font-weight="400">• D触发器</text>
+<text x="60" y="1211" font-size="18" fill="#24364b" font-weight="400">• JK触发器</text>
+<text x="550" y="1211" font-size="18" fill="#24364b" font-weight="400">• T触发器</text>
+<text x="1040" y="1211" font-size="18" fill="#24364b" font-weight="400">• 寄存器</text>
+<text x="60" y="1248" font-size="18" fill="#24364b" font-weight="400">• 移位寄存器</text>
+<text x="550" y="1248" font-size="18" fill="#24364b" font-weight="400">• 异步置位与复位</text>
+<text x="1040" y="1248" font-size="18" fill="#24364b" font-weight="400">• 双稳态反馈</text>
+<rect x="36" y="1295" width="1488" height="175" rx="9" fill="#f3f6fa"/>
+<text x="55" y="1330" font-size="21" fill="#b76b24" font-weight="700">时序电路与状态机</text>
+<text x="60" y="1367" font-size="18" fill="#24364b" font-weight="400">• 时序逻辑电路</text>
+<text x="550" y="1367" font-size="18" fill="#24364b" font-weight="400">• 状态变量</text>
+<text x="1040" y="1367" font-size="18" fill="#24364b" font-weight="400">• 状态转换图</text>
+<text x="60" y="1404" font-size="18" fill="#24364b" font-weight="400">• 状态转换表</text>
+<text x="550" y="1404" font-size="18" fill="#24364b" font-weight="400">• 次态逻辑</text>
+<text x="1040" y="1404" font-size="18" fill="#24364b" font-weight="400">• 输出逻辑</text>
+<text x="60" y="1441" font-size="18" fill="#24364b" font-weight="400">• Moore型状态机</text>
+<text x="550" y="1441" font-size="18" fill="#24364b" font-weight="400">• Mealy型状态机</text>
+<text x="1040" y="1441" font-size="18" fill="#24364b" font-weight="400">• 计数器</text>
+<rect x="36" y="1488" width="1488" height="175" rx="9" fill="#f3f6fa"/>
+<text x="55" y="1523" font-size="21" fill="#b76b24" font-weight="700">时钟与时序约束</text>
+<text x="60" y="1560" font-size="18" fill="#24364b" font-weight="400">• 时钟有效边沿</text>
+<text x="550" y="1560" font-size="18" fill="#24364b" font-weight="400">• 建立时间</text>
+<text x="1040" y="1560" font-size="18" fill="#24364b" font-weight="400">• 保持时间</text>
+<text x="60" y="1597" font-size="18" fill="#24364b" font-weight="400">• 时钟偏斜</text>
+<text x="550" y="1597" font-size="18" fill="#24364b" font-weight="400">• 亚稳态</text>
+<text x="1040" y="1597" font-size="18" fill="#24364b" font-weight="400">• 同步器</text>
+<text x="60" y="1634" font-size="18" fill="#24364b" font-weight="400">• 逻辑冒险</text>
+<rect x="36" y="1681" width="1488" height="175" rx="9" fill="#f3f6fa"/>
+<text x="55" y="1716" font-size="21" fill="#b76b24" font-weight="700">半导体存储器</text>
+<text x="60" y="1753" font-size="18" fill="#24364b" font-weight="400">• 静态随机存储器</text>
+<text x="550" y="1753" font-size="18" fill="#24364b" font-weight="400">• 动态随机存储器</text>
+<text x="1040" y="1753" font-size="18" fill="#24364b" font-weight="400">• 刷新</text>
+<text x="60" y="1790" font-size="18" fill="#24364b" font-weight="400">• 只读存储器</text>
+<text x="550" y="1790" font-size="18" fill="#24364b" font-weight="400">• 地址译码器</text>
+<text x="1040" y="1790" font-size="18" fill="#24364b" font-weight="400">• 读写控制电路</text>
+<text x="60" y="1827" font-size="18" fill="#24364b" font-weight="400">• 存储字长</text>
+<text x="550" y="1827" font-size="18" fill="#24364b" font-weight="400">• 存储深度</text>
+<text x="1040" y="1827" font-size="18" fill="#24364b" font-weight="400">• 存储容量</text>
+<rect x="36" y="1874" width="1488" height="138" rx="9" fill="#f3f6fa"/>
+<text x="55" y="1909" font-size="21" fill="#b76b24" font-weight="700">硬件描述与设计验证</text>
+<text x="60" y="1946" font-size="18" fill="#24364b" font-weight="400">• 硬件描述语言</text>
+<text x="550" y="1946" font-size="18" fill="#24364b" font-weight="400">• 逻辑仿真</text>
+<text x="1040" y="1946" font-size="18" fill="#24364b" font-weight="400">• 测试向量</text>
+<text x="60" y="1983" font-size="18" fill="#24364b" font-weight="400">• 层次化设计</text>
+<rect x="36" y="2030" width="1488" height="212" rx="9" fill="#f3f6fa"/>
+<text x="55" y="2065" font-size="21" fill="#b76b24" font-weight="700">脉冲与数模接口</text>
+<text x="60" y="2102" font-size="18" fill="#24364b" font-weight="400">• 施密特触发器</text>
+<text x="550" y="2102" font-size="18" fill="#24364b" font-weight="400">• 单稳态电路</text>
+<text x="1040" y="2102" font-size="18" fill="#24364b" font-weight="400">• 多谐振荡电路</text>
+<text x="60" y="2139" font-size="18" fill="#24364b" font-weight="400">• 555定时器</text>
+<text x="550" y="2139" font-size="18" fill="#24364b" font-weight="400">• 模数转换器</text>
+<text x="1040" y="2139" font-size="18" fill="#24364b" font-weight="400">• 数模转换器</text>
+<text x="60" y="2176" font-size="18" fill="#24364b" font-weight="400">• 采样</text>
+<text x="550" y="2176" font-size="18" fill="#24364b" font-weight="400">• 量化</text>
+<text x="1040" y="2176" font-size="18" fill="#24364b" font-weight="400">• 转换分辨率</text>
+<text x="60" y="2213" font-size="18" fill="#24364b" font-weight="400">• 转换误差</text>
+<text x="48" y="2298" font-size="25" fill="#b76b24" font-weight="700">跨课程关系摘选</text>
+<text x="48" y="2335" font-size="17" fill="#24364b" font-weight="400">该课程共有 28 条跨课程关系；以下按目标课程分散选取，全部可在阅读入口筛选。</text>
+<text x="52" y="2375" font-size="18" fill="#24364b" font-weight="400">数字电子技术 / 地址译码器</text>
+<text x="80" y="2404" font-size="18" fill="#b76b24" font-weight="400">→ 可用于字扩展时的片选逻辑 → 计算机组成原理 / 字扩展与位扩展</text>
+<text x="80" y="2433" font-size="15" fill="#586575" font-weight="400">位扩展通常并联数据位；字扩展需要选择目标存储组</text>
+<text x="52" y="2470" font-size="18" fill="#24364b" font-weight="400">C语言 / 位逻辑运算</text>
+<text x="80" y="2499" font-size="18" fill="#b76b24" font-weight="400">→ 逐位与在每一位上对应二值与逻辑 → 数字电子技术 / 与逻辑</text>
+<text x="80" y="2528" font-size="15" fill="#586575" font-weight="400">仅指 &amp;，不等同于 &amp;&amp; 的真假转换和短路行为</text>
+<text x="52" y="2565" font-size="18" fill="#24364b" font-weight="400">离散数学 / 布尔代数</text>
+<text x="80" y="2594" font-size="18" fill="#b76b24" font-weight="400">→ 提供代数描述与变换规则 → 数字电子技术 / 逻辑函数</text>
+<text x="80" y="2623" font-size="15" fill="#586575" font-weight="400">详见关系来源</text>
+<text x="52" y="2660" font-size="18" fill="#24364b" font-weight="400">数字电子技术 / 计数器</text>
+<text x="80" y="2689" font-size="18" fill="#b76b24" font-weight="400">→ 可参与定时中断源的硬件实现 → 操作系统 / 时钟中断</text>
+<text x="80" y="2718" font-size="15" fill="#586575" font-weight="400">还需时钟源、比较与中断控制逻辑；不是所有中断都由计数器产生</text>
+<text x="52" y="2755" font-size="18" fill="#24364b" font-weight="400">数字电子技术 / 存储字长</text>
+<text x="80" y="2784" font-size="18" fill="#b76b24" font-weight="400">→ 是位扩展要达到的存储宽度目标 → 计算机组成原理 / 字扩展与位扩展</text>
+<text x="80" y="2813" font-size="15" fill="#586575" font-weight="400">详见关系来源</text>
+<text x="52" y="2850" font-size="18" fill="#24364b" font-weight="400">C语言 / 位逻辑运算</text>
+<text x="80" y="2879" font-size="18" fill="#b76b24" font-weight="400">→ 逐位或在每一位上对应二值或逻辑 → 数字电子技术 / 或逻辑</text>
+<text x="80" y="2908" font-size="15" fill="#586575" font-weight="400">仅指 |，不等同于 || 的真假转换和短路行为</text>
+<text x="52" y="2945" font-size="18" fill="#24364b" font-weight="400">离散数学 / 德摩根律</text>
+<text x="80" y="2974" font-size="18" fill="#b76b24" font-weight="400">→ 支持等价变换与反演 → 数字电子技术 / 逻辑函数化简</text>
+<text x="80" y="3003" font-size="15" fill="#586575" font-weight="400">详见关系来源</text>
+<text x="52" y="3040" font-size="18" fill="#24364b" font-weight="400">数字电子技术 / 存储深度</text>
+<text x="80" y="3069" font-size="18" fill="#b76b24" font-weight="400">→ 是字扩展要达到的可寻址单元数量 → 计算机组成原理 / 字扩展与位扩展</text>
+<text x="80" y="3098" font-size="15" fill="#586575" font-weight="400">详见关系来源</text>
+<text x="52" y="3135" font-size="18" fill="#24364b" font-weight="400">C语言 / 位逻辑运算</text>
+<text x="80" y="3164" font-size="18" fill="#b76b24" font-weight="400">→ 逐位异或在每一位上对应异或逻辑 → 数字电子技术 / 异或逻辑</text>
+<text x="80" y="3193" font-size="15" fill="#586575" font-weight="400">仅指 ^；C 不以此运算符表示乘方</text>
+<text x="52" y="3230" font-size="18" fill="#24364b" font-weight="400">离散数学 / 真值表</text>
+<text x="80" y="3259" font-size="18" fill="#b76b24" font-weight="400">↔ 共享二值输入输出枚举概念 ↔ 数字电子技术 / 逻辑真值表</text>
+<text x="80" y="3288" font-size="15" fill="#586575" font-weight="400">数学真值与电路电平之间需选定逻辑编码</text>
+<text x="52" y="3325" font-size="18" fill="#24364b" font-weight="400">数字电子技术 / 与门</text>
+<text x="80" y="3354" font-size="18" fill="#b76b24" font-weight="400">→ 可实现 ALU 中逐位与逻辑 → 计算机组成原理 / 算术逻辑单元（ALU）</text>
+<text x="80" y="3383" font-size="15" fill="#586575" font-weight="400">实际 ALU 还包含其他逻辑、算术与选择电路</text>
+<text x="52" y="3420" font-size="18" fill="#24364b" font-weight="400">数字电子技术 / 补码</text>
+<text x="80" y="3449" font-size="18" fill="#b76b24" font-weight="400">→ 可作为有符号整数的实现表示 → C语言 / 有符号整数类型</text>
+<text x="80" y="3478" font-size="15" fill="#586575" font-weight="400">本稿以C11为基线：有符号整数表示依实现；不能由硬件补码回绕推导有符号溢出合法</text>
+<text x="52" y="3515" font-size="18" fill="#24364b" font-weight="400">离散数学 / 合取联结词</text>
+<text x="80" y="3544" font-size="18" fill="#b76b24" font-weight="400">→ 对应二值与运算 → 数字电子技术 / 与逻辑</text>
+<text x="80" y="3573" font-size="15" fill="#586575" font-weight="400">详见关系来源</text>
+<text x="52" y="3610" font-size="18" fill="#24364b" font-weight="400">数字电子技术 / 寄存器</text>
+<text x="80" y="3639" font-size="18" fill="#b76b24" font-weight="400">→ 可在流水段之间保持数据和控制状态 → 计算机组成原理 / 流水段寄存器</text>
+<text x="80" y="3668" font-size="15" fill="#586575" font-weight="400">详见关系来源</text>
+<text x="52" y="3705" font-size="18" fill="#24364b" font-weight="400">离散数学 / 析取联结词</text>
+<text x="80" y="3734" font-size="18" fill="#b76b24" font-weight="400">→ 对应二值或运算 → 数字电子技术 / 或逻辑</text>
+<text x="80" y="3763" font-size="15" fill="#586575" font-weight="400">详见关系来源</text>
+<text x="52" y="3800" font-size="18" fill="#24364b" font-weight="400">数字电子技术 / 全加器</text>
+<text x="80" y="3829" font-size="18" fill="#b76b24" font-weight="400">→ 可作为多位加法器的位级组成单元 → 计算机组成原理 / 加法器</text>
+<text x="80" y="3858" font-size="15" fill="#586575" font-weight="400">具体设计也可使用其他进位结构</text></g></svg>

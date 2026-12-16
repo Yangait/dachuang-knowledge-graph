@@ -1,0 +1,18 @@
+﻿import { chromium } from "@playwright/test";
+const browser = await chromium.launch({ channel: "msedge" });
+const page = await browser.newPage({ viewport: { width: 1600, height: 1000 } });
+const errors = [];
+page.on("pageerror", e => errors.push(e.message));
+page.on("console", m => { if (m.type() === "error") errors.push(m.text()); });
+const t0 = Date.now();
+await page.goto("http://127.0.0.1:4176/", { waitUntil: "load" });
+await page.waitForSelector('#graph-status[data-loading="false"]', { timeout: 60000 });
+await page.waitForTimeout(1300);
+await page.screenshot({ path: "C:/Users/30275/Desktop/大创二dsh/__show-4176.png" });
+const overview = { title: await page.title(), readyMs: Date.now()-t0, h1: await page.locator('#scope-title').innerText(), nodes: await page.locator('#graph-status').getAttribute('data-nodes'), relations: await page.locator('#graph-status').getAttribute('data-relations') };
+await page.locator('.legend-button', { hasText: '数据结构' }).click();
+await page.waitForTimeout(1500);
+await page.screenshot({ path: "C:/Users/30275/Desktop/大创二dsh/__show-ds.png" });
+const ds = { h1: await page.locator('#scope-title').innerText(), nodes: await page.locator('#graph-status').getAttribute('data-nodes'), relations: await page.locator('#graph-status').getAttribute('data-relations') };
+console.log(JSON.stringify({ overview, ds, errors }, null, 1));
+await browser.close();

@@ -1,0 +1,296 @@
+{
+  "version": "2026-11-22.v1",
+  "note": "课程级先修图，只用于学习规划；不写入 knowledge-graph.json 的语义关系。",
+  "edges": [
+    {
+      "source": "calc",
+      "target": "phys",
+      "reason": "大学物理需要微积分工具"
+    },
+    {
+      "source": "calc",
+      "target": "prob",
+      "reason": "概率的连续分布与积分"
+    },
+    {
+      "source": "calc",
+      "target": "gfx",
+      "reason": "图形学的曲线曲面与变换需要微积分"
+    },
+    {
+      "source": "calc",
+      "target": "ip",
+      "reason": "图像处理的频域与滤波需要微积分"
+    },
+    {
+      "source": "la",
+      "target": "prob",
+      "reason": "概率中的协方差与多维分布需要线性代数"
+    },
+    {
+      "source": "la",
+      "target": "ai",
+      "reason": "机器学习以矩阵与向量空间为基础"
+    },
+    {
+      "source": "la",
+      "target": "gfx",
+      "reason": "图形变换使用矩阵表示"
+    },
+    {
+      "source": "la",
+      "target": "ip",
+      "reason": "图像变换与特征分解使用线性代数"
+    },
+    {
+      "source": "la",
+      "target": "mining",
+      "reason": "数据挖掘的降维与矩阵计算需要线性代数"
+    },
+    {
+      "source": "dm",
+      "target": "ds",
+      "reason": "数据结构使用离散数学的集合、关系与图"
+    },
+    {
+      "source": "dm",
+      "target": "co",
+      "reason": "组成原理使用布尔代数与逻辑"
+    },
+    {
+      "source": "dm",
+      "target": "sec",
+      "reason": "密码学使用数论与离散结构"
+    },
+    {
+      "source": "c",
+      "target": "ds",
+      "reason": "数据结构以 C 语言为编程载体"
+    },
+    {
+      "source": "c",
+      "target": "os",
+      "reason": "操作系统课程需要 C 与内存基础"
+    },
+    {
+      "source": "c",
+      "target": "cp",
+      "reason": "编译原理需要 C 与程序结构基础"
+    },
+    {
+      "source": "c",
+      "target": "se",
+      "reason": "软件工程需要编程基础"
+    },
+    {
+      "source": "c",
+      "target": "asm",
+      "reason": "汇编语言以 C 的机器模型为参照"
+    },
+    {
+      "source": "c",
+      "target": "micro",
+      "reason": "微机原理需要 C 与程序基础"
+    },
+    {
+      "source": "c",
+      "target": "emb",
+      "reason": "嵌入式开发以 C 为主要语言"
+    },
+    {
+      "source": "c",
+      "target": "gfx",
+      "reason": "图形学编程以 C/C++ 为常见载体"
+    },
+    {
+      "source": "de",
+      "target": "co",
+      "reason": "组成原理以数字电路为基础"
+    },
+    {
+      "source": "de",
+      "target": "micro",
+      "reason": "微机接口以数字电路为基础"
+    },
+    {
+      "source": "de",
+      "target": "analog",
+      "reason": "模拟电路以器件与电路基础为前置"
+    },
+    {
+      "source": "co",
+      "target": "os",
+      "reason": "OS 需要计算机组成与存储层次"
+    },
+    {
+      "source": "co",
+      "target": "cp",
+      "reason": "编译目标与指令系统来自组成原理"
+    },
+    {
+      "source": "co",
+      "target": "micro",
+      "reason": "微机原理以组成原理为前置"
+    },
+    {
+      "source": "co",
+      "target": "net",
+      "reason": "网络协议运行在计算机系统之上"
+    },
+    {
+      "source": "co",
+      "target": "emb",
+      "reason": "嵌入式系统需要组成与总线基础"
+    },
+    {
+      "source": "ds",
+      "target": "os",
+      "reason": "OS 使用数据结构组织进程与内存"
+    },
+    {
+      "source": "ds",
+      "target": "db",
+      "reason": "数据库使用数据结构组织索引与查询"
+    },
+    {
+      "source": "ds",
+      "target": "cp",
+      "reason": "编译使用树、图与符号表"
+    },
+    {
+      "source": "ds",
+      "target": "se",
+      "reason": "软件工程需要数据结构与算法基础"
+    },
+    {
+      "source": "ds",
+      "target": "ai",
+      "reason": "AI 算法以数据结构与算法为基础"
+    },
+    {
+      "source": "ds",
+      "target": "mining",
+      "reason": "数据挖掘以数据结构与算法为基础"
+    },
+    {
+      "source": "ds",
+      "target": "gfx",
+      "reason": "图形学使用场景图与空间结构"
+    },
+    {
+      "source": "os",
+      "target": "se",
+      "reason": "软件工程部署在操作系统之上"
+    },
+    {
+      "source": "os",
+      "target": "cloud",
+      "reason": "云计算以操作系统与虚拟化为前置"
+    },
+    {
+      "source": "os",
+      "target": "sec",
+      "reason": "系统安全需要 OS 权限与进程模型"
+    },
+    {
+      "source": "os",
+      "target": "emb",
+      "reason": "嵌入式 RTOS 以 OS 概念为基础"
+    },
+    {
+      "source": "os",
+      "target": "ddb",
+      "reason": "分布式数据库需要 OS 与并发基础"
+    },
+    {
+      "source": "net",
+      "target": "sec",
+      "reason": "网络安全以网络协议为基础"
+    },
+    {
+      "source": "net",
+      "target": "cloud",
+      "reason": "云计算以网络与数据中心为基础"
+    },
+    {
+      "source": "net",
+      "target": "iot",
+      "reason": "物联网以网络接入与协议为基础"
+    },
+    {
+      "source": "net",
+      "target": "ddb",
+      "reason": "分布式数据库以网络通信为基础"
+    },
+    {
+      "source": "db",
+      "target": "se",
+      "reason": "软件工程的数据持久化需要数据库"
+    },
+    {
+      "source": "db",
+      "target": "ddb",
+      "reason": "分布式数据库以关系数据库为基础"
+    },
+    {
+      "source": "db",
+      "target": "mining",
+      "reason": "数据仓库与挖掘以数据库为基础"
+    },
+    {
+      "source": "db",
+      "target": "cloud",
+      "reason": "云数据服务以数据库为基础"
+    },
+    {
+      "source": "prob",
+      "target": "ai",
+      "reason": "机器学习以概率统计为基础"
+    },
+    {
+      "source": "prob",
+      "target": "mining",
+      "reason": "数据挖掘以概率统计为基础"
+    },
+    {
+      "source": "prob",
+      "target": "ip",
+      "reason": "图像处理的噪声与统计模型需要概率"
+    },
+    {
+      "source": "phys",
+      "target": "analog",
+      "reason": "模拟电路以电磁场与器件物理为基础"
+    },
+    {
+      "source": "asm",
+      "target": "cp",
+      "reason": "编译原理需要汇编与指令级知识"
+    },
+    {
+      "source": "asm",
+      "target": "micro",
+      "reason": "微机原理需要汇编语言"
+    },
+    {
+      "source": "micro",
+      "target": "emb",
+      "reason": "嵌入式系统以微机接口为基础"
+    },
+    {
+      "source": "se",
+      "target": "cloud",
+      "reason": "云原生交付以软件工程为基础"
+    },
+    {
+      "source": "cloud",
+      "target": "iot",
+      "reason": "物联网云平台以云计算为基础"
+    },
+    {
+      "source": "emb",
+      "target": "iot",
+      "reason": "物联网终端以嵌入式系统为基础"
+    }
+  ]
+}

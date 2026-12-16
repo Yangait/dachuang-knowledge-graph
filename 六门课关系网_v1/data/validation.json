@@ -1,0 +1,872 @@
+{
+  "passed": true,
+  "errors": [],
+  "warnings": [],
+  "stats": {
+    "courses": 26,
+    "modules": 266,
+    "knowledge_points": 2731,
+    "semantic_relations": 3210,
+    "cross_course_relations": 524,
+    "hierarchy_links": 2997,
+    "sources": 314,
+    "changes": 49,
+    "hierarchy_only_points": 0,
+    "course_pairs": [
+      {
+        "courses": [
+          "asm",
+          "micro"
+        ],
+        "count": 22
+      },
+      {
+        "courses": [
+          "co",
+          "os"
+        ],
+        "count": 21
+      },
+      {
+        "courses": [
+          "co",
+          "de"
+        ],
+        "count": 19
+      },
+      {
+        "courses": [
+          "c",
+          "co"
+        ],
+        "count": 16
+      },
+      {
+        "courses": [
+          "c",
+          "cp"
+        ],
+        "count": 16
+      },
+      {
+        "courses": [
+          "dm",
+          "ds"
+        ],
+        "count": 16
+      },
+      {
+        "courses": [
+          "db",
+          "ddb"
+        ],
+        "count": 12
+      },
+      {
+        "courses": [
+          "ai",
+          "mining"
+        ],
+        "count": 10
+      },
+      {
+        "courses": [
+          "c",
+          "ds"
+        ],
+        "count": 10
+      },
+      {
+        "courses": [
+          "cp",
+          "dm"
+        ],
+        "count": 10
+      },
+      {
+        "courses": [
+          "net",
+          "sec"
+        ],
+        "count": 10
+      },
+      {
+        "courses": [
+          "de",
+          "dm"
+        ],
+        "count": 9
+      },
+      {
+        "courses": [
+          "ai",
+          "ds"
+        ],
+        "count": 8
+      },
+      {
+        "courses": [
+          "calc",
+          "phys"
+        ],
+        "count": 8
+      },
+      {
+        "courses": [
+          "co",
+          "cp"
+        ],
+        "count": 8
+      },
+      {
+        "courses": [
+          "cp",
+          "ds"
+        ],
+        "count": 8
+      },
+      {
+        "courses": [
+          "ds",
+          "net"
+        ],
+        "count": 8
+      },
+      {
+        "courses": [
+          "emb",
+          "os"
+        ],
+        "count": 8
+      },
+      {
+        "courses": [
+          "iot",
+          "net"
+        ],
+        "count": 8
+      },
+      {
+        "courses": [
+          "analog",
+          "micro"
+        ],
+        "count": 7
+      },
+      {
+        "courses": [
+          "co",
+          "micro"
+        ],
+        "count": 7
+      },
+      {
+        "courses": [
+          "db",
+          "net"
+        ],
+        "count": 7
+      },
+      {
+        "courses": [
+          "net",
+          "os"
+        ],
+        "count": 7
+      },
+      {
+        "courses": [
+          "ai",
+          "ip"
+        ],
+        "count": 6
+      },
+      {
+        "courses": [
+          "c",
+          "os"
+        ],
+        "count": 6
+      },
+      {
+        "courses": [
+          "cloud",
+          "sec"
+        ],
+        "count": 6
+      },
+      {
+        "courses": [
+          "de",
+          "micro"
+        ],
+        "count": 6
+      },
+      {
+        "courses": [
+          "se",
+          "sec"
+        ],
+        "count": 6
+      },
+      {
+        "courses": [
+          "ai",
+          "prob"
+        ],
+        "count": 5
+      },
+      {
+        "courses": [
+          "cloud",
+          "iot"
+        ],
+        "count": 5
+      },
+      {
+        "courses": [
+          "cloud",
+          "net"
+        ],
+        "count": 5
+      },
+      {
+        "courses": [
+          "cloud",
+          "os"
+        ],
+        "count": 5
+      },
+      {
+        "courses": [
+          "cp",
+          "se"
+        ],
+        "count": 5
+      },
+      {
+        "courses": [
+          "db",
+          "os"
+        ],
+        "count": 5
+      },
+      {
+        "courses": [
+          "la",
+          "prob"
+        ],
+        "count": 5
+      },
+      {
+        "courses": [
+          "ai",
+          "dm"
+        ],
+        "count": 4
+      },
+      {
+        "courses": [
+          "ai",
+          "la"
+        ],
+        "count": 4
+      },
+      {
+        "courses": [
+          "ai",
+          "sec"
+        ],
+        "count": 4
+      },
+      {
+        "courses": [
+          "analog",
+          "phys"
+        ],
+        "count": 4
+      },
+      {
+        "courses": [
+          "c",
+          "de"
+        ],
+        "count": 4
+      },
+      {
+        "courses": [
+          "c",
+          "net"
+        ],
+        "count": 4
+      },
+      {
+        "courses": [
+          "cloud",
+          "db"
+        ],
+        "count": 4
+      },
+      {
+        "courses": [
+          "cloud",
+          "ddb"
+        ],
+        "count": 4
+      },
+      {
+        "courses": [
+          "cloud",
+          "se"
+        ],
+        "count": 4
+      },
+      {
+        "courses": [
+          "db",
+          "ds"
+        ],
+        "count": 4
+      },
+      {
+        "courses": [
+          "db",
+          "sec"
+        ],
+        "count": 4
+      },
+      {
+        "courses": [
+          "dm",
+          "os"
+        ],
+        "count": 4
+      },
+      {
+        "courses": [
+          "ds",
+          "os"
+        ],
+        "count": 4
+      },
+      {
+        "courses": [
+          "gfx",
+          "ip"
+        ],
+        "count": 4
+      },
+      {
+        "courses": [
+          "gfx",
+          "la"
+        ],
+        "count": 4
+      },
+      {
+        "courses": [
+          "iot",
+          "sec"
+        ],
+        "count": 4
+      },
+      {
+        "courses": [
+          "ip",
+          "la"
+        ],
+        "count": 4
+      },
+      {
+        "courses": [
+          "ip",
+          "prob"
+        ],
+        "count": 4
+      },
+      {
+        "courses": [
+          "mining",
+          "prob"
+        ],
+        "count": 4
+      },
+      {
+        "courses": [
+          "net",
+          "se"
+        ],
+        "count": 4
+      },
+      {
+        "courses": [
+          "os",
+          "sec"
+        ],
+        "count": 4
+      },
+      {
+        "courses": [
+          "ai",
+          "cloud"
+        ],
+        "count": 3
+      },
+      {
+        "courses": [
+          "ai",
+          "db"
+        ],
+        "count": 3
+      },
+      {
+        "courses": [
+          "c",
+          "db"
+        ],
+        "count": 3
+      },
+      {
+        "courses": [
+          "co",
+          "emb"
+        ],
+        "count": 3
+      },
+      {
+        "courses": [
+          "cp",
+          "os"
+        ],
+        "count": 3
+      },
+      {
+        "courses": [
+          "db",
+          "dm"
+        ],
+        "count": 3
+      },
+      {
+        "courses": [
+          "de",
+          "emb"
+        ],
+        "count": 3
+      },
+      {
+        "courses": [
+          "dm",
+          "la"
+        ],
+        "count": 3
+      },
+      {
+        "courses": [
+          "dm",
+          "prob"
+        ],
+        "count": 3
+      },
+      {
+        "courses": [
+          "ds",
+          "la"
+        ],
+        "count": 3
+      },
+      {
+        "courses": [
+          "emb",
+          "iot"
+        ],
+        "count": 3
+      },
+      {
+        "courses": [
+          "emb",
+          "micro"
+        ],
+        "count": 3
+      },
+      {
+        "courses": [
+          "os",
+          "se"
+        ],
+        "count": 3
+      },
+      {
+        "courses": [
+          "ai",
+          "calc"
+        ],
+        "count": 2
+      },
+      {
+        "courses": [
+          "ai",
+          "cp"
+        ],
+        "count": 2
+      },
+      {
+        "courses": [
+          "ai",
+          "iot"
+        ],
+        "count": 2
+      },
+      {
+        "courses": [
+          "ai",
+          "se"
+        ],
+        "count": 2
+      },
+      {
+        "courses": [
+          "analog",
+          "calc"
+        ],
+        "count": 2
+      },
+      {
+        "courses": [
+          "asm",
+          "co"
+        ],
+        "count": 2
+      },
+      {
+        "courses": [
+          "asm",
+          "cp"
+        ],
+        "count": 2
+      },
+      {
+        "courses": [
+          "asm",
+          "os"
+        ],
+        "count": 2
+      },
+      {
+        "courses": [
+          "c",
+          "dm"
+        ],
+        "count": 2
+      },
+      {
+        "courses": [
+          "c",
+          "se"
+        ],
+        "count": 2
+      },
+      {
+        "courses": [
+          "c",
+          "sec"
+        ],
+        "count": 2
+      },
+      {
+        "courses": [
+          "calc",
+          "gfx"
+        ],
+        "count": 2
+      },
+      {
+        "courses": [
+          "calc",
+          "ip"
+        ],
+        "count": 2
+      },
+      {
+        "courses": [
+          "cloud",
+          "ds"
+        ],
+        "count": 2
+      },
+      {
+        "courses": [
+          "cloud",
+          "mining"
+        ],
+        "count": 2
+      },
+      {
+        "courses": [
+          "cloud",
+          "prob"
+        ],
+        "count": 2
+      },
+      {
+        "courses": [
+          "co",
+          "db"
+        ],
+        "count": 2
+      },
+      {
+        "courses": [
+          "co",
+          "net"
+        ],
+        "count": 2
+      },
+      {
+        "courses": [
+          "db",
+          "prob"
+        ],
+        "count": 2
+      },
+      {
+        "courses": [
+          "db",
+          "se"
+        ],
+        "count": 2
+      },
+      {
+        "courses": [
+          "ddb",
+          "os"
+        ],
+        "count": 2
+      },
+      {
+        "courses": [
+          "ddb",
+          "sec"
+        ],
+        "count": 2
+      },
+      {
+        "courses": [
+          "dm",
+          "net"
+        ],
+        "count": 2
+      },
+      {
+        "courses": [
+          "ds",
+          "gfx"
+        ],
+        "count": 2
+      },
+      {
+        "courses": [
+          "ds",
+          "ip"
+        ],
+        "count": 2
+      },
+      {
+        "courses": [
+          "emb",
+          "net"
+        ],
+        "count": 2
+      },
+      {
+        "courses": [
+          "ip",
+          "mining"
+        ],
+        "count": 2
+      },
+      {
+        "courses": [
+          "ip",
+          "net"
+        ],
+        "count": 2
+      },
+      {
+        "courses": [
+          "prob",
+          "sec"
+        ],
+        "count": 2
+      },
+      {
+        "courses": [
+          "analog",
+          "de"
+        ],
+        "count": 1
+      },
+      {
+        "courses": [
+          "asm",
+          "ds"
+        ],
+        "count": 1
+      },
+      {
+        "courses": [
+          "cloud",
+          "co"
+        ],
+        "count": 1
+      },
+      {
+        "courses": [
+          "cloud",
+          "dm"
+        ],
+        "count": 1
+      },
+      {
+        "courses": [
+          "co",
+          "ds"
+        ],
+        "count": 1
+      },
+      {
+        "courses": [
+          "co",
+          "gfx"
+        ],
+        "count": 1
+      },
+      {
+        "courses": [
+          "co",
+          "sec"
+        ],
+        "count": 1
+      },
+      {
+        "courses": [
+          "cp",
+          "db"
+        ],
+        "count": 1
+      },
+      {
+        "courses": [
+          "cp",
+          "net"
+        ],
+        "count": 1
+      },
+      {
+        "courses": [
+          "db",
+          "la"
+        ],
+        "count": 1
+      },
+      {
+        "courses": [
+          "db",
+          "mining"
+        ],
+        "count": 1
+      },
+      {
+        "courses": [
+          "ddb",
+          "net"
+        ],
+        "count": 1
+      },
+      {
+        "courses": [
+          "de",
+          "iot"
+        ],
+        "count": 1
+      },
+      {
+        "courses": [
+          "de",
+          "os"
+        ],
+        "count": 1
+      },
+      {
+        "courses": [
+          "dm",
+          "se"
+        ],
+        "count": 1
+      },
+      {
+        "courses": [
+          "ds",
+          "prob"
+        ],
+        "count": 1
+      },
+      {
+        "courses": [
+          "ds",
+          "se"
+        ],
+        "count": 1
+      },
+      {
+        "courses": [
+          "ds",
+          "sec"
+        ],
+        "count": 1
+      },
+      {
+        "courses": [
+          "iot",
+          "se"
+        ],
+        "count": 1
+      },
+      {
+        "courses": [
+          "ip",
+          "phys"
+        ],
+        "count": 1
+      },
+      {
+        "courses": [
+          "micro",
+          "os"
+        ],
+        "count": 1
+      },
+      {
+        "courses": [
+          "mining",
+          "sec"
+        ],
+        "count": 1
+      },
+      {
+        "courses": [
+          "prob",
+          "se"
+        ],
+        "count": 1
+      }
+    ]
+  },
+  "checks": [
+    "课程、模块、知识点与专题成员清单完整",
+    "关系 ID 唯一，端点为存在的知识点，无自环",
+    "所有关系均有类型、方向、适用条件和可解析的依据引用",
+    "逐条核对跨课标记，并按无序课程对汇总",
+    "所有知识点均有语义边；12 个专题的支撑点在专题内可达对应锚点"
+  ]
+}

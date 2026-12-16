@@ -1,0 +1,1748 @@
+{
+  "note": "嵌入式系统知识点草案：只含课程、模块与知识点节点，不含关系；确认后再合并进 data/knowledge-graph.json。",
+  "course": {
+    "id": "emb",
+    "label": "嵌入式系统",
+    "domain": "software",
+    "color_dark": "#7fa8a0",
+    "color_light": "#3f605a"
+  },
+  "sources": [
+    {
+      "id": "emb_arm",
+      "title": "ARM Cortex-M Documentation",
+      "url": "https://developer.arm.com/documentation/",
+      "note": "Cortex-M 处理器、中断、存储器与调试。"
+    },
+    {
+      "id": "emb_freertos",
+      "title": "FreeRTOS Documentation",
+      "url": "https://www.freertos.org/Documentation/RTOS_book.html",
+      "note": "任务、调度、信号量、队列与优先级反转。"
+    },
+    {
+      "id": "emb_zephyr",
+      "title": "Zephyr Project Documentation",
+      "url": "https://docs.zephyrproject.org/",
+      "note": "RTOS、驱动模型、设备树与低功耗。"
+    },
+    {
+      "id": "emb_barr",
+      "title": "Programming Embedded Systems",
+      "url": "https://www.oreilly.com/library/view/programming-embedded-systems/0596009836/",
+      "note": "启动、驱动、中断与嵌入式开发。"
+    },
+    {
+      "id": "emb_cmsis",
+      "title": "CMSIS",
+      "url": "https://www.arm.com/technologies/cmsis",
+      "note": "Cortex-M 软件接口、DSP 与 RTOS 标准。"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "emb.intro",
+      "label": "嵌入式系统概述与组成",
+      "kind": "module",
+      "course": "emb",
+      "parent": "course.emb",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "emb_barr",
+        "emb_arm"
+      ]
+    },
+    {
+      "id": "emb.embedded_system",
+      "label": "嵌入式系统",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.intro",
+      "origin": "refined",
+      "original_labels": [
+        "嵌入式系统"
+      ],
+      "aliases": [
+        "Embedded System"
+      ],
+      "source_refs": [
+        "emb_barr",
+        "emb_arm"
+      ]
+    },
+    {
+      "id": "emb.characteristics",
+      "label": "嵌入式系统特点",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.intro",
+      "origin": "refined",
+      "original_labels": [
+        "特点"
+      ],
+      "aliases": [
+        "专用性",
+        "实时性"
+      ],
+      "source_refs": [
+        "emb_barr",
+        "emb_arm"
+      ]
+    },
+    {
+      "id": "emb.components",
+      "label": "嵌入式系统组成",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.intro",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "硬件层",
+        "软件层"
+      ],
+      "source_refs": [
+        "emb_barr",
+        "emb_arm"
+      ]
+    },
+    {
+      "id": "emb.classification",
+      "label": "嵌入式系统分类",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.intro",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "按规模"
+      ],
+      "source_refs": [
+        "emb_barr",
+        "emb_arm"
+      ]
+    },
+    {
+      "id": "emb.processor",
+      "label": "嵌入式处理器",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.intro",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Processor"
+      ],
+      "source_refs": [
+        "emb_barr",
+        "emb_arm"
+      ]
+    },
+    {
+      "id": "emb.hardware_layer",
+      "label": "嵌入式硬件层",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.intro",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Hardware"
+      ],
+      "source_refs": [
+        "emb_barr",
+        "emb_arm"
+      ]
+    },
+    {
+      "id": "emb.software_layer",
+      "label": "嵌入式软件层",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.intro",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Software"
+      ],
+      "source_refs": [
+        "emb_barr",
+        "emb_arm"
+      ]
+    },
+    {
+      "id": "emb.design_flow",
+      "label": "嵌入式系统设计流程",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.intro",
+      "origin": "refined",
+      "original_labels": [
+        "嵌入式系统设计的系统化方法"
+      ],
+      "aliases": [
+        "Design Flow"
+      ],
+      "source_refs": [
+        "emb_barr",
+        "emb_arm"
+      ]
+    },
+    {
+      "id": "emb.applications",
+      "label": "嵌入式应用",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.intro",
+      "origin": "refined",
+      "original_labels": [
+        "应用领域"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "emb_barr",
+        "emb_arm"
+      ]
+    },
+    {
+      "id": "emb.proc",
+      "label": "嵌入式处理器与 SoC",
+      "kind": "module",
+      "course": "emb",
+      "parent": "course.emb",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "emb_arm",
+        "emb_cmsis"
+      ]
+    },
+    {
+      "id": "emb.mcu",
+      "label": "微控制器 MCU",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.proc",
+      "origin": "refined",
+      "original_labels": [
+        "嵌入式处理芯片"
+      ],
+      "aliases": [
+        "MCU"
+      ],
+      "source_refs": [
+        "emb_arm",
+        "emb_cmsis"
+      ]
+    },
+    {
+      "id": "emb.arm_cortex",
+      "label": "ARM Cortex",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.proc",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Cortex-M"
+      ],
+      "source_refs": [
+        "emb_arm",
+        "emb_cmsis"
+      ]
+    },
+    {
+      "id": "emb.soc",
+      "label": "SoC",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.proc",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "System on Chip"
+      ],
+      "source_refs": [
+        "emb_arm",
+        "emb_cmsis"
+      ]
+    },
+    {
+      "id": "emb.fpga",
+      "label": "FPGA",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.proc",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "FPGA"
+      ],
+      "source_refs": [
+        "emb_arm",
+        "emb_cmsis"
+      ]
+    },
+    {
+      "id": "emb.processor_arch",
+      "label": "处理器体系结构",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.proc",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Architecture"
+      ],
+      "source_refs": [
+        "emb_arm",
+        "emb_cmsis"
+      ]
+    },
+    {
+      "id": "emb.instruction_set",
+      "label": "指令集",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.proc",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "ISA"
+      ],
+      "source_refs": [
+        "emb_arm",
+        "emb_cmsis"
+      ]
+    },
+    {
+      "id": "emb.pipeline",
+      "label": "嵌入式流水线",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.proc",
+      "origin": "refined",
+      "original_labels": [
+        "实现流水线"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "emb_arm",
+        "emb_cmsis"
+      ]
+    },
+    {
+      "id": "emb.cache",
+      "label": "嵌入式 Cache",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.proc",
+      "origin": "refined",
+      "original_labels": [
+        "Cache"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "emb_arm",
+        "emb_cmsis"
+      ]
+    },
+    {
+      "id": "emb.mmu",
+      "label": "MMU",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.proc",
+      "origin": "refined",
+      "original_labels": [
+        "MMU"
+      ],
+      "aliases": [
+        "Memory Management Unit"
+      ],
+      "source_refs": [
+        "emb_arm",
+        "emb_cmsis"
+      ]
+    },
+    {
+      "id": "emb.ip_core",
+      "label": "IP 核",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.proc",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "IP Core"
+      ],
+      "source_refs": [
+        "emb_arm",
+        "emb_cmsis"
+      ]
+    },
+    {
+      "id": "emb.memory",
+      "label": "存储系统与总线",
+      "kind": "module",
+      "course": "emb",
+      "parent": "course.emb",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "emb_arm",
+        "emb_barr"
+      ]
+    },
+    {
+      "id": "emb.memory_hierarchy",
+      "label": "存储层次",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.memory",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Memory Hierarchy"
+      ],
+      "source_refs": [
+        "emb_arm",
+        "emb_barr"
+      ]
+    },
+    {
+      "id": "emb.sram",
+      "label": "SRAM 存储",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.memory",
+      "origin": "refined",
+      "original_labels": [
+        "SRAM"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "emb_arm",
+        "emb_barr"
+      ]
+    },
+    {
+      "id": "emb.dram",
+      "label": "DRAM 存储",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.memory",
+      "origin": "refined",
+      "original_labels": [
+        "DRAM"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "emb_arm",
+        "emb_barr"
+      ]
+    },
+    {
+      "id": "emb.flash",
+      "label": "Flash",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.memory",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Flash"
+      ],
+      "source_refs": [
+        "emb_arm",
+        "emb_barr"
+      ]
+    },
+    {
+      "id": "emb.rom",
+      "label": "ROM 存储",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.memory",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "emb_arm",
+        "emb_barr"
+      ]
+    },
+    {
+      "id": "emb.bus",
+      "label": "系统总线",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.memory",
+      "origin": "refined",
+      "original_labels": [
+        "系统总线"
+      ],
+      "aliases": [
+        "System Bus"
+      ],
+      "source_refs": [
+        "emb_arm",
+        "emb_barr"
+      ]
+    },
+    {
+      "id": "emb.address_bus",
+      "label": "地址总线",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.memory",
+      "origin": "refined",
+      "original_labels": [
+        "地址总线"
+      ],
+      "aliases": [
+        "Address Bus"
+      ],
+      "source_refs": [
+        "emb_arm",
+        "emb_barr"
+      ]
+    },
+    {
+      "id": "emb.data_bus",
+      "label": "数据总线",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.memory",
+      "origin": "refined",
+      "original_labels": [
+        "数据总线"
+      ],
+      "aliases": [
+        "Data Bus"
+      ],
+      "source_refs": [
+        "emb_arm",
+        "emb_barr"
+      ]
+    },
+    {
+      "id": "emb.bus_arbitration",
+      "label": "嵌入式总线仲裁",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.memory",
+      "origin": "refined",
+      "original_labels": [
+        "总线仲裁和时序"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "emb_arm",
+        "emb_barr"
+      ]
+    },
+    {
+      "id": "emb.endianness",
+      "label": "嵌入式字节序",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.memory",
+      "origin": "refined",
+      "original_labels": [
+        "大端存储",
+        "小端存储"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "emb_arm",
+        "emb_barr"
+      ]
+    },
+    {
+      "id": "emb.io",
+      "label": "I/O、中断与设备驱动",
+      "kind": "module",
+      "course": "emb",
+      "parent": "course.emb",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "emb_arm",
+        "emb_barr"
+      ]
+    },
+    {
+      "id": "emb.io_interface",
+      "label": "I/O 接口",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.io",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "I/O Interface"
+      ],
+      "source_refs": [
+        "emb_arm",
+        "emb_barr"
+      ]
+    },
+    {
+      "id": "emb.gpio",
+      "label": "GPIO",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.io",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "GPIO"
+      ],
+      "source_refs": [
+        "emb_arm",
+        "emb_barr"
+      ]
+    },
+    {
+      "id": "emb.uart",
+      "label": "UART",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.io",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "UART"
+      ],
+      "source_refs": [
+        "emb_arm",
+        "emb_barr"
+      ]
+    },
+    {
+      "id": "emb.spi",
+      "label": "SPI",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.io",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "SPI"
+      ],
+      "source_refs": [
+        "emb_arm",
+        "emb_barr"
+      ]
+    },
+    {
+      "id": "emb.i2c",
+      "label": "I2C",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.io",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "I2C"
+      ],
+      "source_refs": [
+        "emb_arm",
+        "emb_barr"
+      ]
+    },
+    {
+      "id": "emb.can",
+      "label": "CAN",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.io",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "CAN"
+      ],
+      "source_refs": [
+        "emb_arm",
+        "emb_barr"
+      ]
+    },
+    {
+      "id": "emb.adc_dac",
+      "label": "嵌入式 ADC/DAC",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.io",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "emb_arm",
+        "emb_barr"
+      ]
+    },
+    {
+      "id": "emb.interrupt",
+      "label": "中断",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.io",
+      "origin": "refined",
+      "original_labels": [
+        "中断"
+      ],
+      "aliases": [
+        "Interrupt"
+      ],
+      "source_refs": [
+        "emb_arm",
+        "emb_barr"
+      ]
+    },
+    {
+      "id": "emb.interrupt_detail",
+      "label": "中断处理流程",
+      "kind": "detail",
+      "course": "emb",
+      "parent": "emb.interrupt",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "ISR"
+      ],
+      "source_refs": [
+        "emb_arm",
+        "emb_barr"
+      ]
+    },
+    {
+      "id": "emb.dma",
+      "label": "DMA",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.io",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "DMA"
+      ],
+      "source_refs": [
+        "emb_arm",
+        "emb_barr"
+      ]
+    },
+    {
+      "id": "emb.device_driver",
+      "label": "设备驱动",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.io",
+      "origin": "refined",
+      "original_labels": [
+        "设备驱动程序"
+      ],
+      "aliases": [
+        "Device Driver"
+      ],
+      "source_refs": [
+        "emb_arm",
+        "emb_barr"
+      ]
+    },
+    {
+      "id": "emb.software",
+      "label": "嵌入式软件与开发",
+      "kind": "module",
+      "course": "emb",
+      "parent": "course.emb",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "emb_barr",
+        "emb_zephyr"
+      ]
+    },
+    {
+      "id": "emb.bootloader",
+      "label": "Bootloader",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.software",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Bootloader"
+      ],
+      "source_refs": [
+        "emb_barr",
+        "emb_zephyr"
+      ]
+    },
+    {
+      "id": "emb.bootloader_detail",
+      "label": "启动流程",
+      "kind": "detail",
+      "course": "emb",
+      "parent": "emb.bootloader",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Boot ROM"
+      ],
+      "source_refs": [
+        "emb_barr",
+        "emb_zephyr"
+      ]
+    },
+    {
+      "id": "emb.firmware",
+      "label": "固件",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.software",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Firmware"
+      ],
+      "source_refs": [
+        "emb_barr",
+        "emb_zephyr"
+      ]
+    },
+    {
+      "id": "emb.cross_compiler",
+      "label": "交叉编译",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.software",
+      "origin": "refined",
+      "original_labels": [
+        "交叉编译器"
+      ],
+      "aliases": [
+        "Cross Compiler"
+      ],
+      "source_refs": [
+        "emb_barr",
+        "emb_zephyr"
+      ]
+    },
+    {
+      "id": "emb.linker",
+      "label": "链接器",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.software",
+      "origin": "refined",
+      "original_labels": [
+        "链接器"
+      ],
+      "aliases": [
+        "Linker"
+      ],
+      "source_refs": [
+        "emb_barr",
+        "emb_zephyr"
+      ]
+    },
+    {
+      "id": "emb.hal_bsp",
+      "label": "HAL/BSP",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.software",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "HAL",
+        "BSP"
+      ],
+      "source_refs": [
+        "emb_barr",
+        "emb_zephyr"
+      ]
+    },
+    {
+      "id": "emb.jtag_swd",
+      "label": "JTAG/SWD",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.software",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "JTAG",
+        "SWD"
+      ],
+      "source_refs": [
+        "emb_barr",
+        "emb_zephyr"
+      ]
+    },
+    {
+      "id": "emb.debugging",
+      "label": "嵌入式调试",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.software",
+      "origin": "refined",
+      "original_labels": [
+        "调试工具"
+      ],
+      "aliases": [
+        "Debugging"
+      ],
+      "source_refs": [
+        "emb_barr",
+        "emb_zephyr"
+      ]
+    },
+    {
+      "id": "emb.embedded_c",
+      "label": "嵌入式 C",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.software",
+      "origin": "refined",
+      "original_labels": [
+        "C语言"
+      ],
+      "aliases": [
+        "Embedded C"
+      ],
+      "source_refs": [
+        "emb_barr",
+        "emb_zephyr"
+      ]
+    },
+    {
+      "id": "emb.rtos_core",
+      "label": "RTOS 与任务调度",
+      "kind": "module",
+      "course": "emb",
+      "parent": "course.emb",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "emb_freertos",
+        "emb_zephyr"
+      ]
+    },
+    {
+      "id": "emb.rtos",
+      "label": "RTOS",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.rtos_core",
+      "origin": "refined",
+      "original_labels": [
+        "嵌入式操作系统"
+      ],
+      "aliases": [
+        "Real-Time OS"
+      ],
+      "source_refs": [
+        "emb_freertos",
+        "emb_zephyr"
+      ]
+    },
+    {
+      "id": "emb.task",
+      "label": "任务",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.rtos_core",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Task"
+      ],
+      "source_refs": [
+        "emb_freertos",
+        "emb_zephyr"
+      ]
+    },
+    {
+      "id": "emb.scheduler",
+      "label": "调度器",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.rtos_core",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Scheduler"
+      ],
+      "source_refs": [
+        "emb_freertos",
+        "emb_zephyr"
+      ]
+    },
+    {
+      "id": "emb.priority_scheduling",
+      "label": "RTOS 优先级调度",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.rtos_core",
+      "origin": "refined",
+      "original_labels": [
+        "基于优先级调度"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "emb_freertos",
+        "emb_zephyr"
+      ]
+    },
+    {
+      "id": "emb.preemptive",
+      "label": "RTOS 抢占式调度",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.rtos_core",
+      "origin": "refined",
+      "original_labels": [
+        "抢占式"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "emb_freertos",
+        "emb_zephyr"
+      ]
+    },
+    {
+      "id": "emb.round_robin",
+      "label": "轮转调度",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.rtos_core",
+      "origin": "refined",
+      "original_labels": [
+        "轮询调度"
+      ],
+      "aliases": [
+        "Round Robin"
+      ],
+      "source_refs": [
+        "emb_freertos",
+        "emb_zephyr"
+      ]
+    },
+    {
+      "id": "emb.context_switch",
+      "label": "RTOS 上下文切换",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.rtos_core",
+      "origin": "refined",
+      "original_labels": [
+        "上下文切换"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "emb_freertos",
+        "emb_zephyr"
+      ]
+    },
+    {
+      "id": "emb.context_switch_detail",
+      "label": "上下文切换过程",
+      "kind": "detail",
+      "course": "emb",
+      "parent": "emb.context_switch",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "保存/恢复"
+      ],
+      "source_refs": [
+        "emb_freertos",
+        "emb_zephyr"
+      ]
+    },
+    {
+      "id": "emb.interrupt_latency",
+      "label": "中断延迟",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.rtos_core",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Interrupt Latency"
+      ],
+      "source_refs": [
+        "emb_freertos",
+        "emb_zephyr"
+      ]
+    },
+    {
+      "id": "emb.real_time",
+      "label": "实时性",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.rtos_core",
+      "origin": "retained",
+      "original_labels": [
+        "实时性"
+      ],
+      "aliases": [
+        "Real-time"
+      ],
+      "source_refs": [
+        "emb_freertos",
+        "emb_zephyr"
+      ]
+    },
+    {
+      "id": "emb.freertos",
+      "label": "FreeRTOS",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.rtos_core",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "FreeRTOS"
+      ],
+      "source_refs": [
+        "emb_freertos",
+        "emb_zephyr"
+      ]
+    },
+    {
+      "id": "emb.sync",
+      "label": "任务同步与通信",
+      "kind": "module",
+      "course": "emb",
+      "parent": "course.emb",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "emb_freertos"
+      ]
+    },
+    {
+      "id": "emb.semaphore",
+      "label": "RTOS 信号量",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.sync",
+      "origin": "refined",
+      "original_labels": [
+        "信号量"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "emb_freertos"
+      ]
+    },
+    {
+      "id": "emb.mutex",
+      "label": "RTOS 互斥量",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.sync",
+      "origin": "refined",
+      "original_labels": [
+        "互斥技术"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "emb_freertos"
+      ]
+    },
+    {
+      "id": "emb.message_queue",
+      "label": "RTOS 消息队列",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.sync",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "emb_freertos"
+      ]
+    },
+    {
+      "id": "emb.event_flag",
+      "label": "RTOS 事件标志",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.sync",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "emb_freertos"
+      ]
+    },
+    {
+      "id": "emb.priority_inversion",
+      "label": "优先级反转",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.sync",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Priority Inversion"
+      ],
+      "source_refs": [
+        "emb_freertos"
+      ]
+    },
+    {
+      "id": "emb.deadlock",
+      "label": "RTOS 死锁",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.sync",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "emb_freertos"
+      ]
+    },
+    {
+      "id": "emb.task_communication",
+      "label": "任务间通信",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.sync",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "IPC"
+      ],
+      "source_refs": [
+        "emb_freertos"
+      ]
+    },
+    {
+      "id": "emb.timer",
+      "label": "定时器",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.sync",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Timer"
+      ],
+      "source_refs": [
+        "emb_freertos"
+      ]
+    },
+    {
+      "id": "emb.lowpower",
+      "label": "低功耗与可靠性",
+      "kind": "module",
+      "course": "emb",
+      "parent": "course.emb",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "emb_zephyr",
+        "emb_arm"
+      ]
+    },
+    {
+      "id": "emb.low_power",
+      "label": "低功耗设计",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.lowpower",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Low Power"
+      ],
+      "source_refs": [
+        "emb_zephyr",
+        "emb_arm"
+      ]
+    },
+    {
+      "id": "emb.sleep_mode",
+      "label": "休眠模式",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.lowpower",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Sleep"
+      ],
+      "source_refs": [
+        "emb_zephyr",
+        "emb_arm"
+      ]
+    },
+    {
+      "id": "emb.wakeup",
+      "label": "唤醒",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.lowpower",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Wakeup"
+      ],
+      "source_refs": [
+        "emb_zephyr",
+        "emb_arm"
+      ]
+    },
+    {
+      "id": "emb.power_management",
+      "label": "电源管理",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.lowpower",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Power Management"
+      ],
+      "source_refs": [
+        "emb_zephyr",
+        "emb_arm"
+      ]
+    },
+    {
+      "id": "emb.watchdog",
+      "label": "看门狗",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.lowpower",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Watchdog"
+      ],
+      "source_refs": [
+        "emb_zephyr",
+        "emb_arm"
+      ]
+    },
+    {
+      "id": "emb.reset",
+      "label": "复位",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.lowpower",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Reset"
+      ],
+      "source_refs": [
+        "emb_zephyr",
+        "emb_arm"
+      ]
+    },
+    {
+      "id": "emb.fault_tolerance",
+      "label": "容错",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.lowpower",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Fault Tolerance"
+      ],
+      "source_refs": [
+        "emb_zephyr",
+        "emb_arm"
+      ]
+    },
+    {
+      "id": "emb.secure_boot",
+      "label": "安全启动",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.lowpower",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Secure Boot"
+      ],
+      "source_refs": [
+        "emb_zephyr",
+        "emb_arm"
+      ]
+    },
+    {
+      "id": "emb.network",
+      "label": "嵌入式网络与协议",
+      "kind": "module",
+      "course": "emb",
+      "parent": "course.emb",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "emb_zephyr",
+        "emb_barr"
+      ]
+    },
+    {
+      "id": "emb.embedded_network",
+      "label": "嵌入式网络",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.network",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Embedded Network"
+      ],
+      "source_refs": [
+        "emb_zephyr",
+        "emb_barr"
+      ]
+    },
+    {
+      "id": "emb.fieldbus",
+      "label": "现场总线",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.network",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Fieldbus"
+      ],
+      "source_refs": [
+        "emb_zephyr",
+        "emb_barr"
+      ]
+    },
+    {
+      "id": "emb.can_bus",
+      "label": "CAN 总线",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.network",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "CAN Bus"
+      ],
+      "source_refs": [
+        "emb_zephyr",
+        "emb_barr"
+      ]
+    },
+    {
+      "id": "emb.modbus",
+      "label": "Modbus",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.network",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Modbus"
+      ],
+      "source_refs": [
+        "emb_zephyr",
+        "emb_barr"
+      ]
+    },
+    {
+      "id": "emb.tcp_ip",
+      "label": "嵌入式 TCP/IP",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.network",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "emb_zephyr",
+        "emb_barr"
+      ]
+    },
+    {
+      "id": "emb.mqtt",
+      "label": "MQTT",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.network",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "MQTT"
+      ],
+      "source_refs": [
+        "emb_zephyr",
+        "emb_barr"
+      ]
+    },
+    {
+      "id": "emb.coap",
+      "label": "CoAP",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.network",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "CoAP"
+      ],
+      "source_refs": [
+        "emb_zephyr",
+        "emb_barr"
+      ]
+    },
+    {
+      "id": "emb.lwip",
+      "label": "LwIP",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.network",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "LwIP"
+      ],
+      "source_refs": [
+        "emb_zephyr",
+        "emb_barr"
+      ]
+    },
+    {
+      "id": "emb.design",
+      "label": "系统设计与应用",
+      "kind": "module",
+      "course": "emb",
+      "parent": "course.emb",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "emb_barr",
+        "emb_zephyr"
+      ]
+    },
+    {
+      "id": "emb.requirements",
+      "label": "嵌入式需求分析",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.design",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "emb_barr",
+        "emb_zephyr"
+      ]
+    },
+    {
+      "id": "emb.hw_sw_codesign",
+      "label": "软硬件协同设计",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.design",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Codesign"
+      ],
+      "source_refs": [
+        "emb_barr",
+        "emb_zephyr"
+      ]
+    },
+    {
+      "id": "emb.prototyping",
+      "label": "原型验证",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.design",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Prototype"
+      ],
+      "source_refs": [
+        "emb_barr",
+        "emb_zephyr"
+      ]
+    },
+    {
+      "id": "emb.testing",
+      "label": "嵌入式测试",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.design",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Testing"
+      ],
+      "source_refs": [
+        "emb_barr",
+        "emb_zephyr"
+      ]
+    },
+    {
+      "id": "emb.reliability_design",
+      "label": "可靠性设计",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.design",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Reliability"
+      ],
+      "source_refs": [
+        "emb_barr",
+        "emb_zephyr"
+      ]
+    },
+    {
+      "id": "emb.real_time_constraints",
+      "label": "实时约束",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.design",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Deadline"
+      ],
+      "source_refs": [
+        "emb_barr",
+        "emb_zephyr"
+      ]
+    },
+    {
+      "id": "emb.edge_iot",
+      "label": "端侧物联网",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.design",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Edge IoT"
+      ],
+      "source_refs": [
+        "emb_barr",
+        "emb_zephyr"
+      ]
+    },
+    {
+      "id": "emb.automotive",
+      "label": "汽车电子",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.design",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Automotive"
+      ],
+      "source_refs": [
+        "emb_barr",
+        "emb_zephyr"
+      ]
+    },
+    {
+      "id": "emb.medical",
+      "label": "医疗电子",
+      "kind": "concept",
+      "course": "emb",
+      "parent": "emb.design",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Medical"
+      ],
+      "source_refs": [
+        "emb_barr",
+        "emb_zephyr"
+      ]
+    }
+  ],
+  "summary": {
+    "modules": 10,
+    "knowledge_points": 93,
+    "details": 3,
+    "from_svg": 29,
+    "added": 64,
+    "per_module": [
+      {
+        "module": "emb.intro",
+        "label": "嵌入式系统概述与组成",
+        "points": 9
+      },
+      {
+        "module": "emb.proc",
+        "label": "嵌入式处理器与 SoC",
+        "points": 10
+      },
+      {
+        "module": "emb.memory",
+        "label": "存储系统与总线",
+        "points": 10
+      },
+      {
+        "module": "emb.io",
+        "label": "I/O、中断与设备驱动",
+        "points": 11
+      },
+      {
+        "module": "emb.software",
+        "label": "嵌入式软件与开发",
+        "points": 9
+      },
+      {
+        "module": "emb.rtos_core",
+        "label": "RTOS 与任务调度",
+        "points": 11
+      },
+      {
+        "module": "emb.sync",
+        "label": "任务同步与通信",
+        "points": 8
+      },
+      {
+        "module": "emb.lowpower",
+        "label": "低功耗与可靠性",
+        "points": 8
+      },
+      {
+        "module": "emb.network",
+        "label": "嵌入式网络与协议",
+        "points": 8
+      },
+      {
+        "module": "emb.design",
+        "label": "系统设计与应用",
+        "points": 9
+      }
+    ],
+    "errors": []
+  }
+}

@@ -1,0 +1,14 @@
+﻿import { chromium } from "@playwright/test";
+const browser = await chromium.launch({ channel: "msedge" });
+const page = await browser.newPage({ viewport: { width: 1600, height: 1000 } });
+await page.goto("http://127.0.0.1:4176/", { waitUntil:"load" });
+await page.waitForSelector('#graph-status[data-loading="false"]', {timeout:60000});
+await page.waitForTimeout(800);
+await page.screenshot({path:"C:/Users/30275/Desktop/大创二dsh/__global-now.png"});
+await page.getByRole('tab', {name:'专题', exact:true}).click();
+await page.locator('[data-theme-scope="compile_execute"]').click();
+await page.waitForSelector('#graph-status[data-loading="false"]');
+await page.waitForTimeout(1200);
+await page.screenshot({path:"C:/Users/30275/Desktop/大创二dsh/__topic-global-style.png"});
+console.log(await page.locator('#graph-status').getAttribute('data-nodes'), await page.locator('#graph-status').getAttribute('data-relations'));
+await browser.close();

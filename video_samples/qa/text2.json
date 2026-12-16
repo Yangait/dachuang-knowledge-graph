@@ -1,0 +1,805 @@
+{
+ "size": "1920x1080",
+ "every": 2,
+ "safe": null,
+ "issues": [
+  {
+   "kind": "tiny",
+   "what": "\"COMPILE / EXECUTE  ·  COMPLETE EDITION\" is 10px (0.9% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 0,
+   "t1": 420
+  },
+  {
+   "kind": "tiny",
+   "what": "\"420s / 1920×1080 / 30fps\" is 10px (0.9% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 0,
+   "t1": 420
+  },
+  {
+   "kind": "tiny",
+   "what": "\"SOURCE / 翻译单元\" is 10px (0.9% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 2,
+   "t1": 42
+  },
+  {
+   "kind": "tiny",
+   "what": "\"预处理\" is 11px (1.0% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 2,
+   "t1": 42
+  },
+  {
+   "kind": "tiny",
+   "what": "\"x\" is 14px (1.3% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 2,
+   "t1": 160
+  },
+  {
+   "kind": "tiny",
+   "what": "\"y\" is 14px (1.3% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 2,
+   "t1": 160
+  },
+  {
+   "kind": "tiny",
+   "what": "\"#define A 3  /  A → 3\" is 11px (1.0% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 6,
+   "t1": 42
+  },
+  {
+   "kind": "tiny",
+   "what": "\"main.c → main.o\" is 10px (0.9% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 12,
+   "t1": 42
+  },
+  {
+   "kind": "tiny",
+   "what": "\"add.c → add.o\" is 10px (0.9% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 12,
+   "t1": 42
+  },
+  {
+   "kind": "tiny",
+   "what": "\"分别编译\" is 10px (0.9% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 12,
+   "t1": 42
+  },
+  {
+   "kind": "overlap",
+   "what": "\"int main(void) {\" and \"x\" are drawn on top of each other",
+   "t0": 28,
+   "t1": 42
+  },
+  {
+   "kind": "tiny",
+   "what": "\"LEXER / 词法分析\" is 10px (0.9% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 42,
+   "t1": 80
+  },
+  {
+   "kind": "tiny",
+   "what": "\"正则表达式 · NFA · 子集构造 · DFA · 词素 / 记号\" is 10px (0.9% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 42,
+   "t1": 80
+  },
+  {
+   "kind": "tiny",
+   "what": "\"r\" is 14px (1.3% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 44,
+   "t1": 80
+  },
+  {
+   "kind": "tiny",
+   "what": "\"e\" is 14px (1.3% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 44,
+   "t1": 80
+  },
+  {
+   "kind": "tiny",
+   "what": "\"t\" is 14px (1.3% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 44,
+   "t1": 80
+  },
+  {
+   "kind": "tiny",
+   "what": "\"u\" is 14px (1.3% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 44,
+   "t1": 80
+  },
+  {
+   "kind": "tiny",
+   "what": "\"n\" is 14px (1.3% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 46,
+   "t1": 80
+  },
+  {
+   "kind": "tiny",
+   "what": "\"q0\" is 12px (1.1% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 46,
+   "t1": 80
+  },
+  {
+   "kind": "tiny",
+   "what": "\"q1\" is 12px (1.1% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 46,
+   "t1": 80
+  },
+  {
+   "kind": "tiny",
+   "what": "\"q2\" is 12px (1.1% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 46,
+   "t1": 80
+  },
+  {
+   "kind": "tiny",
+   "what": "\"q3\" is 12px (1.1% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 46,
+   "t1": 80
+  },
+  {
+   "kind": "tiny",
+   "what": "\"NFA\" is 10px (0.9% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 46,
+   "t1": 80
+  },
+  {
+   "kind": "tiny",
+   "what": "\"A\" is 12px (1.1% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 52,
+   "t1": 80
+  },
+  {
+   "kind": "tiny",
+   "what": "\"B\" is 12px (1.1% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 52,
+   "t1": 80
+  },
+  {
+   "kind": "tiny",
+   "what": "\"C\" is 12px (1.1% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 52,
+   "t1": 80
+  },
+  {
+   "kind": "tiny",
+   "what": "\"子集构造 → DFA\" is 10px (0.9% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 52,
+   "t1": 80
+  },
+  {
+   "kind": "tiny",
+   "what": "\"return\" is 14px (1.3% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 56,
+   "t1": 80
+  },
+  {
+   "kind": "tiny",
+   "what": "\"+\" is 14px (1.3% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 56,
+   "t1": 80
+  },
+  {
+   "kind": "tiny",
+   "what": "\";\" is 14px (1.3% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 56,
+   "t1": 80
+  },
+  {
+   "kind": "tiny",
+   "what": "\"PARSE / 语法分析\" is 10px (0.9% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 82,
+   "t1": 116
+  },
+  {
+   "kind": "tiny",
+   "what": "\"上下文无关文法 · 语法树 · AST · 语义分析\" is 10px (0.9% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 82,
+   "t1": 116
+  },
+  {
+   "kind": "tiny",
+   "what": "\"return\" is 14px (1.3% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 84,
+   "t1": 116
+  },
+  {
+   "kind": "tiny",
+   "what": "\"+\" is 14px (1.3% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 84,
+   "t1": 116
+  },
+  {
+   "kind": "tiny",
+   "what": "\";\" is 14px (1.3% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 84,
+   "t1": 116
+  },
+  {
+   "kind": "tiny",
+   "what": "\"S\" is 13px (1.2% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 84,
+   "t1": 116
+  },
+  {
+   "kind": "tiny",
+   "what": "\"E\" is 13px (1.2% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 84,
+   "t1": 116
+  },
+  {
+   "kind": "tiny",
+   "what": "\"id\" is 13px (1.2% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 84,
+   "t1": 116
+  },
+  {
+   "kind": "tiny",
+   "what": "\"语法树 / 有序树 / 递归定义\" is 10px (0.9% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 84,
+   "t1": 116
+  },
+  {
+   "kind": "tiny",
+   "what": "\"AST / 语义检查\" is 10px (0.9% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 96,
+   "t1": 116
+  },
+  {
+   "kind": "overlap",
+   "what": "\"+\" and \"x\" are drawn on top of each other",
+   "t0": 100,
+   "t1": 102
+  },
+  {
+   "kind": "tiny",
+   "what": "\"IR / 中间表示\" is 10px (0.9% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 116,
+   "t1": 160
+  },
+  {
+   "kind": "tiny",
+   "what": "\"基本块 · CFG · 数据流 · 有向图 · 不动点 · 寄存器分配\" is 10px (0.9% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 116,
+   "t1": 160
+  },
+  {
+   "kind": "tiny",
+   "what": "\"三地址代码\" is 10px (0.9% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 118,
+   "t1": 160
+  },
+  {
+   "kind": "tiny",
+   "what": "\"B0 / 基本块 · 控制流图单块\" is 10px (0.9% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 124,
+   "t1": 160
+  },
+  {
+   "kind": "tiny",
+   "what": "\"t0\" is 12px (1.1% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 130,
+   "t1": 160
+  },
+  {
+   "kind": "tiny",
+   "what": "\"数据流分析 / 活跃变量\" is 10px (0.9% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 130,
+   "t1": 160
+  },
+  {
+   "kind": "tiny",
+   "what": "\"顶点着色 / 寄存器分配\" is 10px (0.9% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 138,
+   "t1": 160
+  },
+  {
+   "kind": "tiny",
+   "what": "\"CODEGEN / 指令选择\" is 10px (0.9% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 162,
+   "t1": 200
+  },
+  {
+   "kind": "tiny",
+   "what": "\"编译程序 · 前端 / 后端 · 指令选择 · ISA · 目标文件节\" is 10px (0.9% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 162,
+   "t1": 200
+  },
+  {
+   "kind": "tiny",
+   "what": "\"ISA · 机器指令\" is 10px (0.9% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 164,
+   "t1": 200
+  },
+  {
+   "kind": "tiny",
+   "what": "\"funct7\" is 9px (0.8% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 170,
+   "t1": 200
+  },
+  {
+   "kind": "tiny",
+   "what": "\"0000000\" is 12px (1.1% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 170,
+   "t1": 200
+  },
+  {
+   "kind": "tiny",
+   "what": "\"rs2\" is 9px (0.8% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 170,
+   "t1": 200
+  },
+  {
+   "kind": "tiny",
+   "what": "\"01011\" is 12px (1.1% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 170,
+   "t1": 200
+  },
+  {
+   "kind": "tiny",
+   "what": "\"rs1\" is 9px (0.8% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 170,
+   "t1": 200
+  },
+  {
+   "kind": "tiny",
+   "what": "\"01010\" is 12px (1.1% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 170,
+   "t1": 200
+  },
+  {
+   "kind": "tiny",
+   "what": "\"funct3\" is 9px (0.8% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 170,
+   "t1": 200
+  },
+  {
+   "kind": "tiny",
+   "what": "\"000\" is 12px (1.1% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 170,
+   "t1": 200
+  },
+  {
+   "kind": "tiny",
+   "what": "\"rd\" is 9px (0.8% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 170,
+   "t1": 200
+  },
+  {
+   "kind": "tiny",
+   "what": "\"opcode\" is 9px (0.8% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 170,
+   "t1": 200
+  },
+  {
+   "kind": "tiny",
+   "what": "\"0110011\" is 12px (1.1% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 170,
+   "t1": 200
+  },
+  {
+   "kind": "tiny",
+   "what": "\"0x00B50533\" is 14px (1.3% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 170,
+   "t1": 200
+  },
+  {
+   "kind": "tiny",
+   "what": "\"add.o / 目标文件节\" is 11px (1.0% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 182,
+   "t1": 200
+  },
+  {
+   "kind": "tiny",
+   "what": "\"汇编程序 · .text · .symtab\" is 10px (0.9% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 182,
+   "t1": 200
+  },
+  {
+   "kind": "tiny",
+   "what": "\"LINK / 链接\" is 10px (0.9% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 202,
+   "t1": 236
+  },
+  {
+   "kind": "tiny",
+   "what": "\"静态链接 · 符号解析 · 重定位 · 可执行文件\" is 10px (0.9% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 202,
+   "t1": 236
+  },
+  {
+   "kind": "tiny",
+   "what": "\"main.o\" is 16px (1.5% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 204,
+   "t1": 236
+  },
+  {
+   "kind": "tiny",
+   "what": "\"U add\" is 13px (1.2% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 204,
+   "t1": 236
+  },
+  {
+   "kind": "tiny",
+   "what": "\"jal ra, add\" is 12px (1.1% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 204,
+   "t1": 236
+  },
+  {
+   "kind": "tiny",
+   "what": "\"add.o\" is 16px (1.5% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 210,
+   "t1": 236
+  },
+  {
+   "kind": "tiny",
+   "what": "\"T add\" is 13px (1.2% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 210,
+   "t1": 236
+  },
+  {
+   "kind": "tiny",
+   "what": "\"add a0,a0,a1\" is 12px (1.1% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 210,
+   "t1": 236
+  },
+  {
+   "kind": "tiny",
+   "what": "\"符号解析\" is 11px (1.0% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 214,
+   "t1": 236
+  },
+  {
+   "kind": "tiny",
+   "what": "\"重定位 R_RISCV_JAL\" is 11px (1.0% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 220,
+   "t1": 236
+  },
+  {
+   "kind": "tiny",
+   "what": "\"a.out / ET_EXEC\" is 16px (1.5% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 226,
+   "t1": 236
+  },
+  {
+   "kind": "tiny",
+   "what": "\"可执行文件 · entry 0x10000\" is 11px (1.0% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 226,
+   "t1": 236
+  },
+  {
+   "kind": "tiny",
+   "what": "\"LOAD / 装载与地址转换\" is 10px (0.9% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 236,
+   "t1": 270
+  },
+  {
+   "kind": "tiny",
+   "what": "\"程序装载 · 进程 · 虚拟地址 · MMU · 页表 · 物理地址\" is 10px (0.9% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 236,
+   "t1": 270
+  },
+  {
+   "kind": "tiny",
+   "what": "\"进程地址空间\" is 11px (1.0% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 238,
+   "t1": 270
+  },
+  {
+   "kind": "tiny",
+   "what": "\".text 0x10000\" is 12px (1.1% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 238,
+   "t1": 270
+  },
+  {
+   "kind": "tiny",
+   "what": "\".data 0x20000\" is 12px (1.1% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 238,
+   "t1": 270
+  },
+  {
+   "kind": "tiny",
+   "what": "\"stack 0x7fff…\" is 12px (1.1% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 238,
+   "t1": 270
+  },
+  {
+   "kind": "tiny",
+   "what": "\"页表\" is 11px (1.0% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 244,
+   "t1": 270
+  },
+  {
+   "kind": "tiny",
+   "what": "\"VPN 0x10 → PFN 0x21\" is 12px (1.1% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 244,
+   "t1": 270
+  },
+  {
+   "kind": "tiny",
+   "what": "\"offset 0x000\" is 12px (1.1% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 244,
+   "t1": 270
+  },
+  {
+   "kind": "tiny",
+   "what": "\"MMU\" is 12px (1.1% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 252,
+   "t1": 270
+  },
+  {
+   "kind": "tiny",
+   "what": "\"物理地址 0x21000\" is 15px (1.4% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 258,
+   "t1": 270
+  },
+  {
+   "kind": "tiny",
+   "what": "\"偏移不变\" is 10px (0.9% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 258,
+   "t1": 270
+  },
+  {
+   "kind": "tiny",
+   "what": "\"PC = 0x10000\" is 11px (1.0% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 258,
+   "t1": 270
+  },
+  {
+   "kind": "tiny",
+   "what": "\"EXEC / 取指 · 译码 · 执行 · 写回\" is 10px (0.9% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 272,
+   "t1": 326
+  },
+  {
+   "kind": "tiny",
+   "what": "\"CPU · PC · 指令周期 · 操作码 · 译码器 · 数据通路 · 控制单元 · 寄存器堆\" is 10px (0.9% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 272,
+   "t1": 326
+  },
+  {
+   "kind": "tiny",
+   "what": "\"add a0,a0,a1\" is 12px (1.1% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 274,
+   "t1": 326
+  },
+  {
+   "kind": "tiny",
+   "what": "\"PC 0x10010\" is 13px (1.2% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 274,
+   "t1": 326
+  },
+  {
+   "kind": "tiny",
+   "what": "\"指令存储器\" is 12px (1.1% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 274,
+   "t1": 326
+  },
+  {
+   "kind": "tiny",
+   "what": "\"译码器\" is 12px (1.1% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 274,
+   "t1": 326
+  },
+  {
+   "kind": "tiny",
+   "what": "\"寄存器堆\" is 12px (1.1% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 284,
+   "t1": 326
+  },
+  {
+   "kind": "tiny",
+   "what": "\"a0 = 3\" is 13px (1.2% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 284,
+   "t1": 326
+  },
+  {
+   "kind": "tiny",
+   "what": "\"a1 = 4\" is 13px (1.2% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 284,
+   "t1": 326
+  },
+  {
+   "kind": "tiny",
+   "what": "\"ALU\" is 12px (1.1% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 298,
+   "t1": 326
+  },
+  {
+   "kind": "tiny",
+   "what": "\"7 → a0\" is 14px (1.3% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 310,
+   "t1": 326
+  },
+  {
+   "kind": "tiny",
+   "what": "\"ret / PC ← ra 0x10004\" is 12px (1.1% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 310,
+   "t1": 326
+  },
+  {
+   "kind": "tiny",
+   "what": "\"CPU / 组成\" is 10px (0.9% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 326,
+   "t1": 366
+  },
+  {
+   "kind": "tiny",
+   "what": "\"CPU · 控制单元 · 数据通路 · PC · 指令存储器 · 寄存器堆 · ALU · 时钟\" is 10px (0.9% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 326,
+   "t1": 366
+  },
+  {
+   "kind": "tiny",
+   "what": "\"控制单元\" is 16px (1.5% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 328,
+   "t1": 366
+  },
+  {
+   "kind": "tiny",
+   "what": "\"数据通路\" is 16px (1.5% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 328,
+   "t1": 366
+  },
+  {
+   "kind": "tiny",
+   "what": "\"指令存储器\" is 12px (1.1% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 340,
+   "t1": 366
+  },
+  {
+   "kind": "tiny",
+   "what": "\"寄存器堆\" is 12px (1.1% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 340,
+   "t1": 366
+  },
+  {
+   "kind": "tiny",
+   "what": "\"ALU\" is 12px (1.1% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 340,
+   "t1": 366
+  },
+  {
+   "kind": "tiny",
+   "what": "\"PC\" is 11px (1.0% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 340,
+   "t1": 366
+  },
+  {
+   "kind": "tiny",
+   "what": "\"控制单元 → 数据通路\" is 11px (1.0% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 340,
+   "t1": 366
+  },
+  {
+   "kind": "tiny",
+   "what": "\"时钟\" is 11px (1.0% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 352,
+   "t1": 366
+  },
+  {
+   "kind": "tiny",
+   "what": "\"一个边沿推进一拍\" is 10px (0.9% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 352,
+   "t1": 366
+  },
+  {
+   "kind": "tiny",
+   "what": "\"ALU / 加法器 / 逻辑门\" is 10px (0.9% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 366,
+   "t1": 400
+  },
+  {
+   "kind": "tiny",
+   "what": "\"算术逻辑单元 · 加法器 · 全加器 · 半加器 · 多路选择器 · 逻辑函数\" is 10px (0.9% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 366,
+   "t1": 400
+  },
+  {
+   "kind": "tiny",
+   "what": "\"ALU\" is 12px (1.1% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 368,
+   "t1": 400
+  },
+  {
+   "kind": "tiny",
+   "what": "\"算术逻辑单元\" is 10px (0.9% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 368,
+   "t1": 400
+  },
+  {
+   "kind": "tiny",
+   "what": "\"加法器  ·  逻辑函数  ·  多路选择器\" is 10px (0.9% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 368,
+   "t1": 400
+  },
+  {
+   "kind": "tiny",
+   "what": "\"0\" is 15px (1.4% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 376,
+   "t1": 400
+  },
+  {
+   "kind": "tiny",
+   "what": "\"1\" is 15px (1.4% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 376,
+   "t1": 400
+  },
+  {
+   "kind": "tiny",
+   "what": "\"全加器  ·  半加器  ·  和位 / 进位位\" is 10px (0.9% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 376,
+   "t1": 400
+  },
+  {
+   "kind": "tiny",
+   "what": "\"S = A ⊕ B\" is 15px (1.4% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 388,
+   "t1": 400
+  },
+  {
+   "kind": "tiny",
+   "what": "\"C = A ∧ B\" is 15px (1.4% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 388,
+   "t1": 400
+  },
+  {
+   "kind": "tiny",
+   "what": "\"异或逻辑 · 与门 · 与逻辑 · 合取 · 布尔代数\" is 10px (0.9% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 388,
+   "t1": 400
+  },
+  {
+   "kind": "tiny",
+   "what": "\"REGISTER / CLOCK\" is 10px (0.9% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 402,
+   "t1": 416
+  },
+  {
+   "kind": "tiny",
+   "what": "\"DFF\" is 11px (1.0% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 402,
+   "t1": 416
+  },
+  {
+   "kind": "tiny",
+   "what": "\"寄存器 = 多个 D 触发器\" is 14px (1.3% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 402,
+   "t1": 416
+  },
+  {
+   "kind": "tiny",
+   "what": "\"寄存器 · D触发器 · 时钟有效边沿 · 建立时间 · 时钟周期与频率\" is 10px (0.9% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 402,
+   "t1": 416
+  },
+  {
+   "kind": "tiny",
+   "what": "\"CLK\" is 11px (1.0% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 408,
+   "t1": 416
+  },
+  {
+   "kind": "tiny",
+   "what": "\"时钟有效边沿\" is 11px (1.0% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 408,
+   "t1": 416
+  },
+  {
+   "kind": "tiny",
+   "what": "\"建立时间 → 时钟周期 T / 频率 f = 1/T\" is 11px (1.0% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 408,
+   "t1": 416
+  },
+  {
+   "kind": "tiny",
+   "what": "\"$ echo $?  →  7\" is 15px (1.4% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 416,
+   "t1": 420
+  },
+  {
+   "kind": "tiny",
+   "what": "\"编译改变表示，硬件保留意义。\" is 12px (1.1% of the frame height): unreadable on a phone unless it is a deliberate micro-annotation",
+   "t0": 416,
+   "t1": 420
+  }
+ ]
+}

@@ -1,0 +1,2214 @@
+{
+  "note": "数字图像处理知识点草案：只含课程、模块与知识点节点，不含关系；确认后再合并进 data/knowledge-graph.json。",
+  "course": {
+    "id": "ip",
+    "label": "数字图像处理",
+    "domain": "software",
+    "color_dark": "#d7b58f",
+    "color_light": "#7a5a3a"
+  },
+  "sources": [
+    {
+      "id": "ip_gonzalez",
+      "title": "Digital Image Processing（Gonzalez & Woods）",
+      "url": "https://www.imageprocessingplace.com/",
+      "note": "图像基础、增强、复原、分割与压缩。"
+    },
+    {
+      "id": "ip_mit",
+      "title": "MIT 6.801/6.866：Machine Vision",
+      "url": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/",
+      "note": "图像形成、滤波、特征与视觉。"
+    },
+    {
+      "id": "ip_skimage",
+      "title": "scikit-image Documentation",
+      "url": "https://scikit-image.org/docs/stable/",
+      "note": "滤波、形态学、分割与特征实现。"
+    },
+    {
+      "id": "ip_opencv",
+      "title": "OpenCV Documentation",
+      "url": "https://docs.opencv.org/",
+      "note": "图像处理与计算机视觉工程实现。"
+    },
+    {
+      "id": "ip_jpeg",
+      "title": "JPEG（ITU-T T.81）",
+      "url": "https://www.w3.org/Graphics/JPEG/itu-t81.pdf",
+      "note": "DCT、量化与熵编码。"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "ip.basics",
+      "label": "数字图像基础",
+      "kind": "module",
+      "course": "ip",
+      "parent": "course.ip",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_mit"
+      ]
+    },
+    {
+      "id": "ip.digital_image",
+      "label": "数字图像",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.basics",
+      "origin": "refined",
+      "original_labels": [
+        "数字图像处理"
+      ],
+      "aliases": [
+        "Digital Image"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_mit"
+      ]
+    },
+    {
+      "id": "ip.image_types",
+      "label": "图像类型",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.basics",
+      "origin": "refined",
+      "original_labels": [
+        "二值图像",
+        "彩色图像"
+      ],
+      "aliases": [
+        "二值图像",
+        "灰度图像",
+        "彩色图像"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_mit"
+      ]
+    },
+    {
+      "id": "ip.pixel_neighborhood",
+      "label": "像素与邻域",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.basics",
+      "origin": "refined",
+      "original_labels": [
+        "像素间的关系"
+      ],
+      "aliases": [
+        "邻域"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_mit"
+      ]
+    },
+    {
+      "id": "ip.image_resolution",
+      "label": "图像分辨率",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.basics",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "分辨率"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_mit"
+      ]
+    },
+    {
+      "id": "ip.sampling_quantization",
+      "label": "采样与量化",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.basics",
+      "origin": "refined",
+      "original_labels": [
+        "图像数字化"
+      ],
+      "aliases": [
+        "数字化"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_mit"
+      ]
+    },
+    {
+      "id": "ip.pixel_relations",
+      "label": "像素间关系",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.basics",
+      "origin": "refined",
+      "original_labels": [
+        "像素间的关系"
+      ],
+      "aliases": [
+        "4 邻接",
+        "8 邻接"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_mit"
+      ]
+    },
+    {
+      "id": "ip.image_arithmetic",
+      "label": "图像基本运算",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.basics",
+      "origin": "refined",
+      "original_labels": [
+        "几何运算",
+        "图像基本运算"
+      ],
+      "aliases": [
+        "几何运算"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_mit"
+      ]
+    },
+    {
+      "id": "ip.histogram",
+      "label": "灰度直方图",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.basics",
+      "origin": "retained",
+      "original_labels": [
+        "灰度直方图"
+      ],
+      "aliases": [
+        "直方图"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_mit"
+      ]
+    },
+    {
+      "id": "ip.human_vision",
+      "label": "人眼视觉与亮度适应",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.basics",
+      "origin": "refined",
+      "original_labels": [
+        "人类视觉系统"
+      ],
+      "aliases": [
+        "视觉特性"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_mit"
+      ]
+    },
+    {
+      "id": "ip.file_formats",
+      "label": "图像文件格式",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.basics",
+      "origin": "refined",
+      "original_labels": [
+        "图像文件类型"
+      ],
+      "aliases": [
+        "BMP",
+        "PNG",
+        "JPEG"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_mit"
+      ]
+    },
+    {
+      "id": "ip.ip_applications",
+      "label": "图像处理应用",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.basics",
+      "origin": "refined",
+      "original_labels": [
+        "应用领域"
+      ],
+      "aliases": [
+        "应用领域"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_mit"
+      ]
+    },
+    {
+      "id": "ip.transforms",
+      "label": "图像变换",
+      "kind": "module",
+      "course": "ip",
+      "parent": "course.ip",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_mit"
+      ]
+    },
+    {
+      "id": "ip.fourier",
+      "label": "傅里叶变换",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.transforms",
+      "origin": "retained",
+      "original_labels": [
+        "傅里叶变换"
+      ],
+      "aliases": [
+        "Fourier"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_mit"
+      ]
+    },
+    {
+      "id": "ip.dft",
+      "label": "离散傅里叶变换 DFT",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.transforms",
+      "origin": "refined",
+      "original_labels": [
+        "离散傅里叶变换"
+      ],
+      "aliases": [
+        "DFT"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_mit"
+      ]
+    },
+    {
+      "id": "ip.freq_properties",
+      "label": "频域性质",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.transforms",
+      "origin": "refined",
+      "original_labels": [
+        "周期性",
+        "平移性"
+      ],
+      "aliases": [
+        "平移性",
+        "周期性"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_mit"
+      ]
+    },
+    {
+      "id": "ip.spectrum",
+      "label": "图像频谱",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.transforms",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "频谱"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_mit"
+      ]
+    },
+    {
+      "id": "ip.dct",
+      "label": "离散余弦变换 DCT",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.transforms",
+      "origin": "refined",
+      "original_labels": [
+        "DCT离散余弦变换"
+      ],
+      "aliases": [
+        "DCT"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_mit"
+      ]
+    },
+    {
+      "id": "ip.walsh",
+      "label": "沃尔什-哈达玛变换",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.transforms",
+      "origin": "refined",
+      "original_labels": [
+        "WHT沃尔什-哈达玛变换"
+      ],
+      "aliases": [
+        "WHT"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_mit"
+      ]
+    },
+    {
+      "id": "ip.klt",
+      "label": "K-L 变换",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.transforms",
+      "origin": "refined",
+      "original_labels": [
+        "KLT卡-洛变换"
+      ],
+      "aliases": [
+        "KLT"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_mit"
+      ]
+    },
+    {
+      "id": "ip.wavelet",
+      "label": "小波变换",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.transforms",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Wavelet"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_mit"
+      ]
+    },
+    {
+      "id": "ip.hough",
+      "label": "Hough 变换",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.transforms",
+      "origin": "refined",
+      "original_labels": [
+        "Hough变换"
+      ],
+      "aliases": [
+        "Hough"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_mit"
+      ]
+    },
+    {
+      "id": "ip.orthogonal_transform",
+      "label": "图像正交变换",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.transforms",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_mit"
+      ]
+    },
+    {
+      "id": "ip.enhancement",
+      "label": "灰度变换与直方图",
+      "kind": "module",
+      "course": "ip",
+      "parent": "course.ip",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_skimage"
+      ]
+    },
+    {
+      "id": "ip.gray_transform",
+      "label": "灰度变换",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.enhancement",
+      "origin": "refined",
+      "original_labels": [
+        "点运算",
+        "灰度变换"
+      ],
+      "aliases": [
+        "点运算"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_skimage"
+      ]
+    },
+    {
+      "id": "ip.linear_transform",
+      "label": "线性灰度变换",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.enhancement",
+      "origin": "retained",
+      "original_labels": [
+        "线性灰度变换"
+      ],
+      "aliases": [
+        "线性变换"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_skimage"
+      ]
+    },
+    {
+      "id": "ip.log_power",
+      "label": "对数与幂次变换",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.enhancement",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Gamma"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_skimage"
+      ]
+    },
+    {
+      "id": "ip.piecewise_linear",
+      "label": "分段线性变换",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.enhancement",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "分段线性"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_skimage"
+      ]
+    },
+    {
+      "id": "ip.histogram_equalization",
+      "label": "直方图均衡化",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.enhancement",
+      "origin": "retained",
+      "original_labels": [
+        "直方图均衡化"
+      ],
+      "aliases": [
+        "Histogram Equalization"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_skimage"
+      ]
+    },
+    {
+      "id": "ip.histogram_equalization_detail",
+      "label": "直方图均衡化步骤",
+      "kind": "detail",
+      "course": "ip",
+      "parent": "ip.histogram_equalization",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "累积分布"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_skimage"
+      ]
+    },
+    {
+      "id": "ip.histogram_specification",
+      "label": "直方图规定化",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.enhancement",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "直方图匹配"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_skimage"
+      ]
+    },
+    {
+      "id": "ip.histogram_stats",
+      "label": "直方图统计特征",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.enhancement",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_skimage"
+      ]
+    },
+    {
+      "id": "ip.contrast_enhancement",
+      "label": "对比度增强",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.enhancement",
+      "origin": "refined",
+      "original_labels": [
+        "对比度"
+      ],
+      "aliases": [
+        "对比度"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_skimage"
+      ]
+    },
+    {
+      "id": "ip.local_enhancement",
+      "label": "局部增强",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.enhancement",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "自适应增强"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_skimage"
+      ]
+    },
+    {
+      "id": "ip.filtering",
+      "label": "空间域滤波",
+      "kind": "module",
+      "course": "ip",
+      "parent": "course.ip",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_skimage"
+      ]
+    },
+    {
+      "id": "ip.spatial_filter",
+      "label": "空间滤波",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.filtering",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "邻域运算"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_skimage"
+      ]
+    },
+    {
+      "id": "ip.mean_filter",
+      "label": "均值滤波",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.filtering",
+      "origin": "refined",
+      "original_labels": [
+        "均值滤波器"
+      ],
+      "aliases": [
+        "Mean Filter"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_skimage"
+      ]
+    },
+    {
+      "id": "ip.gaussian_filter",
+      "label": "高斯滤波",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.filtering",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Gaussian"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_skimage"
+      ]
+    },
+    {
+      "id": "ip.median_filter",
+      "label": "中值滤波",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.filtering",
+      "origin": "refined",
+      "original_labels": [
+        "中值滤波器"
+      ],
+      "aliases": [
+        "Median Filter"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_skimage"
+      ]
+    },
+    {
+      "id": "ip.max_min_filter",
+      "label": "最大值/最小值滤波",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.filtering",
+      "origin": "refined",
+      "original_labels": [
+        "最大值滤波器",
+        "最小值滤波器"
+      ],
+      "aliases": [
+        "顺序统计"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_skimage"
+      ]
+    },
+    {
+      "id": "ip.order_stats",
+      "label": "顺序统计滤波",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.filtering",
+      "origin": "refined",
+      "original_labels": [
+        "顺序统计滤波器"
+      ],
+      "aliases": [
+        "Order Statistics"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_skimage"
+      ]
+    },
+    {
+      "id": "ip.sharpening",
+      "label": "锐化",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.filtering",
+      "origin": "refined",
+      "original_labels": [
+        "梯度锐化法"
+      ],
+      "aliases": [
+        "Sharpening"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_skimage"
+      ]
+    },
+    {
+      "id": "ip.sobel_prewitt",
+      "label": "Sobel/Prewitt 算子",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.filtering",
+      "origin": "refined",
+      "original_labels": [
+        "Sobel",
+        "Prewitt"
+      ],
+      "aliases": [
+        "Sobel",
+        "Prewitt"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_skimage"
+      ]
+    },
+    {
+      "id": "ip.laplacian",
+      "label": "Laplacian 算子",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.filtering",
+      "origin": "refined",
+      "original_labels": [
+        "Laplacian"
+      ],
+      "aliases": [
+        "Laplacian"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_skimage"
+      ]
+    },
+    {
+      "id": "ip.unsharp_mask",
+      "label": "非锐化掩蔽",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.filtering",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Unsharp Mask"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_skimage"
+      ]
+    },
+    {
+      "id": "ip.adaptive_filter",
+      "label": "自适应滤波",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.filtering",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Adaptive Filter"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_skimage"
+      ]
+    },
+    {
+      "id": "ip.border_handling",
+      "label": "边界处理",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.filtering",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "边界延拓"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_skimage"
+      ]
+    },
+    {
+      "id": "ip.freq_filter",
+      "label": "频率域滤波",
+      "kind": "module",
+      "course": "ip",
+      "parent": "course.ip",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_mit"
+      ]
+    },
+    {
+      "id": "ip.freq_filtering",
+      "label": "频域滤波流程",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.freq_filter",
+      "origin": "refined",
+      "original_labels": [
+        "频率域滤波步骤"
+      ],
+      "aliases": [
+        "频域滤波"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_mit"
+      ]
+    },
+    {
+      "id": "ip.lowpass",
+      "label": "低通滤波",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.freq_filter",
+      "origin": "retained",
+      "original_labels": [
+        "低通滤波"
+      ],
+      "aliases": [
+        "Lowpass"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_mit"
+      ]
+    },
+    {
+      "id": "ip.ideal_lowpass",
+      "label": "理想低通",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.freq_filter",
+      "origin": "refined",
+      "original_labels": [
+        "理想低通滤波器"
+      ],
+      "aliases": [
+        "Ideal Lowpass"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_mit"
+      ]
+    },
+    {
+      "id": "ip.gaussian_lowpass",
+      "label": "高斯低通",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.freq_filter",
+      "origin": "refined",
+      "original_labels": [
+        "高斯低通滤波器"
+      ],
+      "aliases": [
+        "Gaussian Lowpass"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_mit"
+      ]
+    },
+    {
+      "id": "ip.highpass",
+      "label": "高通滤波",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.freq_filter",
+      "origin": "retained",
+      "original_labels": [
+        "高通滤波"
+      ],
+      "aliases": [
+        "Highpass"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_mit"
+      ]
+    },
+    {
+      "id": "ip.bandreject_notch",
+      "label": "带阻与陷波",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.freq_filter",
+      "origin": "refined",
+      "original_labels": [
+        "带阻滤波器",
+        "陷波滤波器"
+      ],
+      "aliases": [
+        "Notch"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_mit"
+      ]
+    },
+    {
+      "id": "ip.homomorphic",
+      "label": "同态滤波",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.freq_filter",
+      "origin": "refined",
+      "original_labels": [
+        "同态滤波增强"
+      ],
+      "aliases": [
+        "Homomorphic"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_mit"
+      ]
+    },
+    {
+      "id": "ip.freq_sharpening",
+      "label": "频域锐化",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.freq_filter",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "频域增强"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_mit"
+      ]
+    },
+    {
+      "id": "ip.ringing",
+      "label": "振铃效应",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.freq_filter",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Ringing"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_mit"
+      ]
+    },
+    {
+      "id": "ip.restoration",
+      "label": "图像复原与去噪",
+      "kind": "module",
+      "course": "ip",
+      "parent": "course.ip",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_mit"
+      ]
+    },
+    {
+      "id": "ip.image_restoration",
+      "label": "图像复原",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.restoration",
+      "origin": "retained",
+      "original_labels": [
+        "图像复原"
+      ],
+      "aliases": [
+        "Restoration"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_mit"
+      ]
+    },
+    {
+      "id": "ip.degradation_model",
+      "label": "退化模型",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.restoration",
+      "origin": "retained",
+      "original_labels": [
+        "退化模型"
+      ],
+      "aliases": [
+        "Degradation Model"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_mit"
+      ]
+    },
+    {
+      "id": "ip.noise_model",
+      "label": "噪声模型",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.restoration",
+      "origin": "retained",
+      "original_labels": [
+        "噪声模型"
+      ],
+      "aliases": [
+        "Noise Model"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_mit"
+      ]
+    },
+    {
+      "id": "ip.gaussian_noise",
+      "label": "高斯噪声",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.restoration",
+      "origin": "retained",
+      "original_labels": [
+        "高斯噪声"
+      ],
+      "aliases": [
+        "Gaussian Noise"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_mit"
+      ]
+    },
+    {
+      "id": "ip.salt_pepper",
+      "label": "椒盐噪声",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.restoration",
+      "origin": "refined",
+      "original_labels": [
+        "脉冲噪声（椒盐噪声）"
+      ],
+      "aliases": [
+        "Salt and Pepper"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_mit"
+      ]
+    },
+    {
+      "id": "ip.mean_median_denoise",
+      "label": "均值/中值去噪",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.restoration",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "去噪"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_mit"
+      ]
+    },
+    {
+      "id": "ip.inverse_filter",
+      "label": "逆滤波",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.restoration",
+      "origin": "retained",
+      "original_labels": [
+        "逆滤波"
+      ],
+      "aliases": [
+        "Inverse Filter"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_mit"
+      ]
+    },
+    {
+      "id": "ip.wiener",
+      "label": "维纳滤波",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.restoration",
+      "origin": "retained",
+      "original_labels": [
+        "维纳滤波"
+      ],
+      "aliases": [
+        "Wiener Filter"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_mit"
+      ]
+    },
+    {
+      "id": "ip.constrained_ls",
+      "label": "约束最小二乘",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.restoration",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Constrained Least Squares"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_mit"
+      ]
+    },
+    {
+      "id": "ip.motion_blur",
+      "label": "运动模糊",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.restoration",
+      "origin": "refined",
+      "original_labels": [
+        "运动模糊模型"
+      ],
+      "aliases": [
+        "Motion Blur"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_mit"
+      ]
+    },
+    {
+      "id": "ip.color",
+      "label": "彩色图像处理",
+      "kind": "module",
+      "course": "ip",
+      "parent": "course.ip",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_opencv"
+      ]
+    },
+    {
+      "id": "ip.color_basics",
+      "label": "彩色基础",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.color",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Color"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_opencv"
+      ]
+    },
+    {
+      "id": "ip.rgb",
+      "label": "RGB 色彩模型",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.color",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_opencv"
+      ]
+    },
+    {
+      "id": "ip.hsi",
+      "label": "HSI/HSV 色彩模型",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.color",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_opencv"
+      ]
+    },
+    {
+      "id": "ip.color_conversion",
+      "label": "颜色空间转换",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.color",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Color Conversion"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_opencv"
+      ]
+    },
+    {
+      "id": "ip.pseudocolor",
+      "label": "伪彩色处理",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.color",
+      "origin": "retained",
+      "original_labels": [
+        "伪彩色处理"
+      ],
+      "aliases": [
+        "Pseudocolor"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_opencv"
+      ]
+    },
+    {
+      "id": "ip.color_enhancement",
+      "label": "彩色增强",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.color",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Color Enhancement"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_opencv"
+      ]
+    },
+    {
+      "id": "ip.color_filtering",
+      "label": "彩色滤波",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.color",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Color Filtering"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_opencv"
+      ]
+    },
+    {
+      "id": "ip.white_balance",
+      "label": "白平衡",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.color",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "White Balance"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_opencv"
+      ]
+    },
+    {
+      "id": "ip.color_constancy",
+      "label": "颜色恒常性",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.color",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Color Constancy"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_opencv"
+      ]
+    },
+    {
+      "id": "ip.morph",
+      "label": "形态学图像处理",
+      "kind": "module",
+      "course": "ip",
+      "parent": "course.ip",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_skimage"
+      ]
+    },
+    {
+      "id": "ip.morphology",
+      "label": "形态学",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.morph",
+      "origin": "refined",
+      "original_labels": [
+        "形态学图像处理"
+      ],
+      "aliases": [
+        "Morphology"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_skimage"
+      ]
+    },
+    {
+      "id": "ip.erosion",
+      "label": "腐蚀",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.morph",
+      "origin": "retained",
+      "original_labels": [
+        "腐蚀"
+      ],
+      "aliases": [
+        "Erosion"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_skimage"
+      ]
+    },
+    {
+      "id": "ip.dilation",
+      "label": "膨胀",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.morph",
+      "origin": "retained",
+      "original_labels": [
+        "膨胀"
+      ],
+      "aliases": [
+        "Dilation"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_skimage"
+      ]
+    },
+    {
+      "id": "ip.opening",
+      "label": "开运算",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.morph",
+      "origin": "retained",
+      "original_labels": [
+        "开运算"
+      ],
+      "aliases": [
+        "Opening"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_skimage"
+      ]
+    },
+    {
+      "id": "ip.closing",
+      "label": "闭运算",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.morph",
+      "origin": "retained",
+      "original_labels": [
+        "闭运算"
+      ],
+      "aliases": [
+        "Closing"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_skimage"
+      ]
+    },
+    {
+      "id": "ip.hit_miss",
+      "label": "击中/击不中",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.morph",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Hit-or-Miss"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_skimage"
+      ]
+    },
+    {
+      "id": "ip.skeleton",
+      "label": "骨架与细化",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.morph",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Skeleton"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_skimage"
+      ]
+    },
+    {
+      "id": "ip.connected_components",
+      "label": "连通分量",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.morph",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Connected Components"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_skimage"
+      ]
+    },
+    {
+      "id": "ip.segment",
+      "label": "图像分割与理解",
+      "kind": "module",
+      "course": "ip",
+      "parent": "course.ip",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_skimage"
+      ]
+    },
+    {
+      "id": "ip.image_segmentation",
+      "label": "图像分割",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.segment",
+      "origin": "retained",
+      "original_labels": [
+        "图像分割"
+      ],
+      "aliases": [
+        "Segmentation"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_skimage"
+      ]
+    },
+    {
+      "id": "ip.thresholding",
+      "label": "阈值分割",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.segment",
+      "origin": "retained",
+      "original_labels": [
+        "阈值分割"
+      ],
+      "aliases": [
+        "Thresholding"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_skimage"
+      ]
+    },
+    {
+      "id": "ip.global_threshold",
+      "label": "全局阈值",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.segment",
+      "origin": "retained",
+      "original_labels": [
+        "全局阈值"
+      ],
+      "aliases": [
+        "Global Threshold"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_skimage"
+      ]
+    },
+    {
+      "id": "ip.otsu_adaptive",
+      "label": "Otsu 与自适应阈值",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.segment",
+      "origin": "refined",
+      "original_labels": [
+        "自适应阈值"
+      ],
+      "aliases": [
+        "Otsu",
+        "自适应阈值"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_skimage"
+      ]
+    },
+    {
+      "id": "ip.edge_detection",
+      "label": "边缘检测",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.segment",
+      "origin": "retained",
+      "original_labels": [
+        "边缘检测"
+      ],
+      "aliases": [
+        "Edge Detection"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_skimage"
+      ]
+    },
+    {
+      "id": "ip.canny",
+      "label": "Canny 边缘检测",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.segment",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Canny"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_skimage"
+      ]
+    },
+    {
+      "id": "ip.canny_detail",
+      "label": "Canny 计算步骤",
+      "kind": "detail",
+      "course": "ip",
+      "parent": "ip.canny",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "非极大值抑制"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_skimage"
+      ]
+    },
+    {
+      "id": "ip.edge_linking",
+      "label": "边缘连接",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.segment",
+      "origin": "retained",
+      "original_labels": [
+        "边缘连接"
+      ],
+      "aliases": [
+        "Edge Linking"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_skimage"
+      ]
+    },
+    {
+      "id": "ip.region_growing",
+      "label": "区域生长",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.segment",
+      "origin": "refined",
+      "original_labels": [
+        "区域生长法"
+      ],
+      "aliases": [
+        "Region Growing"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_skimage"
+      ]
+    },
+    {
+      "id": "ip.split_merge",
+      "label": "区域分裂合并",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.segment",
+      "origin": "retained",
+      "original_labels": [
+        "区域分裂合并"
+      ],
+      "aliases": [
+        "Split and Merge"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_skimage"
+      ]
+    },
+    {
+      "id": "ip.watershed",
+      "label": "分水岭算法",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.segment",
+      "origin": "retained",
+      "original_labels": [
+        "分水岭算法"
+      ],
+      "aliases": [
+        "Watershed"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_skimage"
+      ]
+    },
+    {
+      "id": "ip.clustering_seg",
+      "label": "聚类分割",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.segment",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_skimage"
+      ]
+    },
+    {
+      "id": "ip.segmentation_eval",
+      "label": "分割评价",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.segment",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "IoU"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_skimage"
+      ]
+    },
+    {
+      "id": "ip.features",
+      "label": "特征与描述",
+      "kind": "module",
+      "course": "ip",
+      "parent": "course.ip",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_mit"
+      ]
+    },
+    {
+      "id": "ip.image_features",
+      "label": "图像特征",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.features",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Feature"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_mit"
+      ]
+    },
+    {
+      "id": "ip.boundary_desc",
+      "label": "边界描述",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.features",
+      "origin": "retained",
+      "original_labels": [
+        "边界描述"
+      ],
+      "aliases": [
+        "Boundary Descriptor"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_mit"
+      ]
+    },
+    {
+      "id": "ip.region_desc",
+      "label": "区域描述",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.features",
+      "origin": "retained",
+      "original_labels": [
+        "区域描述"
+      ],
+      "aliases": [
+        "Region Descriptor"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_mit"
+      ]
+    },
+    {
+      "id": "ip.shape_number",
+      "label": "形状数",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.features",
+      "origin": "retained",
+      "original_labels": [
+        "形状数"
+      ],
+      "aliases": [
+        "Shape Number"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_mit"
+      ]
+    },
+    {
+      "id": "ip.fourier_descriptor",
+      "label": "傅里叶描述子",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.features",
+      "origin": "retained",
+      "original_labels": [
+        "傅里叶描述子"
+      ],
+      "aliases": [
+        "Fourier Descriptor"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_mit"
+      ]
+    },
+    {
+      "id": "ip.texture",
+      "label": "纹理",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.features",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Texture"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_mit"
+      ]
+    },
+    {
+      "id": "ip.glcm",
+      "label": "灰度共生矩阵",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.features",
+      "origin": "retained",
+      "original_labels": [
+        "灰度共生矩阵"
+      ],
+      "aliases": [
+        "GLCM"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_mit"
+      ]
+    },
+    {
+      "id": "ip.invariant_moments",
+      "label": "不变矩",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.features",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Hu Moments"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_mit"
+      ]
+    },
+    {
+      "id": "ip.local_features",
+      "label": "局部特征",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.features",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "SIFT",
+        "ORB"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_mit"
+      ]
+    },
+    {
+      "id": "ip.compress",
+      "label": "图像压缩编码",
+      "kind": "module",
+      "course": "ip",
+      "parent": "course.ip",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_jpeg"
+      ]
+    },
+    {
+      "id": "ip.image_compression",
+      "label": "图像压缩",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.compress",
+      "origin": "refined",
+      "original_labels": [
+        "图像压缩编码"
+      ],
+      "aliases": [
+        "Compression"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_jpeg"
+      ]
+    },
+    {
+      "id": "ip.redundancy",
+      "label": "冗余类型",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.compress",
+      "origin": "refined",
+      "original_labels": [
+        "编码冗余"
+      ],
+      "aliases": [
+        "编码冗余",
+        "空间冗余"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_jpeg"
+      ]
+    },
+    {
+      "id": "ip.lossless",
+      "label": "无损压缩",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.compress",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Lossless"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_jpeg"
+      ]
+    },
+    {
+      "id": "ip.huffman",
+      "label": "霍夫曼编码",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.compress",
+      "origin": "retained",
+      "original_labels": [
+        "霍夫曼编码"
+      ],
+      "aliases": [
+        "Huffman"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_jpeg"
+      ]
+    },
+    {
+      "id": "ip.arithmetic",
+      "label": "算术编码",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.compress",
+      "origin": "refined",
+      "original_labels": [
+        "算数编码"
+      ],
+      "aliases": [
+        "Arithmetic Coding"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_jpeg"
+      ]
+    },
+    {
+      "id": "ip.rle",
+      "label": "行程编码",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.compress",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "RLE"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_jpeg"
+      ]
+    },
+    {
+      "id": "ip.lzw",
+      "label": "LZW 编码",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.compress",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "LZW"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_jpeg"
+      ]
+    },
+    {
+      "id": "ip.predictive",
+      "label": "预测编码",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.compress",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "DPCM"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_jpeg"
+      ]
+    },
+    {
+      "id": "ip.dct_jpeg",
+      "label": "DCT 与 JPEG",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.compress",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "JPEG"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_jpeg"
+      ]
+    },
+    {
+      "id": "ip.jpeg_detail",
+      "label": "JPEG 编码流程",
+      "kind": "detail",
+      "course": "ip",
+      "parent": "ip.dct_jpeg",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "量化表",
+        "熵编码"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_jpeg"
+      ]
+    },
+    {
+      "id": "ip.wavelet_jpeg2000",
+      "label": "小波与 JPEG2000",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.compress",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "JPEG2000"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_jpeg"
+      ]
+    },
+    {
+      "id": "ip.video_compression",
+      "label": "视频压缩",
+      "kind": "concept",
+      "course": "ip",
+      "parent": "ip.compress",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "H.264",
+        "HEVC"
+      ],
+      "source_refs": [
+        "ip_gonzalez",
+        "ip_jpeg"
+      ]
+    }
+  ],
+  "summary": {
+    "modules": 11,
+    "knowledge_points": 113,
+    "details": 3,
+    "from_svg": 67,
+    "added": 46,
+    "per_module": [
+      {
+        "module": "ip.basics",
+        "label": "数字图像基础",
+        "points": 11
+      },
+      {
+        "module": "ip.transforms",
+        "label": "图像变换",
+        "points": 10
+      },
+      {
+        "module": "ip.enhancement",
+        "label": "灰度变换与直方图",
+        "points": 10
+      },
+      {
+        "module": "ip.filtering",
+        "label": "空间域滤波",
+        "points": 12
+      },
+      {
+        "module": "ip.freq_filter",
+        "label": "频率域滤波",
+        "points": 9
+      },
+      {
+        "module": "ip.restoration",
+        "label": "图像复原与去噪",
+        "points": 10
+      },
+      {
+        "module": "ip.color",
+        "label": "彩色图像处理",
+        "points": 9
+      },
+      {
+        "module": "ip.morph",
+        "label": "形态学图像处理",
+        "points": 8
+      },
+      {
+        "module": "ip.segment",
+        "label": "图像分割与理解",
+        "points": 13
+      },
+      {
+        "module": "ip.features",
+        "label": "特征与描述",
+        "points": 9
+      },
+      {
+        "module": "ip.compress",
+        "label": "图像压缩编码",
+        "points": 12
+      }
+    ],
+    "errors": []
+  }
+}

@@ -1,0 +1,2039 @@
+{
+  "note": "高等数学知识点草案：只含课程、模块与知识点节点，不含关系；确认后再合并进 data/knowledge-graph.json。",
+  "course": {
+    "id": "calc",
+    "label": "高等数学",
+    "domain": "math",
+    "color_dark": "#8aa9c9",
+    "color_light": "#405f80"
+  },
+  "sources": [
+    {
+      "id": "calc_mit1801",
+      "title": "MIT 18.01：Single Variable Calculus",
+      "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/",
+      "note": "极限、导数、积分与级数。"
+    },
+    {
+      "id": "calc_mit1802",
+      "title": "MIT 18.02：Multivariable Calculus",
+      "url": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/",
+      "note": "偏导、重积分、线面积分。"
+    },
+    {
+      "id": "calc_tongji",
+      "title": "同济大学《高等数学》",
+      "url": "https://www.hep.com.cn/",
+      "note": "一元/多元微积分与微分方程。"
+    },
+    {
+      "id": "calc_stewart",
+      "title": "Calculus（Stewart）",
+      "url": "https://www.cengage.com/c/calculus-9e-stewart/9781337624183/",
+      "note": "极限、导数、积分、级数与微分方程。"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "calc.limits",
+      "label": "函数与极限",
+      "kind": "module",
+      "course": "calc",
+      "parent": "course.calc",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_tongji"
+      ]
+    },
+    {
+      "id": "calc.functions",
+      "label": "函数",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.limits",
+      "origin": "refined",
+      "original_labels": [
+        "函数"
+      ],
+      "aliases": [
+        "Function"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_tongji"
+      ]
+    },
+    {
+      "id": "calc.elementary_functions",
+      "label": "基本初等函数",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.limits",
+      "origin": "retained",
+      "original_labels": [
+        "基本初等函数"
+      ],
+      "aliases": [
+        "Elementary Functions"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_tongji"
+      ]
+    },
+    {
+      "id": "calc.inverse_composite",
+      "label": "反函数与复合函数",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.limits",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Composite"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_tongji"
+      ]
+    },
+    {
+      "id": "calc.sequence_limit",
+      "label": "数列极限",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.limits",
+      "origin": "refined",
+      "original_labels": [
+        "数列极限"
+      ],
+      "aliases": [
+        "Sequence Limit"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_tongji"
+      ]
+    },
+    {
+      "id": "calc.function_limit",
+      "label": "函数极限",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.limits",
+      "origin": "refined",
+      "original_labels": [
+        "函数极限"
+      ],
+      "aliases": [
+        "Function Limit"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_tongji"
+      ]
+    },
+    {
+      "id": "calc.one_sided_limit",
+      "label": "单侧极限",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.limits",
+      "origin": "refined",
+      "original_labels": [
+        "单侧极限"
+      ],
+      "aliases": [
+        "One-sided"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_tongji"
+      ]
+    },
+    {
+      "id": "calc.infinitesimal",
+      "label": "无穷小与无穷大",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.limits",
+      "origin": "refined",
+      "original_labels": [
+        "无穷小"
+      ],
+      "aliases": [
+        "Infinitesimal"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_tongji"
+      ]
+    },
+    {
+      "id": "calc.limit_rules",
+      "label": "极限运算法则",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.limits",
+      "origin": "refined",
+      "original_labels": [
+        "极限形式"
+      ],
+      "aliases": [
+        "Limit Laws"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_tongji"
+      ]
+    },
+    {
+      "id": "calc.two_important_limits",
+      "label": "两个重要极限",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.limits",
+      "origin": "refined",
+      "original_labels": [
+        "等价无穷小"
+      ],
+      "aliases": [
+        "sin x/x",
+        "(1+1/x)^x"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_tongji"
+      ]
+    },
+    {
+      "id": "calc.two_limits_detail",
+      "label": "两个重要极限计算",
+      "kind": "detail",
+      "course": "calc",
+      "parent": "calc.two_important_limits",
+      "origin": "refined",
+      "original_labels": [
+        "等价无穷小"
+      ],
+      "aliases": [
+        "等价无穷小"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_tongji"
+      ]
+    },
+    {
+      "id": "calc.continuity",
+      "label": "函数连续性",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.limits",
+      "origin": "refined",
+      "original_labels": [
+        "函数连续性"
+      ],
+      "aliases": [
+        "Continuity"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_tongji"
+      ]
+    },
+    {
+      "id": "calc.discontinuity",
+      "label": "间断点",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.limits",
+      "origin": "refined",
+      "original_labels": [
+        "函数间断点"
+      ],
+      "aliases": [
+        "Discontinuity"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_tongji"
+      ]
+    },
+    {
+      "id": "calc.closed_interval",
+      "label": "闭区间连续性质",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.limits",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "有界/介值/最值"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_tongji"
+      ]
+    },
+    {
+      "id": "calc.derivatives",
+      "label": "导数与微分",
+      "kind": "module",
+      "course": "calc",
+      "parent": "course.calc",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.derivative",
+      "label": "导数",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.derivatives",
+      "origin": "refined",
+      "original_labels": [
+        "导数"
+      ],
+      "aliases": [
+        "Derivative"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.derivative_geometry",
+      "label": "导数的几何意义",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.derivatives",
+      "origin": "refined",
+      "original_labels": [
+        "切线法"
+      ],
+      "aliases": [
+        "切线"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.differentiation_rules",
+      "label": "求导法则",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.derivatives",
+      "origin": "refined",
+      "original_labels": [
+        "四则运算求导"
+      ],
+      "aliases": [
+        "四则运算"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.chain_rule",
+      "label": "复合函数求导",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.derivatives",
+      "origin": "refined",
+      "original_labels": [
+        "复合函数求导"
+      ],
+      "aliases": [
+        "Chain Rule"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.implicit_derivative",
+      "label": "隐函数求导",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.derivatives",
+      "origin": "refined",
+      "original_labels": [
+        "隐函数求导"
+      ],
+      "aliases": [
+        "Implicit"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.parametric_derivative",
+      "label": "参数方程求导",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.derivatives",
+      "origin": "refined",
+      "original_labels": [
+        "参数方程求导公式"
+      ],
+      "aliases": [
+        "Parametric"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.higher_derivatives",
+      "label": "高阶导数",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.derivatives",
+      "origin": "refined",
+      "original_labels": [
+        "高阶导数"
+      ],
+      "aliases": [
+        "Higher Derivatives"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.inverse_derivative",
+      "label": "反函数求导",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.derivatives",
+      "origin": "refined",
+      "original_labels": [
+        "反函数求导"
+      ],
+      "aliases": [
+        "Inverse Function"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.log_derivative",
+      "label": "对数求导法",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.derivatives",
+      "origin": "refined",
+      "original_labels": [
+        "对数求导法"
+      ],
+      "aliases": [
+        "Logarithmic"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.differential",
+      "label": "微分",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.derivatives",
+      "origin": "refined",
+      "original_labels": [
+        "微分"
+      ],
+      "aliases": [
+        "Differential"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.differential_invariance",
+      "label": "微分形式不变性",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.derivatives",
+      "origin": "refined",
+      "original_labels": [
+        "微分形式不变性"
+      ],
+      "aliases": [
+        "Invariance"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.derivative_app",
+      "label": "中值定理与导数应用",
+      "kind": "module",
+      "course": "calc",
+      "parent": "course.calc",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.rolle",
+      "label": "罗尔定理",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.derivative_app",
+      "origin": "refined",
+      "original_labels": [
+        "罗尔定理"
+      ],
+      "aliases": [
+        "Rolle"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.lagrange_mvt",
+      "label": "拉格朗日中值定理",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.derivative_app",
+      "origin": "refined",
+      "original_labels": [
+        "拉格朗日中值定理"
+      ],
+      "aliases": [
+        "Lagrange MVT"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.cauchy_mvt",
+      "label": "柯西中值定理",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.derivative_app",
+      "origin": "refined",
+      "original_labels": [
+        "柯西中值定理"
+      ],
+      "aliases": [
+        "Cauchy MVT"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.lhopital",
+      "label": "洛必达法则",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.derivative_app",
+      "origin": "refined",
+      "original_labels": [
+        "洛必达法则"
+      ],
+      "aliases": [
+        "L'Hôpital"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.taylor",
+      "label": "泰勒公式",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.derivative_app",
+      "origin": "refined",
+      "original_labels": [
+        "泰勒公式"
+      ],
+      "aliases": [
+        "Taylor"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.taylor_detail",
+      "label": "泰勒展开与余项",
+      "kind": "detail",
+      "course": "calc",
+      "parent": "calc.taylor",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Peano/Lagrange"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.monotonicity",
+      "label": "单调性",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.derivative_app",
+      "origin": "refined",
+      "original_labels": [
+        "单调性"
+      ],
+      "aliases": [
+        "Monotonicity"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.extrema",
+      "label": "极值与最值",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.derivative_app",
+      "origin": "refined",
+      "original_labels": [
+        "极值"
+      ],
+      "aliases": [
+        "Extrema"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.concavity",
+      "label": "凹凸性与拐点",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.derivative_app",
+      "origin": "refined",
+      "original_labels": [
+        "凹凸性"
+      ],
+      "aliases": [
+        "Concavity"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.curvature",
+      "label": "曲率",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.derivative_app",
+      "origin": "refined",
+      "original_labels": [
+        "曲率"
+      ],
+      "aliases": [
+        "Curvature"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.optimization",
+      "label": "最优化应用",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.derivative_app",
+      "origin": "refined",
+      "original_labels": [
+        "求函数最值"
+      ],
+      "aliases": [
+        "Optimization"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.indefinite",
+      "label": "不定积分方法",
+      "kind": "module",
+      "course": "calc",
+      "parent": "course.calc",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.antiderivative",
+      "label": "原函数",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.indefinite",
+      "origin": "refined",
+      "original_labels": [
+        "原函数"
+      ],
+      "aliases": [
+        "Antiderivative"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.indefinite_integral",
+      "label": "不定积分",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.indefinite",
+      "origin": "refined",
+      "original_labels": [
+        "不定积分"
+      ],
+      "aliases": [
+        "Indefinite Integral"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.basic_integrals",
+      "label": "基本积分表",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.indefinite",
+      "origin": "refined",
+      "original_labels": [
+        "基本积分表"
+      ],
+      "aliases": [
+        "Basic Integrals"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.substitution_first",
+      "label": "第一类换元法",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.indefinite",
+      "origin": "refined",
+      "original_labels": [
+        "第一类换元法"
+      ],
+      "aliases": [
+        "凑微分"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.substitution_second",
+      "label": "第二类换元法",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.indefinite",
+      "origin": "refined",
+      "original_labels": [
+        "第二类换元法"
+      ],
+      "aliases": [
+        "三角换元"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.integration_by_parts",
+      "label": "分部积分法",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.indefinite",
+      "origin": "refined",
+      "original_labels": [
+        "分部积分法"
+      ],
+      "aliases": [
+        "Integration by Parts"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.rational_integral",
+      "label": "有理函数积分",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.indefinite",
+      "origin": "refined",
+      "original_labels": [
+        "有理函数的积分"
+      ],
+      "aliases": [
+        "Partial Fractions"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.trig_integral",
+      "label": "三角函数积分",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.indefinite",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Trig Integrals"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.inverse_trig_integral",
+      "label": "反三角函数积分",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.indefinite",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Inverse Trig"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.integral_table",
+      "label": "积分表使用",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.indefinite",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Integral Table"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.definite",
+      "label": "定积分及其应用",
+      "kind": "module",
+      "course": "calc",
+      "parent": "course.calc",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.definite_integral",
+      "label": "定积分",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.definite",
+      "origin": "refined",
+      "original_labels": [
+        "定积分"
+      ],
+      "aliases": [
+        "Definite Integral"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.newton_leibniz",
+      "label": "牛顿—莱布尼茨公式",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.definite",
+      "origin": "refined",
+      "original_labels": [
+        "牛顿-莱布尼茨公式"
+      ],
+      "aliases": [
+        "Newton-Leibniz"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.definite_properties",
+      "label": "定积分性质",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.definite",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Properties"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.integral_mean_value",
+      "label": "积分中值定理",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.definite",
+      "origin": "refined",
+      "original_labels": [
+        "定积分中值定理"
+      ],
+      "aliases": [
+        "Mean Value"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.variable_upper",
+      "label": "变上限积分",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.definite",
+      "origin": "refined",
+      "original_labels": [
+        "变上限积分"
+      ],
+      "aliases": [
+        "Variable Upper Limit"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.improper_integral",
+      "label": "反常积分",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.definite",
+      "origin": "refined",
+      "original_labels": [
+        "反常积分"
+      ],
+      "aliases": [
+        "Improper Integral"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.area",
+      "label": "平面面积",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.definite",
+      "origin": "refined",
+      "original_labels": [
+        "平面图形面积"
+      ],
+      "aliases": [
+        "Area"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.volume",
+      "label": "旋转体体积",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.definite",
+      "origin": "refined",
+      "original_labels": [
+        "旋转体体积"
+      ],
+      "aliases": [
+        "Volume"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.arc_length",
+      "label": "弧长",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.definite",
+      "origin": "refined",
+      "original_labels": [
+        "平面曲线弧长"
+      ],
+      "aliases": [
+        "Arc Length"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.physics_application",
+      "label": "定积分物理应用",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.definite",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "功/质心"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.numerical_integration",
+      "label": "数值积分",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.definite",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "梯形/辛普森"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.multivariable",
+      "label": "多元函数微分",
+      "kind": "module",
+      "course": "calc",
+      "parent": "course.calc",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "calc_mit1802",
+        "calc_tongji"
+      ]
+    },
+    {
+      "id": "calc.multivariable_function",
+      "label": "多元函数",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.multivariable",
+      "origin": "refined",
+      "original_labels": [
+        "二元函数"
+      ],
+      "aliases": [
+        "Multivariable"
+      ],
+      "source_refs": [
+        "calc_mit1802",
+        "calc_tongji"
+      ]
+    },
+    {
+      "id": "calc.multivariable_limit",
+      "label": "二重极限与连续",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.multivariable",
+      "origin": "refined",
+      "original_labels": [
+        "二重极限"
+      ],
+      "aliases": [
+        "Limit/Continuity"
+      ],
+      "source_refs": [
+        "calc_mit1802",
+        "calc_tongji"
+      ]
+    },
+    {
+      "id": "calc.partial_derivative",
+      "label": "偏导数",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.multivariable",
+      "origin": "refined",
+      "original_labels": [
+        "偏导数"
+      ],
+      "aliases": [
+        "Partial Derivative"
+      ],
+      "source_refs": [
+        "calc_mit1802",
+        "calc_tongji"
+      ]
+    },
+    {
+      "id": "calc.total_differential",
+      "label": "全微分",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.multivariable",
+      "origin": "refined",
+      "original_labels": [
+        "全微分"
+      ],
+      "aliases": [
+        "Total Differential"
+      ],
+      "source_refs": [
+        "calc_mit1802",
+        "calc_tongji"
+      ]
+    },
+    {
+      "id": "calc.multivariable_chain",
+      "label": "多元复合求导",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.multivariable",
+      "origin": "refined",
+      "original_labels": [
+        "多元复合函数偏导"
+      ],
+      "aliases": [
+        "Chain Rule"
+      ],
+      "source_refs": [
+        "calc_mit1802",
+        "calc_tongji"
+      ]
+    },
+    {
+      "id": "calc.multivariable_implicit",
+      "label": "多元隐函数求导",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.multivariable",
+      "origin": "refined",
+      "original_labels": [
+        "二元隐函数"
+      ],
+      "aliases": [
+        "Implicit"
+      ],
+      "source_refs": [
+        "calc_mit1802",
+        "calc_tongji"
+      ]
+    },
+    {
+      "id": "calc.directional_derivative",
+      "label": "方向导数",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.multivariable",
+      "origin": "refined",
+      "original_labels": [
+        "方向导数"
+      ],
+      "aliases": [
+        "Directional"
+      ],
+      "source_refs": [
+        "calc_mit1802",
+        "calc_tongji"
+      ]
+    },
+    {
+      "id": "calc.gradient",
+      "label": "梯度",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.multivariable",
+      "origin": "refined",
+      "original_labels": [
+        "梯度"
+      ],
+      "aliases": [
+        "Gradient"
+      ],
+      "source_refs": [
+        "calc_mit1802",
+        "calc_tongji"
+      ]
+    },
+    {
+      "id": "calc.multivariable_extrema",
+      "label": "多元极值",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.multivariable",
+      "origin": "refined",
+      "original_labels": [
+        "多元函数的极值"
+      ],
+      "aliases": [
+        "Extrema"
+      ],
+      "source_refs": [
+        "calc_mit1802",
+        "calc_tongji"
+      ]
+    },
+    {
+      "id": "calc.conditional_extrema",
+      "label": "条件极值",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.multivariable",
+      "origin": "refined",
+      "original_labels": [
+        "条件极值"
+      ],
+      "aliases": [
+        "Lagrange Multiplier"
+      ],
+      "source_refs": [
+        "calc_mit1802",
+        "calc_tongji"
+      ]
+    },
+    {
+      "id": "calc.multiple_integral",
+      "label": "重积分",
+      "kind": "module",
+      "course": "calc",
+      "parent": "course.calc",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "calc_mit1802",
+        "calc_tongji"
+      ]
+    },
+    {
+      "id": "calc.double_integral",
+      "label": "二重积分",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.multiple_integral",
+      "origin": "refined",
+      "original_labels": [
+        "二重积分"
+      ],
+      "aliases": [
+        "Double Integral"
+      ],
+      "source_refs": [
+        "calc_mit1802",
+        "calc_tongji"
+      ]
+    },
+    {
+      "id": "calc.triple_integral",
+      "label": "三重积分",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.multiple_integral",
+      "origin": "refined",
+      "original_labels": [
+        "三重积分"
+      ],
+      "aliases": [
+        "Triple Integral"
+      ],
+      "source_refs": [
+        "calc_mit1802",
+        "calc_tongji"
+      ]
+    },
+    {
+      "id": "calc.polar_coordinates",
+      "label": "极坐标",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.multiple_integral",
+      "origin": "refined",
+      "original_labels": [
+        "极坐标下"
+      ],
+      "aliases": [
+        "Polar"
+      ],
+      "source_refs": [
+        "calc_mit1802",
+        "calc_tongji"
+      ]
+    },
+    {
+      "id": "calc.cylindrical_coordinates",
+      "label": "柱坐标",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.multiple_integral",
+      "origin": "refined",
+      "original_labels": [
+        "柱坐标下"
+      ],
+      "aliases": [
+        "Cylindrical"
+      ],
+      "source_refs": [
+        "calc_mit1802",
+        "calc_tongji"
+      ]
+    },
+    {
+      "id": "calc.spherical_coordinates",
+      "label": "球坐标",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.multiple_integral",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Spherical"
+      ],
+      "source_refs": [
+        "calc_mit1802",
+        "calc_tongji"
+      ]
+    },
+    {
+      "id": "calc.change_order",
+      "label": "交换积分次序",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.multiple_integral",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Change Order"
+      ],
+      "source_refs": [
+        "calc_mit1802",
+        "calc_tongji"
+      ]
+    },
+    {
+      "id": "calc.area_double",
+      "label": "重积分求面积",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.multiple_integral",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Area"
+      ],
+      "source_refs": [
+        "calc_mit1802",
+        "calc_tongji"
+      ]
+    },
+    {
+      "id": "calc.volume_double",
+      "label": "重积分求体积",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.multiple_integral",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Volume"
+      ],
+      "source_refs": [
+        "calc_mit1802",
+        "calc_tongji"
+      ]
+    },
+    {
+      "id": "calc.multiple_applications",
+      "label": "重积分应用",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.multiple_integral",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "质心/转动惯量"
+      ],
+      "source_refs": [
+        "calc_mit1802",
+        "calc_tongji"
+      ]
+    },
+    {
+      "id": "calc.line_surface",
+      "label": "曲线积分与曲面积分",
+      "kind": "module",
+      "course": "calc",
+      "parent": "course.calc",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "calc_mit1802",
+        "calc_tongji"
+      ]
+    },
+    {
+      "id": "calc.line_scalar",
+      "label": "第一类曲线积分",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.line_surface",
+      "origin": "refined",
+      "original_labels": [
+        "对弧长的曲线积分(第一类曲线积分)"
+      ],
+      "aliases": [
+        "对弧长"
+      ],
+      "source_refs": [
+        "calc_mit1802",
+        "calc_tongji"
+      ]
+    },
+    {
+      "id": "calc.line_vector",
+      "label": "第二类曲线积分",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.line_surface",
+      "origin": "refined",
+      "original_labels": [
+        "对坐标的曲线积分(第二类曲线积分)"
+      ],
+      "aliases": [
+        "对坐标"
+      ],
+      "source_refs": [
+        "calc_mit1802",
+        "calc_tongji"
+      ]
+    },
+    {
+      "id": "calc.green",
+      "label": "格林公式",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.line_surface",
+      "origin": "refined",
+      "original_labels": [
+        "平面闭区域上的格林公式"
+      ],
+      "aliases": [
+        "Green"
+      ],
+      "source_refs": [
+        "calc_mit1802",
+        "calc_tongji"
+      ]
+    },
+    {
+      "id": "calc.surface_scalar",
+      "label": "第一类曲面积分",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.line_surface",
+      "origin": "refined",
+      "original_labels": [
+        "对面积的曲面积分(第一类曲面积分)"
+      ],
+      "aliases": [
+        "对面积"
+      ],
+      "source_refs": [
+        "calc_mit1802",
+        "calc_tongji"
+      ]
+    },
+    {
+      "id": "calc.surface_vector",
+      "label": "第二类曲面积分",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.line_surface",
+      "origin": "refined",
+      "original_labels": [
+        "对坐标的曲面积分(第二类曲面积分)"
+      ],
+      "aliases": [
+        "对坐标"
+      ],
+      "source_refs": [
+        "calc_mit1802",
+        "calc_tongji"
+      ]
+    },
+    {
+      "id": "calc.gauss",
+      "label": "高斯公式",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.line_surface",
+      "origin": "refined",
+      "original_labels": [
+        "空间闭区域上的高斯公式"
+      ],
+      "aliases": [
+        "Gauss"
+      ],
+      "source_refs": [
+        "calc_mit1802",
+        "calc_tongji"
+      ]
+    },
+    {
+      "id": "calc.stokes",
+      "label": "斯托克斯公式",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.line_surface",
+      "origin": "refined",
+      "original_labels": [
+        "斯托克斯公式"
+      ],
+      "aliases": [
+        "Stokes"
+      ],
+      "source_refs": [
+        "calc_mit1802",
+        "calc_tongji"
+      ]
+    },
+    {
+      "id": "calc.path_independence",
+      "label": "积分与路径无关",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.line_surface",
+      "origin": "retained",
+      "original_labels": [
+        "积分与路径无关"
+      ],
+      "aliases": [
+        "Path Independence"
+      ],
+      "source_refs": [
+        "calc_mit1802",
+        "calc_tongji"
+      ]
+    },
+    {
+      "id": "calc.field_applications",
+      "label": "场论应用",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.line_surface",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "通量/环流"
+      ],
+      "source_refs": [
+        "calc_mit1802",
+        "calc_tongji"
+      ]
+    },
+    {
+      "id": "calc.series_ch",
+      "label": "无穷级数",
+      "kind": "module",
+      "course": "calc",
+      "parent": "course.calc",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.series",
+      "label": "常数项级数",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.series_ch",
+      "origin": "refined",
+      "original_labels": [
+        "常数项级数"
+      ],
+      "aliases": [
+        "Series"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.series_convergence",
+      "label": "级数收敛",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.series_ch",
+      "origin": "refined",
+      "original_labels": [
+        "收敛"
+      ],
+      "aliases": [
+        "Convergence"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.positive_series",
+      "label": "正项级数",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.series_ch",
+      "origin": "refined",
+      "original_labels": [
+        "正项级数"
+      ],
+      "aliases": [
+        "Positive Series"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.comparison_test",
+      "label": "比较判别法",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.series_ch",
+      "origin": "refined",
+      "original_labels": [
+        "比较判别法"
+      ],
+      "aliases": [
+        "Comparison"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.ratio_root_test",
+      "label": "比值/根值判别法",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.series_ch",
+      "origin": "refined",
+      "original_labels": [
+        "比值审敛法",
+        "根值审敛法"
+      ],
+      "aliases": [
+        "Ratio/Root"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.alternating_series",
+      "label": "交错级数",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.series_ch",
+      "origin": "refined",
+      "original_labels": [
+        "交错级数"
+      ],
+      "aliases": [
+        "Alternating"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.absolute_convergence",
+      "label": "绝对/条件收敛",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.series_ch",
+      "origin": "refined",
+      "original_labels": [
+        "绝对收敛",
+        "条件收敛"
+      ],
+      "aliases": [
+        "Absolute"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.power_series",
+      "label": "幂级数",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.series_ch",
+      "origin": "refined",
+      "original_labels": [
+        "幂级数"
+      ],
+      "aliases": [
+        "Power Series"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.taylor_series",
+      "label": "泰勒级数",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.series_ch",
+      "origin": "refined",
+      "original_labels": [
+        "泰勒级数(泰勒展开式)"
+      ],
+      "aliases": [
+        "Taylor Series"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.fourier_series",
+      "label": "傅里叶级数",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.series_ch",
+      "origin": "refined",
+      "original_labels": [
+        "傅里叶级数"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.ode_ch",
+      "label": "常微分方程",
+      "kind": "module",
+      "course": "calc",
+      "parent": "course.calc",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.ode",
+      "label": "微分方程",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.ode_ch",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "ODE"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.separable_ode",
+      "label": "可分离变量方程",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.ode_ch",
+      "origin": "refined",
+      "original_labels": [
+        "可分离变量的微分方程"
+      ],
+      "aliases": [
+        "Separable"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.first_linear_ode",
+      "label": "一阶线性方程",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.ode_ch",
+      "origin": "refined",
+      "original_labels": [
+        "一阶线性微分方程"
+      ],
+      "aliases": [
+        "First-order Linear"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.homogeneous_ode",
+      "label": "齐次方程",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.ode_ch",
+      "origin": "refined",
+      "original_labels": [
+        "齐次方程"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.second_const_ode",
+      "label": "二阶常系数齐次方程",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.ode_ch",
+      "origin": "refined",
+      "original_labels": [
+        "二阶常系数齐次线性方程"
+      ],
+      "aliases": [
+        "Characteristic"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.nonhomogeneous_ode",
+      "label": "二阶常系数非齐次方程",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.ode_ch",
+      "origin": "refined",
+      "original_labels": [
+        "二阶常系数非齐次线性方程"
+      ],
+      "aliases": [
+        "Particular"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.reduction_ode",
+      "label": "可降阶高阶方程",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.ode_ch",
+      "origin": "refined",
+      "original_labels": [
+        "可降阶的高阶微分方程"
+      ],
+      "aliases": [
+        "Reduction"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    },
+    {
+      "id": "calc.ode_applications",
+      "label": "微分方程应用",
+      "kind": "concept",
+      "course": "calc",
+      "parent": "calc.ode_ch",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "增长/振动"
+      ],
+      "source_refs": [
+        "calc_mit1801",
+        "calc_stewart"
+      ]
+    }
+  ],
+  "summary": {
+    "modules": 10,
+    "knowledge_points": 102,
+    "details": 2,
+    "from_svg": 85,
+    "added": 17,
+    "per_module": [
+      {
+        "module": "calc.limits",
+        "label": "函数与极限",
+        "points": 13
+      },
+      {
+        "module": "calc.derivatives",
+        "label": "导数与微分",
+        "points": 11
+      },
+      {
+        "module": "calc.derivative_app",
+        "label": "中值定理与导数应用",
+        "points": 11
+      },
+      {
+        "module": "calc.indefinite",
+        "label": "不定积分方法",
+        "points": 10
+      },
+      {
+        "module": "calc.definite",
+        "label": "定积分及其应用",
+        "points": 11
+      },
+      {
+        "module": "calc.multivariable",
+        "label": "多元函数微分",
+        "points": 10
+      },
+      {
+        "module": "calc.multiple_integral",
+        "label": "重积分",
+        "points": 9
+      },
+      {
+        "module": "calc.line_surface",
+        "label": "曲线积分与曲面积分",
+        "points": 9
+      },
+      {
+        "module": "calc.series_ch",
+        "label": "无穷级数",
+        "points": 10
+      },
+      {
+        "module": "calc.ode_ch",
+        "label": "常微分方程",
+        "points": 8
+      }
+    ],
+    "errors": []
+  }
+}

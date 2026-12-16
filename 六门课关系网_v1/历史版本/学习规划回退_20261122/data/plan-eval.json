@@ -1,0 +1,22 @@
+[
+  {"id":"be-1","question":"我会 C 指针，想补内存管理，目标是后端开发","role":"backend","known":["c"],"expect_courses":["os"],"expect_points":["os.page_table"]},
+  {"id":"be-2","question":"零基础想学后端开发，应该先学什么","role":"backend","known":[],"expect_courses":["c"],"expect_points":[]},
+  {"id":"be-3","question":"我会 C 和数据结构，想补计算机网络","role":"backend","known":["c","ds"],"expect_courses":["net"],"expect_points":["net.tcp"]},
+  {"id":"be-4","question":"想学数据库和 SQL，后端方向","role":"backend","known":["c"],"expect_courses":["db"],"expect_points":["db.sql_overview"]},
+  {"id":"da-1","question":"零基础想做数据分析","role":"data","known":[],"expect_courses":["prob"],"expect_points":[]},
+  {"id":"da-2","question":"会 SQL，想学数据挖掘","role":"data","known":["db"],"expect_courses":["mining"],"expect_points":["mining.association_rules"]},
+  {"id":"da-3","question":"概率基础差，想补统计再学机器学习","role":"data","known":["calc"],"expect_courses":["prob"],"expect_points":["prob.hypothesis_testing"]},
+  {"id":"da-4","question":"想用 Python 做数据分析和可视化","role":"data","known":["c"],"expect_courses":["mining"],"expect_points":[]},
+  {"id":"em-1","question":"学过数电和 C，想做嵌入式","role":"embedded","known":["c","de"],"expect_courses":["micro"],"expect_points":["micro.cpu_8086"]},
+  {"id":"em-2","question":"想理解中断处理和 RTOS 调度","role":"embedded","known":["c"],"expect_courses":["os"],"expect_points":["os.interrupt"]},
+  {"id":"em-3","question":"会 C，想学 FreeRTOS 和任务同步","role":"embedded","known":["c"],"expect_courses":["emb"],"expect_points":["emb.semaphore"]},
+  {"id":"em-4","question":"想做物联网终端和 MQTT 接入","role":"embedded","known":["c","net"],"expect_courses":["iot"],"expect_points":["iot.mqtt"]},
+  {"id":"ai-1","question":"线代基础差，想学人工智能","role":"ai","known":["prob"],"expect_courses":["la"],"expect_points":["la.matrix"]},
+  {"id":"ai-2","question":"想学卷积神经网络和图像分类","role":"ai","known":["la","prob"],"expect_courses":["ai"],"expect_points":["ai.cnn"]},
+  {"id":"ai-3","question":"想补自然语言处理和大模型基础","role":"ai","known":["la","prob"],"expect_courses":["ai"],"expect_points":["ai.nlp"]},
+  {"id":"ai-4","question":"模型训练好了，想知道怎么部署到云端","role":"ai","known":["ai"],"expect_courses":["cloud"],"expect_points":[]},
+  {"id":"sec-1","question":"会网络和操作系统，想转网络安全","role":"security","known":["net","os"],"expect_courses":["sec"],"expect_points":["sec.access_control"]},
+  {"id":"sec-2","question":"想学 Web 安全和 SQL 注入","role":"security","known":["net"],"expect_courses":["sec"],"expect_points":["sec.sql_injection"]},
+  {"id":"sec-3","question":"想了解云平台安全和身份认证","role":"security","known":["net","os"],"expect_courses":["sec"],"expect_points":["sec.cloud_security"]},
+  {"id":"sec-4","question":"想学密码学与访问控制","role":"security","known":["dm"],"expect_courses":["sec"],"expect_points":["sec.access_control"]}
+]

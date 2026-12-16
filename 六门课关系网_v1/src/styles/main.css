@@ -1,0 +1,161 @@
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@source '../';
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------------------------------------------------------------------
+   Design tokens
+   Colors first, then type / space / radius / elevation / motion. Element Plus
+   is mapped onto the same tokens instead of owning its own palette.
+--------------------------------------------------------------------------- */
+:root{
+  color-scheme:light;
+  --bg:#f7f9fc;--surface:#fff;--surface-2:#f0f3f8;
+  --hover:#e8edf5;--active:#dbe4f0;
+  --text:#253148;--muted:#526078;--subtle:#68758b;
+  --border:#c6cfdd;--border-strong:#a9b5c8;--line:#e2e7ef;
+  --accent:#245caa;--accent-bg:#e2edff;--accent-contrast:#fff;--focus:#245caa;
+  --danger:#b3261e;
+  --font-sans:'Segoe UI','Microsoft YaHei UI','PingFang SC',sans-serif;
+  --fs-2xs:11px;--fs-xs:12px;--fs-sm:13px;--fs-md:14px;--fs-lg:18px;--fs-xl:22px;--fs-display:24px;
+  --lh-tight:1.35;--lh-normal:1.55;
+  --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:20px;--sp-6:24px;--sp-8:32px;
+  --r-sm:5px;--r-md:7px;--r-lg:10px;--r-full:999px;
+  --shadow-pop:0 10px 28px rgba(16,24,40,.14),0 2px 6px rgba(16,24,40,.08);
+  --dur-fast:120ms;--ease:cubic-bezier(.2,.7,.3,1);
+  /* Backwards-compatible aliases still referenced by older markup. */
+  --raised:var(--surface-2);
+  /* Element Plus is skinned with the project tokens, never its defaults. */
+  --el-color-primary:var(--accent);
+  --el-bg-color:var(--surface);
+  --el-bg-color-overlay:var(--surface);
+  --el-bg-color-page:var(--bg);
+  --el-fill-color-blank:var(--surface);
+  --el-fill-color-light:var(--surface-2);
+  --el-fill-color-lighter:var(--hover);
+  --el-text-color-primary:var(--text);
+  --el-text-color-regular:var(--muted);
+  --el-text-color-secondary:var(--subtle);
+  --el-text-color-placeholder:var(--subtle);
+  --el-border-color:var(--border);
+  --el-border-color-light:var(--line);
+  --el-border-color-lighter:var(--line);
+  --el-mask-color:rgba(0,0,0,.5);
+  --el-font-family:var(--font-sans);
+  --el-border-radius-base:var(--r-md);
+}
+html.dark{
+  color-scheme:dark;
+  --bg:#10111b;--surface:#181a27;--surface-2:#202333;
+  --hover:#292e42;--active:#333a52;
+  --text:#f0f2f8;--muted:#afb5ca;--subtle:#7e879e;
+  --border:#343a50;--border-strong:#465070;--line:#262c3f;
+  --accent:#a8c9ff;--accent-bg:#283954;--accent-contrast:#10111b;--focus:#a8c9ff;
+  --danger:#ffb4ab;
+  --shadow-pop:0 12px 32px rgba(0,0,0,.5),0 2px 8px rgba(0,0,0,.35);
+  --el-color-primary:var(--accent);
+  --el-color-primary-light-9:#283954;
+  --el-color-primary-light-8:#32435d;
+  --el-color-primary-light-7:#3e5273;
+  --el-bg-color:var(--surface);
+  --el-bg-color-overlay:var(--surface);
+  --el-bg-color-page:var(--bg);
+  --el-fill-color-blank:var(--surface);
+  --el-fill-color-light:var(--surface-2);
+  --el-fill-color-lighter:var(--hover);
+  --el-text-color-primary:var(--text);
+  --el-text-color-regular:var(--muted);
+  --el-text-color-secondary:var(--subtle);
+  --el-text-color-placeholder:var(--subtle);
+  --el-border-color:var(--border);
+  --el-border-color-light:var(--line);
+  --el-border-color-lighter:var(--line);
+}
+
+/* ---------------------------------------------------------------------------
+   Base
+--------------------------------------------------------------------------- */
+*,*::before,*::after{box-sizing:border-box}
+html,body,#app{width:100%;height:100%;margin:0;overflow:hidden}
+body{font-family:var(--font-sans);color:var(--text);background:var(--bg);font-size:var(--fs-md);line-height:var(--lh-normal)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed}
+a{color:var(--accent);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+img{display:block}
+button svg{pointer-events:none}
+
+.skip-link{position:fixed;top:-80px;left:12px;z-index:100;padding:12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md)}
+.skip-link:focus{top:12px}
+
+/* ---------------------------------------------------------------------------
+   Layout shell
+--------------------------------------------------------------------------- */
+.app-grid{height:100dvh;display:grid;grid-template-rows:64px minmax(0,1fr)}
+.workspace{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 328px}
+.workspace.panel-hidden{grid-template-columns:minmax(0,1fr) 0}
+.explorer-shell{width:328px;height:100%}
+.map{background:var(--bg)}
+#graph{outline-offset:-4px}
+.map-top{top:22px;left:26px;right:22px}
+.map-bottom{bottom:20px;left:26px;right:20px}
+.filters{max-width:360px}
+.relation-type{width:120px!important}
+.relation-type .el-select__wrapper{min-height:32px!important;font-size:var(--fs-xs)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
+.key-line{display:inline-block;width:20px;border-top:1px solid var(--muted);vertical-align:middle;margin-right:6px}
+.key-line.dashed{border-top-style:dashed}
+.tools-divider{width:1px;height:20px;background:var(--border);margin:0 4px}
+.map-tools{display:flex;align-items:center;padding:3px;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface)}
+.help-content{color:var(--muted);font-size:var(--fs-sm);line-height:1.9}
+.help-content dl{display:grid;grid-template-columns:75px 1fr;gap:14px}
+.help-content dt{color:var(--text)}
+.help-content dd{margin:0}
+.help-content p{margin:0 0 12px}
+.loading-overlay{background:var(--bg)}
+.spinner{height:28px;width:28px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------------------------------------------------------------------------
+   Responsive
+--------------------------------------------------------------------------- */
+@media(min-width:1600px){
+  .workspace{grid-template-columns:minmax(0,1fr) 348px}
+  .explorer-shell{width:348px}
+  .map-top{left:32px;top:26px}
+  .map-bottom{left:32px;bottom:24px}
+}
+@media(max-width:1190px){
+  .topbar{gap:14px;padding:0 18px}
+  .map-top{flex-direction:column;gap:12px;left:20px}
+  .filters{max-width:100%;justify-content:flex-start}
+  .map-bottom{left:20px;right:14px;gap:8px}
+  .map-tools{flex-wrap:wrap;max-width:92px;justify-content:center}
+  .tools-divider{display:none}
+}
+@media(max-width:760px){
+  .app-grid{grid-template-rows:auto minmax(0,1fr)}
+  .topbar{min-height:60px;padding:8px 12px;flex-wrap:wrap;gap:4px 8px;align-content:center}
+  .workspace,.workspace.panel-hidden{display:block}
+  .map{height:100%;width:100%}
+  .explorer-shell{position:absolute;right:0;top:0;bottom:0;width:min(340px,calc(100vw - 32px));z-index:40;box-shadow:0 10px 35px #0004}
+  .map-top{top:15px;left:15px;right:12px;gap:10px}
+  .map-top h1{font-size:var(--fs-lg)}
+  .map-top p{font-size:var(--fs-2xs)}
+  .filters{gap:4px}
+  .relation-type{width:112px!important}
+  .relation-type .el-select__wrapper{min-height:30px!important;font-size:var(--fs-2xs)}
+  .map-bottom{left:15px;bottom:13px;right:11px;align-items:flex-end}
+  .legend{max-width:250px;gap:3px 10px}
+  .legend-box{max-width:calc(100% - 52px)}
+  .map-tools{max-width:43px;flex-direction:column;padding:2px}
+  .map-tools .ui-btn{width:35px;height:35px}
+  .map-tools .tools-divider{display:block;height:1px;width:22px;margin:3px}
+  .panel-scrim{border:0;padding:0}
+  .help-content dl{grid-template-columns:65px 1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}

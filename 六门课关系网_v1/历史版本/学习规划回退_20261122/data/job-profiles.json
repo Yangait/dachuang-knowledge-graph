@@ -1,0 +1,125 @@
+{
+  "version": "2026-11-22.v1",
+  "roles": [
+    {
+      "id": "backend",
+      "label": "后端开发",
+      "course_ids": [
+        "c",
+        "ds",
+        "os",
+        "net",
+        "db",
+        "se",
+        "cloud",
+        "sec"
+      ],
+      "weights": {
+        "c": 1,
+        "ds": 1,
+        "os": 1,
+        "net": 1,
+        "db": 1,
+        "se": 1,
+        "cloud": 1,
+        "sec": 0.6
+      }
+    },
+    {
+      "id": "data",
+      "label": "数据分析",
+      "course_ids": [
+        "calc",
+        "la",
+        "prob",
+        "db",
+        "mining",
+        "ai",
+        "cloud"
+      ],
+      "weights": {
+        "calc": 0.8,
+        "la": 1,
+        "prob": 1,
+        "db": 1,
+        "mining": 1,
+        "ai": 0.9,
+        "cloud": 0.6
+      }
+    },
+    {
+      "id": "embedded",
+      "label": "嵌入式与物联网",
+      "course_ids": [
+        "c",
+        "de",
+        "co",
+        "micro",
+        "asm",
+        "os",
+        "emb",
+        "iot",
+        "net",
+        "analog"
+      ],
+      "weights": {
+        "c": 1,
+        "de": 1,
+        "co": 1,
+        "micro": 1,
+        "asm": 0.8,
+        "os": 0.8,
+        "emb": 1,
+        "iot": 1,
+        "net": 0.7,
+        "analog": 0.8
+      }
+    },
+    {
+      "id": "ai",
+      "label": "AI 应用",
+      "course_ids": [
+        "calc",
+        "la",
+        "prob",
+        "ds",
+        "ai",
+        "mining",
+        "ip",
+        "cloud"
+      ],
+      "weights": {
+        "calc": 0.8,
+        "la": 1,
+        "prob": 1,
+        "ds": 0.9,
+        "ai": 1,
+        "mining": 0.7,
+        "ip": 0.7,
+        "cloud": 0.5
+      }
+    },
+    {
+      "id": "security",
+      "label": "网络安全",
+      "course_ids": [
+        "c",
+        "os",
+        "net",
+        "db",
+        "sec",
+        "cloud",
+        "dm"
+      ],
+      "weights": {
+        "c": 0.8,
+        "os": 1,
+        "net": 1,
+        "db": 0.8,
+        "sec": 1,
+        "cloud": 0.6,
+        "dm": 0.7
+      }
+    }
+  ]
+}

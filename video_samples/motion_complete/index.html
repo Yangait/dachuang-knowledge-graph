@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><link rel="icon" href="data:,"><title>从 C 源程序到机器执行 · 完整版</title>
+<style>
+@font-face{font-family:"NotoSC";src:url("fonts/NotoSansSC-VF.ttf") format("truetype");font-weight:100 900;font-display:block}
+@font-face{font-family:"Space";src:url("fonts/SpaceGrotesk.ttf") format("truetype");font-weight:300 700;font-display:block}
+@font-face{font-family:"Mono";src:url("fonts/JetBrainsMono.ttf") format("truetype");font-weight:100 800;font-display:block}
+html,body{margin:0;background:#050608;overflow:hidden}canvas{display:block}
+</style></head>
+<body><canvas id="c"></canvas>
+<script type="module" src="./preview.js"></script>
+<script type="module">
+import { DUR } from './timeline.js';
+import { clamp, lerp, seg, ease, stageSize, setupCanvas, loadFonts } from './motion.js';
+const {W,H}=stageSize(); const ctx=setupCanvas(document.getElementById('c'),W,H);
+const C={bg:'#060B10',ink:'#F4F5F7',sub:'#96A1AD',mut:'#56616D',cy:'#7DD3FC',gold:'#E7C27D'};
+const F={sc:(w,s)=>`${w} ${s}px "NotoSC","Microsoft YaHei",sans-serif`,sp:(w,s)=>`${w} ${s}px "Space","Arial",sans-serif`,mo:(w,s)=>`${w} ${s}px "Mono","Consolas",monospace`};
+const al=(h,a)=>{const n=parseInt(h.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`};
+function txt(s,x,y,o={}){ctx.save();ctx.globalAlpha*=o.a==null?1:o.a;ctx.font=F[o.f||'sc'](o.w||500,o.s||28);ctx.fillStyle=o.c||C.ink;ctx.textAlign=o.al||'left';ctx.textBaseline=o.bl||'alphabetic';if(o.g){ctx.shadowColor=o.c||C.ink;ctx.shadowBlur=o.g}ctx.fillText(s,x,y);ctx.restore()}
+function lab(s,x,y,o={}){txt(s,x,y,{s:o.size||10,w:500,f:'mo',c:o.color||C.mut,al:o.al||'left',a:o.a==null?1:o.a})}
+function line(x1,y1,x2,y2,o={}){ctx.save();ctx.globalAlpha*=o.a==null?1:o.a;ctx.strokeStyle=o.c||C.cy;ctx.lineWidth=o.w||1;ctx.setLineDash(o.d||[]);if(o.g){ctx.shadowColor=o.c||C.cy;ctx.shadowBlur=o.g}ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.restore()}
+function ring(x,y,r,c,a=1,w=1.2){ctx.save();ctx.globalAlpha*=a;ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.stroke();ctx.restore()}
+function orb(x,y,r,c,a=1,glow=12){ctx.save();ctx.globalAlpha*=a;ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(x,y,0,x,y,r*6);g.addColorStop(0,al(c,.9));g.addColorStop(.22,al(c,.45));g.addColorStop(1,al(c,0));ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r*6,0,Math.PI*2);ctx.fill();ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();if(glow){ctx.shadowColor=c;ctx.shadowBlur=glow;ctx.fill()}ctx.restore()}
+function win(t,a,b,fi=.8,fo=.8){return Math.min(ease.outCubic(seg(t,a,a+fi)),1-ease.inCubic(seg(t,b-fo,b)))}
+
+const CAM=[
+ {t:0,x:960,y:500,z:1.0},{t:40,x:960,y:500,z:1.0},{t:80,x:960,y:500,z:1.0},
+ {t:115,x:960,y:500,z:1.0},{t:160,x:960,y:500,z:1.0},{t:200,x:960,y:500,z:1.0},
+ {t:235,x:960,y:500,z:1.0},{t:270,x:960,y:500,z:1.0},{t:325,x:960,y:500,z:1.0},
+ {t:365,x:960,y:500,z:1.0},{t:400,x:960,y:500,z:1.0},{t:420,x:960,y:500,z:1.0},
+];
+function smooth(x){return ease.inOutCubic(x)}
+function camAt(t){let i=0;while(i<CAM.length-1&&t>CAM[i+1].t)i++;const A=CAM[i],B=CAM[Math.min(i+1,CAM.length-1)],k=B.t===A.t?0:smooth(clamp((t-A.t)/(B.t-A.t)));return{x:lerp(A.x,B.x,k),y:lerp(A.y,B.y,k),z:lerp(A.z,B.z,k)}}
+function bg(t){ctx.fillStyle=C.bg;ctx.fillRect(0,0,W,H);const lx=1000+Math.sin(t*.12)*260,ly=400+Math.cos(t*.1)*100;const g=ctx.createRadialGradient(lx,ly,0,lx,ly,1000);g.addColorStop(0,al('#1B4A5C',.42));g.addColorStop(.55,al('#0E2029',.16));g.addColorStop(1,al(C.bg,0));ctx.fillStyle=g;ctx.fillRect(0,0,W,H);const v=ctx.createRadialGradient(W/2,H/2,260,W/2,H/2,1150);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.72)');ctx.fillStyle=v;ctx.fillRect(0,0,W,H)}
+
+const SUBS=[
+ [1.2,12,'一份 C 程序，先交给预处理器。'],
+ [12.5,24,'宏展开后，每个源文件成为一个翻译单元。'],
+ [24.5,38,'翻译单元各自编译，暂时不知道彼此。'],
+ [41,54,'字符流进入词法分析：正则 → NFA → DFA。'],
+ [54.5,68,'词素被识别成记号，token 保留类别和值。'],
+ [70,86,'语法分析把 token 组织成树。'],
+ [86.5,105,'AST 抽掉语法细节，语义分析确认类型。'],
+ [108,128,'AST 降成三地址代码，再划成基本块。'],
+ [128.5,150,'数据流与活跃变量分析，把 x/y 分到 a0/a1。'],
+ [153,174,'ISA 约束下，IR 选成 add 指令。'],
+ [174.5,196,'32 位字段拼成机器码，汇编器装进目标文件节。'],
+ [202,222,'链接器解析符号、重定位，得到可执行文件。'],
+ [228,248,'装载器建立进程地址空间。'],
+ [248.5,266,'MMU 查页表：虚拟地址变成物理地址。'],
+ [272,294,'CPU 取指、译码，数据进入寄存器堆和 ALU。'],
+ [294.5,318,'3 + 4 = 7；7 写回 a0，ret 回到 main。'],
+ [328,348,'把 CPU 拆开：控制单元 + 数据通路。'],
+ [350,365,'数据通路里，ALU、寄存器堆、PC 和存储器协同。'],
+ [368,384,'ALU 里不只有加法：还有逻辑函数和多路选择器。'],
+ [384.5,399,'加法器由全加器组成，全加器又能拆成半加器。'],
+ [402,414,'寄存器由 D 触发器组成，在时钟边沿采样。'],
+ [415.5,419,'同一条链，最后落成一个值。'],
+];
+function subs(t){for(const [a,b,s] of SUBS){const k=Math.min(ease.outCubic(seg(t,a,a+.4)),1-ease.inCubic(seg(t,b-.4,b)));if(k>.01)txt(s,W/2,1000,{s:36,w:500,al:'center',a:.95*k,g:14})}}
+
+const P1=[{t:1,x:650,y:470},{t:35,x:760,y:530},{t:80,x:760,y:520},{t:115,x:940,y:470},{t:160,x:1450,y:420},{t:200,x:600,y:600},{t:235,x:500,y:520},{t:270,x:1100,y:480},{t:325,x:1100,y:500},{t:365,x:1350,y:650},{t:400,x:900,y:500},{t:415,x:1000,y:500}];
+const P2=[{t:1,x:730,y:470},{t:35,x:1160,y:530},{t:80,x:1160,y:520},{t:115,x:1060,y:470},{t:160,x:1450,y:480},{t:200,x:900,y:600},{t:235,x:1400,y:520},{t:270,x:1100,y:530},{t:325,x:1100,y:550},{t:365,x:1500,y:650},{t:400,x:1100,y:500},{t:415,x:1000,y:500}];
+function path(K,t){if(t<=K[0].t)return[K[0].x,K[0].y];let i=0;while(i<K.length-1&&t>K[i+1].t)i++;const A=K[i],B=K[Math.min(i+1,K.length-1)],k=smooth(clamp((t-A.t)/(B.t-A.t)));return[lerp(A.x,B.x,k),lerp(A.y,B.y,k)]}
+function drawOrbs(t){if(t<.6)return;const [x1,y1]=path(P1,t),[x2,y2]=path(P2,t);for(let i=1;i<=4;i++){const q=Math.max(1,t-i*.08);const [a1,b1]=path(P1,q),[a2,b2]=path(P2,q);orb(a1,b1,2,C.gold,.08,0);orb(a2,b2,2,C.cy,.08,0)}const mg=seg(t,413,415);if(mg>.3){orb(lerp(x1,x2,ease.inOutCubic(mg)),lerp(y1,y2,ease.inOutCubic(mg)),6,C.gold,.95,20)}else{orb(x1,y1,5.5,C.gold,.9,14);orb(x2,y2,5.5,C.cy,.9,14);if(t<10){txt('x',x1,y1+22,{s:14,w:600,f:'mo',c:C.gold,al:'center'});txt('y',x2,y2+22,{s:14,w:600,f:'mo',c:C.cy,al:'center'})}}}
+
+function drawSource(t){
+ const a=win(t,0,42,1,2);if(a<=.01)return;ctx.save();ctx.globalAlpha*=a;
+ lab('SOURCE / 翻译单元',120,180,{size:10,color:al(C.cy,.5),a});
+ txt('int add(int x, int y) {',560,390,{s:27,w:500,f:'mo',a:seg(t,.2,1)});
+ txt('  return x + y;',560,450,{s:27,w:500,f:'mo',a:seg(t,1,2)});
+ txt('}',560,510,{s:27,w:500,f:'mo',a:seg(t,2,2.6)});
+ txt('int main(void) {',560,570,{s:27,w:500,f:'mo',a:seg(t,2.6,3.4)});
+ txt('  return add(3, 4);',560,630,{s:27,w:500,f:'mo',a:seg(t,3.4,4.4)});
+ lab('#define A 3  /  A → 3',120,700,{size:11,color:al(C.gold,.65),a:seg(t,5,7)});
+ const sp=seg(t,10,18);
+ if(sp>0){line(900,360,1040,360,{c:al(C.cy,.35),a:sp});lab('main.c → main.o',620,740,{size:10,color:al(C.gold,.55),a:sp});lab('add.c → add.o',920,740,{size:10,color:al(C.cy,.55),a:sp});lab('分别编译',760,775,{size:10,color:al(C.ink,.3),a:sp})}
+ lab('预处理',560,720,{size:11,color:al(C.gold,.6),a});
+ ctx.restore();
+}
+
+function drawLexer(t){
+ const a=win(t,40,80,1,2);if(a<=.01)return;ctx.save();ctx.globalAlpha*=a;
+ lab('LEXER / 词法分析',120,212,{size:10,color:al(C.cy,.5)});
+ txt('return x + y;',300,340,{s:30,w:500,f:'mo'});
+ const chars='return';for(let i=0;i<chars.length;i++){const q=seg(t,42+i*.35,44+i*.35);txt(chars[i],300+i*30,400,{s:14,w:500,f:'mo',c:al(C.cy,.5),a:q})}
+ const nfa=seg(t,44,48);if(nfa>0){[[760,410,'q0'],[860,360,'q1'],[860,460,'q2'],[960,410,'q3']].forEach(([x,y,s])=>{ring(x,y,26,C.cy,.4*nfa,1);txt(s,x,y+5,{s:12,w:500,f:'mo',c:al(C.cy,.65),al:'center',a:nfa})});line(786,400,834,370,{c:al(C.cy,.25),a:nfa});line(786,420,834,450,{c:al(C.cy,.25),a:nfa});lab('NFA',860,320,{size:10,color:al(C.cy,.45),a:nfa})}
+ const dfa=seg(t,50,54);if(dfa>0){[[1120,410,'A'],[1240,360,'B'],[1240,460,'C']].forEach(([x,y,s])=>{ring(x,y,25,C.gold,.4*dfa,1);txt(s,x,y+5,{s:12,w:500,f:'mo',c:al(C.gold,.7),al:'center',a:dfa})});lab('子集构造 → DFA',1000,320,{size:10,color:al(C.gold,.5),a:dfa})}
+ const toks=seg(t,54,60);if(toks>0){const T=['return','x','+','y',';'];T.forEach((s,i)=>{const x=220+i*210;ring(x,620,22,C.cy,.25*toks,1);txt(s,x,660,{s:14,w:500,f:'mo',al:'center',a:toks})})}
+ lab('正则表达式 · NFA · 子集构造 · DFA · 词素 / 记号',120,760,{size:10,color:al(C.ink,.35),a});
+ ctx.restore();
+}
+
+function drawParse(t){
+ const a=win(t,80,115,1,2);if(a<=.01)return;ctx.save();ctx.globalAlpha*=a;
+ lab('PARSE / 语法分析',120,180,{size:10,color:al(C.cy,.5)});
+ txt('S → return E ;',240,330,{s:18,w:500,f:'mo'});txt('E → id + id',240,362,{s:18,w:500,f:'mo'});
+ const g=seg(t,82,90);const nodes=[[880,300,'S'],[760,400,'return'],[880,400,'E'],[1000,400,';'],[800,500,'id'],[880,500,'+'],[960,500,'id'],[760,590,'x'],[960,590,'y']];
+ const edges=[[880,320,760,380],[880,320,880,380],[880,320,1000,380],[800,520,760,570],[880,520,880,570],[960,520,960,570],[760,420,760,480],[960,420,960,480]];
+ edges.forEach(([x1,y1,x2,y2])=>line(x1,y1,x2,y2,{c:al(C.cy,.22),a:g}));
+ nodes.forEach(([x,y,s])=>{ring(x,y,24,C.cy,.4*g,1);txt(s,x,y+5,{s:13,w:500,f:'mo',c:al(C.ink,.75),al:'center',a:g})});
+ lab('语法树 / 有序树 / 递归定义',880,660,{size:10,color:al(C.ink,.35),al:'center',a:g});
+ const ast=seg(t,95,100);if(ast>0){ring(1320,380,26,C.gold,.5*ast,1);ring(1320,470,24,C.gold,.5*ast,1);ring(1240,560,22,C.gold,.4*ast,1);ring(1400,560,22,C.cy,.4*ast,1);txt('return',1320,386,{s:13,w:500,f:'mo',al:'center',a:ast});txt('+',1320,478,{s:20,w:500,f:'mo',al:'center',a:ast});txt('x',1240,566,{s:13,w:500,f:'mo',c:C.gold,al:'center',a:ast});txt('y',1400,566,{s:13,w:500,f:'mo',c:C.cy,al:'center',a:ast});lab('AST / 语义检查',1320,630,{size:10,color:al(C.gold,.45),al:'center',a:ast})}
+ lab('上下文无关文法 · 语法树 · AST · 语义分析',120,760,{size:10,color:al(C.ink,.35),a});
+ ctx.restore();
+}
+
+function drawIR(t){
+ const a=win(t,115,160,1,2);if(a<=.01)return;ctx.save();ctx.globalAlpha*=a;
+ lab('IR / 中间表示',120,180,{size:10,color:al(C.cy,.5)});
+ const tac=seg(t,116,122);if(tac>0){txt('t0 = x + y',620,340,{s:34,w:500,f:'mo',a:tac});lab('三地址代码',620,300,{size:10,color:al(C.ink,.35),a:tac})}
+ const bb=seg(t,122,128);if(bb>0){line(600,400,1100,400,{c:al(C.cy,.25),a:bb});lab('B0 / 基本块 · 控制流图单块',600,440,{size:10,color:al(C.cy,.45),a:bb})}
+ const lv=seg(t,128,136);if(lv>0){const rows=[['x',C.gold,600,900],['y',C.cy,700,1000],['t0',C.ink,820,1080]];rows.forEach(([n,c,x1,x2],i)=>{const y=540+i*38;lab(n,570,y,{size:12,color:c,a:lv});line(x1,y-5,x2,y-5,{c:al(c,.45),w:4,a:lv})});lab('数据流分析 / 活跃变量',570,700,{size:10,color:al(C.ink,.35),a:lv})}
+ const rg=seg(t,136,144);if(rg>0){ring(1240,470,24,C.gold,.4*rg,1);ring(1340,470,24,C.cy,.4*rg,1);ring(1290,550,24,C.gold,.4*rg,1);lab('x',1240,476,{size:12,color:C.gold,al:'center',a:rg});lab('y',1340,476,{size:12,color:C.cy,al:'center',a:rg});lab('t0',1290,556,{size:12,color:C.gold,al:'center',a:rg});lab('顶点着色 / 寄存器分配',1290,610,{size:10,color:al(C.gold,.45),al:'center',a:rg})}
+ lab('基本块 · CFG · 数据流 · 有向图 · 不动点 · 寄存器分配',120,760,{size:10,color:al(C.ink,.35),a});
+ ctx.restore();
+}
+
+function drawCodegen(t){
+ const a=win(t,160,200,1,2);if(a<=.01)return;ctx.save();ctx.globalAlpha*=a;
+ lab('CODEGEN / 指令选择',120,180,{size:10,color:al(C.cy,.5)});
+ const ins=seg(t,162,168);if(ins>0){txt('add a0, a0, a1',780,340,{s:38,w:500,f:'mo',a:ins});lab('ISA · 机器指令',780,300,{size:10,color:al(C.ink,.35),a:ins})}
+ const f=seg(t,168,176);if(f>0){let x=760;const FS=[['funct7','0000000',7],['rs2','01011',5],['rs1','01010',5],['funct3','000',3],['rd','01010',5],['opcode','0110011',7]];FS.forEach(([n,v,b])=>{const w=520*b/32;line(x,400,x+w-4,400,{c:al(C.cy,.5),w:2,a:f});lab(n,x,425,{size:9,color:al(C.cy,.55),a:f});lab(v,x,447,{size:12,color:al(C.ink,.6),a:f});x+=w});lab('0x00B50533',1280,470,{size:14,color:C.gold,a:f})}
+ const ob=seg(t,180,188);if(ob>0){line(900,540,900,660,{c:al(C.gold,.3),a:ob});lab('add.o / 目标文件节',900,690,{size:11,color:al(C.gold,.55),al:'center',a:ob});lab('汇编程序 · .text · .symtab',900,715,{size:10,color:al(C.ink,.35),al:'center',a:ob})}
+ lab('编译程序 · 前端 / 后端 · 指令选择 · ISA · 目标文件节',120,760,{size:10,color:al(C.ink,.35),a});
+ ctx.restore();
+}
+
+function drawLink(t){
+ const a=win(t,200,235,1,2);if(a<=.01)return;ctx.save();ctx.globalAlpha*=a;
+ lab('LINK / 链接',120,180,{size:10,color:al(C.cy,.5)});
+ const m=seg(t,202,208),n=seg(t,208,214);
+ if(m>0){lab('main.o',420,360,{size:16,color:C.gold,a:m});lab('U add',420,410,{size:13,color:al(C.gold,.6),a:m});lab('jal ra, add',420,450,{size:12,color:al(C.ink,.5),a:m})}
+ if(n>0){lab('add.o',1180,360,{size:16,color:C.cy,a:n});lab('T add',1180,410,{size:13,color:al(C.cy,.6),a:n});lab('add a0,a0,a1',1180,450,{size:12,color:al(C.ink,.5),a:n})}
+ const br=seg(t,212,218);if(br>0){line(560,410,1040,410,{c:al(C.gold,.5),w:1.4,a:br});lab('符号解析',800,380,{size:11,color:al(C.gold,.6),al:'center',a:br})}
+ const rl=seg(t,218,224);if(rl>0){lab('重定位 R_RISCV_JAL',800,520,{size:11,color:al(C.gold,.55),al:'center',a:rl})}
+ const ex=seg(t,224,230);if(ex>0){lab('a.out / ET_EXEC',960,610,{size:16,color:C.cy,al:'center',a:ex});lab('可执行文件 · entry 0x10000',960,645,{size:11,color:al(C.ink,.45),al:'center',a:ex})}
+ lab('静态链接 · 符号解析 · 重定位 · 可执行文件',120,760,{size:10,color:al(C.ink,.35),a});
+ ctx.restore();
+}
+
+function drawLoad(t){
+ const a=win(t,235,270,1,2);if(a<=.01)return;ctx.save();ctx.globalAlpha*=a;
+ lab('LOAD / 装载与地址转换',120,180,{size:10,color:al(C.cy,.5)});
+ const v=seg(t,236,242);if(v>0){lab('进程地址空间',300,340,{size:11,color:al(C.cy,.55),a:v});lab('.text 0x10000',300,390,{size:12,color:al(C.ink,.55),a:v});lab('.data 0x20000',300,425,{size:12,color:al(C.ink,.55),a:v});lab('stack 0x7fff…',300,460,{size:12,color:al(C.ink,.55),a:v})}
+ const p=seg(t,242,250);if(p>0){lab('页表',780,340,{size:11,color:al(C.gold,.55),a:p});lab('VPN 0x10 → PFN 0x21',780,390,{size:12,color:al(C.ink,.55),a:p});lab('offset 0x000',780,425,{size:12,color:al(C.ink,.55),a:p})}
+ const mm=seg(t,250,256);if(mm>0){ring(1080,430,30,C.cy,.35*mm,1);lab('MMU',1080,436,{size:12,color:al(C.cy,.7),al:'center',a:mm})}
+ const ph=seg(t,256,262);if(ph>0){lab('物理地址 0x21000',1400,390,{size:15,color:al(C.gold,.7),a:ph});lab('偏移不变',1400,425,{size:10,color:al(C.ink,.35),a:ph});lab('PC = 0x10000',1400,480,{size:11,color:al(C.cy,.55),a:ph})}
+ lab('程序装载 · 进程 · 虚拟地址 · MMU · 页表 · 物理地址',120,760,{size:10,color:al(C.ink,.35),a});
+ ctx.restore();
+}
+
+function drawExec(t){
+ const a=win(t,270,325,1,2);if(a<=.01)return;ctx.save();ctx.globalAlpha*=a;
+ lab('EXEC / 取指 · 译码 · 执行 · 写回',120,180,{size:10,color:al(C.cy,.5)});
+ const f=seg(t,272,280);if(f>0){lab('PC 0x10010',300,340,{size:13,color:al(C.cy,.65),a:f});lab('指令存储器',700,340,{size:12,color:al(C.ink,.45),a:f});lab('add a0,a0,a1',700,380,{size:13,color:al(C.ink,.55),a:f});lab('译码器',1000,340,{size:12,color:al(C.ink,.45),a:f})}
+ const r=seg(t,280,294);if(r>0){lab('寄存器堆',1280,340,{size:12,color:al(C.gold,.6),a:r});lab('a0 = 3',1280,390,{size:13,color:al(C.gold,.7),a:r});lab('a1 = 4',1280,430,{size:13,color:al(C.cy,.7),a:r})}
+ const ex=seg(t,294,308);if(ex>0){ring(1500,520,70,C.cy,.35*ex,1);lab('ALU',1500,480,{size:12,color:al(C.cy,.7),al:'center',a:ex});txt('7',1500,555,{s:56,w:700,f:'mo',c:C.gold,al:'center',a:ex,g:22})}
+ const wb=seg(t,308,318);if(wb>0){lab('7 → a0',1280,500,{size:14,color:al(C.gold,.75),a:wb});lab('ret / PC ← ra 0x10004',900,600,{size:12,color:al(C.cy,.55),a:wb})}
+ lab('CPU · PC · 指令周期 · 操作码 · 译码器 · 数据通路 · 控制单元 · 寄存器堆',120,760,{size:10,color:al(C.ink,.35),a});
+ ctx.restore();
+}
+
+function drawAnatomy(t){
+ const a=win(t,325,365,1,2);if(a<=.01)return;ctx.save();ctx.globalAlpha*=a;
+ lab('CPU / 组成',120,180,{size:10,color:al(C.cy,.5)});
+ const g=seg(t,326,336);if(g>0){lab('控制单元',760,340,{size:16,color:al(C.gold,.7),al:'center',a:g});lab('数据通路',760,580,{size:16,color:al(C.cy,.7),al:'center',a:g});line(760,360,760,550,{c:al(C.ink,.2),a:g})}
+ const u=seg(t,336,350);if(u>0){const U=[['PC',420,430],['指令存储器',650,430],['寄存器堆',980,430],['ALU',1260,430]];U.forEach(([s,x,y])=>{ring(x,y,42,C.cy,.25*u,1);lab(s,x,y+5,{size:11,color:al(C.ink,.5),al:'center',a:u})});lab('控制单元 → 数据通路',760,700,{size:11,color:al(C.gold,.45),al:'center',a:u})}
+ const c=seg(t,350,360);if(c>0){lab('时钟',760,800,{size:11,color:al(C.gold,.55),al:'center',a:c});line(900,810,1100,810,{c:al(C.gold,.35),a:c});lab('一个边沿推进一拍',1120,815,{size:10,color:al(C.ink,.35),a:c})}
+ lab('CPU · 控制单元 · 数据通路 · PC · 指令存储器 · 寄存器堆 · ALU · 时钟',120,760,{size:10,color:al(C.ink,.35),a});
+ ctx.restore();
+}
+
+function drawALU(t){
+ const a=win(t,365,400,1,2);if(a<=.01)return;ctx.save();ctx.globalAlpha*=a;
+ lab('ALU / 加法器 / 逻辑门',120,180,{size:10,color:al(C.cy,.5)});
+ const u=seg(t,366,374);if(u>0){ring(1050,400,80,C.cy,.3*u,1);lab('ALU',1050,360,{size:12,color:al(C.cy,.7),al:'center',a:u});lab('算术逻辑单元',1050,450,{size:10,color:al(C.ink,.35),al:'center',a:u});lab('加法器  ·  逻辑函数  ·  多路选择器',1050,500,{size:10,color:al(C.gold,.45),al:'center',a:u})}
+ const b=seg(t,374,386);if(b>0){for(let i=0;i<4;i++){const x=500+i*170;ring(x,620,26,i===3?C.gold:C.cy,.3*b,1);txt(['0','0','1','1'][i],x,650,{s:15,w:500,f:'mo',al:'center',a:b});txt(['0','1','0','0'][i],x,680,{s:15,w:500,f:'mo',al:'center',a:b});txt(['0','1','1','1'][i],x,710,{s:17,w:600,f:'mo',al:'center',a:b});if(i<3)line(x+26,620,x+144,620,{c:al(C.gold,.25),a:b})}lab('全加器  ·  半加器  ·  和位 / 进位位',800,760,{size:10,color:al(C.gold,.45),al:'center',a:b})}
+ const g=seg(t,386,394);if(g>0){lab('S = A ⊕ B',1200,600,{size:15,w:500,f:'mo',a:g});lab('C = A ∧ B',1200,660,{size:15,w:500,f:'mo',a:g});lab('异或逻辑 · 与门 · 与逻辑 · 合取 · 布尔代数',1200,710,{size:10,color:al(C.ink,.35),a:g})}
+ lab('算术逻辑单元 · 加法器 · 全加器 · 半加器 · 多路选择器 · 逻辑函数',120,760,{size:10,color:al(C.ink,.35),a});
+ ctx.restore();
+}
+
+function drawClock(t){
+ const a=win(t,400,415,1,1);if(a<=.01)return;ctx.save();ctx.globalAlpha*=a;
+ lab('REGISTER / CLOCK',120,180,{size:10,color:al(C.cy,.5)});
+ const d=seg(t,400,405);if(d>0){[0,1,2,3].forEach(i=>{const x=360+i*280;ring(x,430,38,i%2?C.cy:C.gold,.25*d,1);lab('DFF',x,436,{size:11,color:al(C.ink,.5),al:'center',a:d})});lab('寄存器 = 多个 D 触发器',360,360,{size:14,color:al(C.ink,.55),a:d})}
+ const w=seg(t,405,412);if(w>0){lab('CLK',360,560,{size:11,color:al(C.gold,.55),a:w});line(430,580,900,580,{c:al(C.gold,.4),a:w});lab('时钟有效边沿',930,580,{size:11,color:al(C.cy,.55),a:w});lab('建立时间 → 时钟周期 T / 频率 f = 1/T',930,620,{size:11,color:al(C.ink,.4),a:w})}
+ lab('寄存器 · D触发器 · 时钟有效边沿 · 建立时间 · 时钟周期与频率',120,760,{size:10,color:al(C.ink,.35),a});
+ ctx.restore();
+}
+
+function drawPayoff(t){
+ const a=win(t,415,420,1,1);if(a<=.01)return;ctx.save();ctx.globalAlpha*=a;
+ txt('7',960,520,{s:180,w:700,f:'mo',c:C.gold,al:'center',g:34});
+ lab('$ echo $?  →  7',960,650,{size:15,color:al(C.ink,.55),al:'center',a});
+ lab('编译改变表示，硬件保留意义。',120,760,{size:12,color:al(C.ink,.4),a});
+ ctx.restore();
+}
+
+function chrome(){lab('COMPILE / EXECUTE  ·  COMPLETE EDITION',120,82,{size:10,color:al(C.ink,.34)});line(120,104,1800,104,{c:al(C.ink,.08),w:1});lab(`${Math.round(DUR)}s / 1920×1080 / 30fps`,1800,82,{size:10,color:al(C.ink,.25),al:'right'})}
+const CONTENT_DUR = 420;
+const K = CONTENT_DUR / DUR;
+function render(t){
+ const s = t * K;
+ bg(s);const c=camAt(s);ctx.save();ctx.translate(W/2,H/2);ctx.scale(c.z,c.z);ctx.translate(-c.x,-c.y);
+ drawSource(s);drawLexer(s);drawParse(s);drawIR(s);drawCodegen(s);drawLink(s);drawLoad(s);drawExec(s);drawAnatomy(s);drawALU(s);drawClock(s);drawPayoff(s);drawOrbs(s);
+ ctx.restore();chrome();subs(s);
+ const fade=.28*ease.inCubic(seg(s,418.5,419.8));if(fade>0){ctx.fillStyle=`rgba(0,0,0,${fade})`;ctx.fillRect(0,0,W,H)}
+}
+window.DUR=DUR;window.render=render;
+await loadFonts(['900 100px "NotoSC"','400 30px "NotoSC"','500 30px "Space"','500 30px "Mono"']);
+render(0);window.READY=true;
+</script></body></html>

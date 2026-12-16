@@ -1,0 +1,2407 @@
+{
+  "note": "数据库课程知识点草案：只含课程、模块与知识点节点，不含关系；确认后再合并进 data/knowledge-graph.json。",
+  "course": {
+    "id": "db",
+    "label": "数据库",
+    "domain": "software",
+    "color_dark": "#98a8f2",
+    "color_light": "#4d5aa8"
+  },
+  "sources": [
+    {
+      "id": "db_silberschatz",
+      "title": "Silberschatz、Korth、Sudarshan《Database System Concepts》（7th ed.）",
+      "url": "https://www.db-book.com/",
+      "note": "关系模型、SQL、范式、存储与索引、查询处理、事务、并发与恢复的主要结构依据。"
+    },
+    {
+      "id": "db_garcia",
+      "title": "Garcia-Molina、Ullman、Widom《Database Systems: The Complete Book》",
+      "url": "http://infolab.stanford.edu/~ullman/dscb.html",
+      "note": "关系代数、关系数据理论、查询语言与系统实现的补充依据。"
+    },
+    {
+      "id": "db_cmu15445",
+      "title": "CMU 15-445/645 Database Systems",
+      "url": "https://15445.courses.cs.cmu.edu/",
+      "note": "存储引擎、索引、查询执行、并发控制与恢复的课程材料。"
+    },
+    {
+      "id": "db_postgres",
+      "title": "PostgreSQL 17 Documentation",
+      "url": "https://www.postgresql.org/docs/current/",
+      "note": "SQL 语法、索引、事务隔离、MVCC 与 WAL 的工程实现参考。"
+    },
+    {
+      "id": "db_redbook",
+      "title": "Readings in Database Systems（Red Book, 5th ed.）",
+      "url": "http://www.redbook.io/",
+      "note": "查询优化、执行引擎、并发控制与新型数据库的论文导读。"
+    },
+    {
+      "id": "db_sqlstd",
+      "title": "ISO/IEC 9075（SQL:2016）",
+      "url": "https://www.iso.org/standard/76583.html",
+      "note": "SQL 标准语法与语义边界；具体实现差异以 PostgreSQL 文档为准。"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "db.intro",
+      "label": "数据库系统与数据模型",
+      "kind": "module",
+      "course": "db",
+      "parent": "course.db",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "db_silberschatz",
+        "db_garcia"
+      ]
+    },
+    {
+      "id": "db.database",
+      "label": "数据库",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.intro",
+      "origin": "retained",
+      "original_labels": [
+        "数据库"
+      ],
+      "aliases": [
+        "DB"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.dbms",
+      "label": "数据库管理系统",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.intro",
+      "origin": "retained",
+      "original_labels": [
+        "数据库管理系统"
+      ],
+      "aliases": [
+        "DBMS"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.dbs",
+      "label": "数据库系统",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.intro",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "DBS"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.data_model",
+      "label": "数据模型",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.intro",
+      "origin": "retained",
+      "original_labels": [
+        "数据模型",
+        "数据模型三要素"
+      ],
+      "aliases": [
+        "概念模型",
+        "逻辑模型",
+        "物理模型"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.model_elements",
+      "label": "数据模型三要素",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.intro",
+      "origin": "retained",
+      "original_labels": [
+        "数据模型三要素"
+      ],
+      "aliases": [
+        "数据结构",
+        "数据操作",
+        "完整性约束"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.three_schema",
+      "label": "三级模式",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.intro",
+      "origin": "refined",
+      "original_labels": [
+        "数据库系统三级模式结构"
+      ],
+      "aliases": [
+        "外模式",
+        "模式",
+        "内模式"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.mapping",
+      "label": "二级映像与数据独立性",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.intro",
+      "origin": "refined",
+      "original_labels": [
+        "数据库二级映像功能"
+      ],
+      "aliases": [
+        "逻辑独立性",
+        "物理独立性"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.db_language",
+      "label": "数据库语言",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.intro",
+      "origin": "refined",
+      "original_labels": [
+        "关系数据语言的分类"
+      ],
+      "aliases": [
+        "DDL",
+        "DML",
+        "DCL"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.dbms_components",
+      "label": "DBMS 组成与功能",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.intro",
+      "origin": "refined",
+      "original_labels": [
+        "数据库管理系统"
+      ],
+      "aliases": [
+        "查询处理器",
+        "存储管理器"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.relational",
+      "label": "关系模型与关系代数",
+      "kind": "module",
+      "course": "db",
+      "parent": "course.db",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "db_silberschatz",
+        "db_garcia"
+      ]
+    },
+    {
+      "id": "db.relational_model",
+      "label": "关系模型",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.relational",
+      "origin": "retained",
+      "original_labels": [
+        "关系模型"
+      ],
+      "aliases": [
+        "关系数据模型"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.relation",
+      "label": "关系",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.relational",
+      "origin": "retained",
+      "original_labels": [
+        "关系",
+        "基本表"
+      ],
+      "aliases": [
+        "表"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.tuple_attribute",
+      "label": "元组与属性",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.relational",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "元组",
+        "属性",
+        "列"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.domain",
+      "label": "域",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.relational",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "值域"
+      ],
+      "source_refs": [
+        "db_garcia"
+      ]
+    },
+    {
+      "id": "db.key",
+      "label": "键",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.relational",
+      "origin": "refined",
+      "original_labels": [
+        "码"
+      ],
+      "aliases": [
+        "超键",
+        "候选键",
+        "主键",
+        "外键"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.relation_schema",
+      "label": "关系模式",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.relational",
+      "origin": "retained",
+      "original_labels": [
+        "关系模式"
+      ],
+      "aliases": [
+        "关系实例"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.integrity",
+      "label": "关系的完整性约束",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.relational",
+      "origin": "retained",
+      "original_labels": [
+        "关系的完整性约束"
+      ],
+      "aliases": [
+        "实体完整性",
+        "参照完整性",
+        "用户定义完整性"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.relational_algebra",
+      "label": "关系代数",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.relational",
+      "origin": "refined",
+      "original_labels": [
+        "关系代数的运算"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "db_garcia"
+      ]
+    },
+    {
+      "id": "db.select_project",
+      "label": "选择与投影",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.relational",
+      "origin": "refined",
+      "original_labels": [
+        "专门的关系运算"
+      ],
+      "aliases": [
+        "σ",
+        "π"
+      ],
+      "source_refs": [
+        "db_garcia"
+      ]
+    },
+    {
+      "id": "db.set_ops",
+      "label": "集合运算",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.relational",
+      "origin": "refined",
+      "original_labels": [
+        "笛卡尔积"
+      ],
+      "aliases": [
+        "并",
+        "交",
+        "差",
+        "笛卡尔积"
+      ],
+      "source_refs": [
+        "db_garcia"
+      ]
+    },
+    {
+      "id": "db.join",
+      "label": "连接",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.relational",
+      "origin": "refined",
+      "original_labels": [
+        "连接查询"
+      ],
+      "aliases": [
+        "θ 连接",
+        "自然连接",
+        "外连接"
+      ],
+      "source_refs": [
+        "db_garcia"
+      ]
+    },
+    {
+      "id": "db.sql",
+      "label": "SQL",
+      "kind": "module",
+      "course": "db",
+      "parent": "course.db",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "db_silberschatz",
+        "db_postgres",
+        "db_sqlstd"
+      ]
+    },
+    {
+      "id": "db.sql_overview",
+      "label": "SQL 概述与分类",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.sql",
+      "origin": "refined",
+      "original_labels": [
+        "SQL基本概念",
+        "关系数据库标准语言SQL"
+      ],
+      "aliases": [
+        "SQL"
+      ],
+      "source_refs": [
+        "db_sqlstd"
+      ]
+    },
+    {
+      "id": "db.sql_types",
+      "label": "SQL 数据类型",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.sql",
+      "origin": "retained",
+      "original_labels": [
+        "SQL数据类型"
+      ],
+      "aliases": [
+        "整数",
+        "字符",
+        "日期"
+      ],
+      "source_refs": [
+        "db_sqlstd"
+      ]
+    },
+    {
+      "id": "db.ddl",
+      "label": "数据定义",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.sql",
+      "origin": "refined",
+      "original_labels": [
+        "SQL数据定义"
+      ],
+      "aliases": [
+        "CREATE",
+        "ALTER",
+        "DROP"
+      ],
+      "source_refs": [
+        "db_sqlstd"
+      ]
+    },
+    {
+      "id": "db.select_single",
+      "label": "单表查询",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.sql",
+      "origin": "retained",
+      "original_labels": [
+        "单表查询",
+        "SELECT语句一般格式"
+      ],
+      "aliases": [
+        "SELECT"
+      ],
+      "source_refs": [
+        "db_postgres"
+      ]
+    },
+    {
+      "id": "db.join_query",
+      "label": "连接查询",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.sql",
+      "origin": "retained",
+      "original_labels": [
+        "连接查询"
+      ],
+      "aliases": [
+        "内连接",
+        "外连接"
+      ],
+      "source_refs": [
+        "db_postgres"
+      ]
+    },
+    {
+      "id": "db.nested_query",
+      "label": "嵌套查询",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.sql",
+      "origin": "retained",
+      "original_labels": [
+        "嵌套查询",
+        "基于派生表的查询"
+      ],
+      "aliases": [
+        "子查询"
+      ],
+      "source_refs": [
+        "db_postgres"
+      ]
+    },
+    {
+      "id": "db.aggregate",
+      "label": "聚合与分组",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.sql",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "GROUP BY",
+        "HAVING"
+      ],
+      "source_refs": [
+        "db_postgres"
+      ]
+    },
+    {
+      "id": "db.set_query",
+      "label": "集合查询",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.sql",
+      "origin": "retained",
+      "original_labels": [
+        "集合查询"
+      ],
+      "aliases": [
+        "UNION",
+        "INTERSECT",
+        "EXCEPT"
+      ],
+      "source_refs": [
+        "db_postgres"
+      ]
+    },
+    {
+      "id": "db.dml",
+      "label": "数据更新",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.sql",
+      "origin": "refined",
+      "original_labels": [
+        "SQL数据更新",
+        "插入数据",
+        "修改数据",
+        "删除数据"
+      ],
+      "aliases": [
+        "INSERT",
+        "UPDATE",
+        "DELETE"
+      ],
+      "source_refs": [
+        "db_postgres"
+      ]
+    },
+    {
+      "id": "db.view",
+      "label": "SQL 视图",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.sql",
+      "origin": "retained",
+      "original_labels": [
+        "SQL视图",
+        "视图创建",
+        "视图查询"
+      ],
+      "aliases": [
+        "视图"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.constraint_ddl",
+      "label": "完整性约束定义",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.sql",
+      "origin": "refined",
+      "original_labels": [
+        "完整性约束子句",
+        "定义实体完整性",
+        "定义参照完整性"
+      ],
+      "aliases": [
+        "PRIMARY KEY",
+        "FOREIGN KEY",
+        "CHECK"
+      ],
+      "source_refs": [
+        "db_sqlstd"
+      ]
+    },
+    {
+      "id": "db.privilege",
+      "label": "权限与角色",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.sql",
+      "origin": "refined",
+      "original_labels": [
+        "自主存取权限",
+        "数据库角色"
+      ],
+      "aliases": [
+        "GRANT",
+        "REVOKE"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.security",
+      "label": "数据库安全性与完整性",
+      "kind": "module",
+      "course": "db",
+      "parent": "course.db",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "db_silberschatz",
+        "db_postgres"
+      ]
+    },
+    {
+      "id": "db.security_base",
+      "label": "数据库安全性",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.security",
+      "origin": "refined",
+      "original_labels": [
+        "安全性概述"
+      ],
+      "aliases": [
+        "安全性控制"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.authentication",
+      "label": "身份认证",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.security",
+      "origin": "refined",
+      "original_labels": [
+        "用户标识与鉴别",
+        "身份认证"
+      ],
+      "aliases": [
+        "用户标识",
+        "口令"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.access_control",
+      "label": "存取控制",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.security",
+      "origin": "refined",
+      "original_labels": [
+        "强制存取控制"
+      ],
+      "aliases": [
+        "自主存取控制",
+        "强制存取控制"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.role",
+      "label": "数据库角色",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.security",
+      "origin": "retained",
+      "original_labels": [
+        "数据库角色"
+      ],
+      "aliases": [
+        "角色"
+      ],
+      "source_refs": [
+        "db_postgres"
+      ]
+    },
+    {
+      "id": "db.audit",
+      "label": "审计",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.security",
+      "origin": "refined",
+      "original_labels": [
+        "安全审计",
+        "数据审计"
+      ],
+      "aliases": [
+        "安全审计"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.encryption",
+      "label": "数据加密",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.security",
+      "origin": "retained",
+      "original_labels": [
+        "数据加密"
+      ],
+      "aliases": [
+        "存储加密",
+        "传输加密"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.integrity_db",
+      "label": "数据库完整性",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.security",
+      "origin": "refined",
+      "original_labels": [
+        "完整性"
+      ],
+      "aliases": [
+        "完整性约束"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.entity_integrity",
+      "label": "实体完整性",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.security",
+      "origin": "retained",
+      "original_labels": [
+        "实体完整性"
+      ],
+      "aliases": [
+        "主键约束"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.referential_integrity",
+      "label": "参照完整性",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.security",
+      "origin": "retained",
+      "original_labels": [
+        "参照完整性"
+      ],
+      "aliases": [
+        "外键约束"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.user_integrity",
+      "label": "用户定义完整性",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.security",
+      "origin": "refined",
+      "original_labels": [
+        "用户定义的完整性",
+        "用户自定义的完整性"
+      ],
+      "aliases": [
+        "CHECK",
+        "断言"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.assertion",
+      "label": "断言",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.security",
+      "origin": "refined",
+      "original_labels": [
+        "创建断言"
+      ],
+      "aliases": [
+        "ASSERTION"
+      ],
+      "source_refs": [
+        "db_sqlstd"
+      ]
+    },
+    {
+      "id": "db.trigger",
+      "label": "触发器",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.security",
+      "origin": "retained",
+      "original_labels": [
+        "触发器",
+        "定义触发器"
+      ],
+      "aliases": [
+        "TRIGGER"
+      ],
+      "source_refs": [
+        "db_postgres"
+      ]
+    },
+    {
+      "id": "db.theory",
+      "label": "关系数据理论与范式",
+      "kind": "module",
+      "course": "db",
+      "parent": "course.db",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "db_silberschatz",
+        "db_garcia"
+      ]
+    },
+    {
+      "id": "db.functional_dependency",
+      "label": "函数依赖",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.theory",
+      "origin": "retained",
+      "original_labels": [
+        "函数依赖"
+      ],
+      "aliases": [
+        "FD"
+      ],
+      "source_refs": [
+        "db_garcia"
+      ]
+    },
+    {
+      "id": "db.closure",
+      "label": "码与属性闭包",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.theory",
+      "origin": "refined",
+      "original_labels": [
+        "码"
+      ],
+      "aliases": [
+        "候选键",
+        "闭包"
+      ],
+      "source_refs": [
+        "db_garcia"
+      ]
+    },
+    {
+      "id": "db.armstrong",
+      "label": "Armstrong 公理",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.theory",
+      "origin": "retained",
+      "original_labels": [
+        "ArmStrong公理"
+      ],
+      "aliases": [
+        "Armstrong 公理"
+      ],
+      "source_refs": [
+        "db_garcia"
+      ]
+    },
+    {
+      "id": "db.nf1",
+      "label": "1NF",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.theory",
+      "origin": "retained",
+      "original_labels": [
+        "1NF"
+      ],
+      "aliases": [
+        "第一范式"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.nf2",
+      "label": "2NF",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.theory",
+      "origin": "retained",
+      "original_labels": [
+        "2NF"
+      ],
+      "aliases": [
+        "第二范式"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.nf3",
+      "label": "3NF",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.theory",
+      "origin": "retained",
+      "original_labels": [
+        "3NF"
+      ],
+      "aliases": [
+        "第三范式"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.bcnf",
+      "label": "BCNF",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.theory",
+      "origin": "retained",
+      "original_labels": [
+        "BCNF"
+      ],
+      "aliases": [
+        "BC 范式"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.mvd",
+      "label": "多值依赖",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.theory",
+      "origin": "retained",
+      "original_labels": [
+        "多值依赖"
+      ],
+      "aliases": [
+        "4NF"
+      ],
+      "source_refs": [
+        "db_garcia"
+      ]
+    },
+    {
+      "id": "db.decomposition",
+      "label": "模式分解",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.theory",
+      "origin": "refined",
+      "original_labels": [
+        "模式分解算法"
+      ],
+      "aliases": [
+        "无损连接",
+        "保持依赖"
+      ],
+      "source_refs": [
+        "db_garcia"
+      ]
+    },
+    {
+      "id": "db.normalization",
+      "label": "规范化",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.theory",
+      "origin": "refined",
+      "original_labels": [
+        "规范化",
+        "关系模式存在的问题"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.design",
+      "label": "数据库设计",
+      "kind": "module",
+      "course": "db",
+      "parent": "course.db",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.design_process",
+      "label": "数据库设计流程",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.design",
+      "origin": "refined",
+      "original_labels": [
+        "数据库设计",
+        "设计步骤"
+      ],
+      "aliases": [
+        "设计步骤"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.requirements",
+      "label": "需求分析",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.design",
+      "origin": "retained",
+      "original_labels": [
+        "需求分析",
+        "需求分析步骤"
+      ],
+      "aliases": [
+        "数据流图",
+        "数据字典"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.conceptual_design",
+      "label": "概念结构设计",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.design",
+      "origin": "retained",
+      "original_labels": [
+        "概念结构设计",
+        "概念模型"
+      ],
+      "aliases": [
+        "概念模型"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.er_model",
+      "label": "E-R 模型",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.design",
+      "origin": "refined",
+      "original_labels": [
+        "实体联系模型(E-R模型）"
+      ],
+      "aliases": [
+        "E-R 图"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.er_elements",
+      "label": "实体、属性与联系",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.design",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "实体",
+        "属性",
+        "联系"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.cardinality",
+      "label": "联系的基数",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.design",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "1:1",
+        "1:N",
+        "M:N"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.er_to_relational",
+      "label": "E-R 图向关系模式转换",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.design",
+      "origin": "refined",
+      "original_labels": [
+        "ER图向关系模式转换"
+      ],
+      "aliases": [
+        "转换规则"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.logical_design",
+      "label": "逻辑结构设计",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.design",
+      "origin": "retained",
+      "original_labels": [
+        "逻辑结构设计"
+      ],
+      "aliases": [
+        "关系模式"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.physical_design",
+      "label": "物理结构设计",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.design",
+      "origin": "retained",
+      "original_labels": [
+        "物理结构设计",
+        "确定存储结构"
+      ],
+      "aliases": [
+        "物理存储结构"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.implementation",
+      "label": "数据库实施与运行维护",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.design",
+      "origin": "refined",
+      "original_labels": [
+        "数据库的实施和维护",
+        "数据库试运行"
+      ],
+      "aliases": [
+        "试运行",
+        "运行维护"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.programming",
+      "label": "数据库编程",
+      "kind": "module",
+      "course": "db",
+      "parent": "course.db",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "db_silberschatz",
+        "db_postgres"
+      ]
+    },
+    {
+      "id": "db.programming_overview",
+      "label": "数据库编程概述",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.programming",
+      "origin": "refined",
+      "original_labels": [
+        "数据库编程"
+      ],
+      "aliases": [
+        "应用开发"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.embedded_sql",
+      "label": "嵌入式 SQL",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.programming",
+      "origin": "retained",
+      "original_labels": [
+        "嵌入式SQL",
+        "嵌入式SQL的处理过程"
+      ],
+      "aliases": [
+        "ESQL"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.cursor",
+      "label": "游标",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.programming",
+      "origin": "refined",
+      "original_labels": [
+        "使用游标的SQL语句"
+      ],
+      "aliases": [
+        "CURSOR"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.stored_procedure",
+      "label": "存储过程与函数",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.programming",
+      "origin": "retained",
+      "original_labels": [
+        "存储过程与函数",
+        "过程化SQL"
+      ],
+      "aliases": [
+        "PROCEDURE",
+        "FUNCTION"
+      ],
+      "source_refs": [
+        "db_postgres"
+      ]
+    },
+    {
+      "id": "db.odbc",
+      "label": "ODBC",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.programming",
+      "origin": "refined",
+      "original_labels": [
+        "ODBC概述",
+        "ODBC编程"
+      ],
+      "aliases": [
+        "开放数据库互连"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.jdbc",
+      "label": "JDBC",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.programming",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Java 数据库连接"
+      ],
+      "source_refs": [
+        "db_postgres"
+      ]
+    },
+    {
+      "id": "db.app_architecture",
+      "label": "数据库应用结构",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.programming",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "C/S",
+        "三层架构"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.storage",
+      "label": "存储与索引",
+      "kind": "module",
+      "course": "db",
+      "parent": "course.db",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "db_silberschatz",
+        "db_cmu15445"
+      ]
+    },
+    {
+      "id": "db.storage_overview",
+      "label": "数据库存储层次",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.storage",
+      "origin": "refined",
+      "original_labels": [
+        "数据库的物理结构"
+      ],
+      "aliases": [
+        "磁盘",
+        "内存"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.page_record",
+      "label": "页与记录",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.storage",
+      "origin": "refined",
+      "original_labels": [
+        "块结构"
+      ],
+      "aliases": [
+        "块",
+        "记录"
+      ],
+      "source_refs": [
+        "db_cmu15445"
+      ]
+    },
+    {
+      "id": "db.file_org",
+      "label": "文件组织",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.storage",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "堆文件",
+        "顺序文件",
+        "聚簇文件"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.buffer_pool",
+      "label": "缓冲区管理",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.storage",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "缓冲池"
+      ],
+      "source_refs": [
+        "db_cmu15445"
+      ]
+    },
+    {
+      "id": "db.index",
+      "label": "索引",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.storage",
+      "origin": "retained",
+      "original_labels": [
+        "索引"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.bplus_index",
+      "label": "B+ 树索引",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.storage",
+      "origin": "refined",
+      "original_labels": [
+        "B+树",
+        "B+树索引将索引组织为B+树的形式"
+      ],
+      "aliases": [
+        "B+树"
+      ],
+      "source_refs": [
+        "db_cmu15445"
+      ]
+    },
+    {
+      "id": "db.hash_index",
+      "label": "哈希索引",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.storage",
+      "origin": "refined",
+      "original_labels": [
+        "哈希"
+      ],
+      "aliases": [
+        "散列索引"
+      ],
+      "source_refs": [
+        "db_cmu15445"
+      ]
+    },
+    {
+      "id": "db.clustered_index",
+      "label": "聚簇索引",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.storage",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "聚集索引"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.index_selection",
+      "label": "索引选择",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.storage",
+      "origin": "refined",
+      "original_labels": [
+        "关系模式存取方法选择"
+      ],
+      "aliases": [
+        "存取路径"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.query",
+      "label": "查询处理与优化",
+      "kind": "module",
+      "course": "db",
+      "parent": "course.db",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "db_silberschatz",
+        "db_cmu15445",
+        "db_redbook"
+      ]
+    },
+    {
+      "id": "db.query_processing",
+      "label": "查询处理流程",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.query",
+      "origin": "refined",
+      "original_labels": [
+        "查询处理步骤",
+        "关系查询处理和查询优化"
+      ],
+      "aliases": [
+        "查询处理步骤"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.parsing",
+      "label": "查询解析与语义检查",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.query",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "SQL 语法分析"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.selection_impl",
+      "label": "选择运算实现",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.query",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "全表扫描",
+        "索引扫描"
+      ],
+      "source_refs": [
+        "db_cmu15445"
+      ]
+    },
+    {
+      "id": "db.join_algo",
+      "label": "连接算法",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.query",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "嵌套循环",
+        "排序合并"
+      ],
+      "source_refs": [
+        "db_cmu15445"
+      ]
+    },
+    {
+      "id": "db.hash_join",
+      "label": "哈希连接",
+      "kind": "detail",
+      "course": "db",
+      "parent": "db.join_algo",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Hash Join"
+      ],
+      "source_refs": [
+        "db_cmu15445"
+      ]
+    },
+    {
+      "id": "db.sorting",
+      "label": "排序与外部排序",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.query",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "外排序"
+      ],
+      "source_refs": [
+        "db_cmu15445"
+      ]
+    },
+    {
+      "id": "db.evaluation",
+      "label": "查询表达式求值",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.query",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "表达式求值",
+        "物化",
+        "流水线"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.optimization",
+      "label": "查询优化",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.query",
+      "origin": "retained",
+      "original_labels": [
+        "查询优化",
+        "关系查询处理和查询优化"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.algebraic_opt",
+      "label": "代数优化",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.query",
+      "origin": "retained",
+      "original_labels": [
+        "代数优化"
+      ],
+      "aliases": [
+        "启发式规则"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.physical_opt",
+      "label": "物理优化",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.query",
+      "origin": "retained",
+      "original_labels": [
+        "物理优化"
+      ],
+      "aliases": [
+        "存取路径"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.cost_model",
+      "label": "代价估算与统计信息",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.query",
+      "origin": "refined",
+      "original_labels": [
+        "基于代数估算的优化"
+      ],
+      "aliases": [
+        "选择率"
+      ],
+      "source_refs": [
+        "db_redbook"
+      ]
+    },
+    {
+      "id": "db.execution_plan",
+      "label": "执行计划",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.query",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "查询计划"
+      ],
+      "source_refs": [
+        "db_postgres"
+      ]
+    },
+    {
+      "id": "db.txn",
+      "label": "事务与恢复",
+      "kind": "module",
+      "course": "db",
+      "parent": "course.db",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "db_silberschatz",
+        "db_cmu15445",
+        "db_redbook"
+      ]
+    },
+    {
+      "id": "db.transaction",
+      "label": "事务",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.txn",
+      "origin": "refined",
+      "original_labels": [
+        "事务基本概念"
+      ],
+      "aliases": [
+        "事务基本概念"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.acid",
+      "label": "ACID",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.txn",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "原子性",
+        "一致性",
+        "隔离性",
+        "持久性"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.anomalies",
+      "label": "并发异常",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.txn",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "丢失更新",
+        "脏读",
+        "不可重复读",
+        "幻读"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.isolation",
+      "label": "隔离级别",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.txn",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "READ COMMITTED",
+        "REPEATABLE READ",
+        "SERIALIZABLE"
+      ],
+      "source_refs": [
+        "db_postgres"
+      ]
+    },
+    {
+      "id": "db.serializable",
+      "label": "可串行化",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.txn",
+      "origin": "refined",
+      "original_labels": [
+        "并发调度可串行性"
+      ],
+      "aliases": [
+        "冲突可串行化"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.failures",
+      "label": "故障类型",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.txn",
+      "origin": "refined",
+      "original_labels": [
+        "故障的种类"
+      ],
+      "aliases": [
+        "事务故障",
+        "系统故障",
+        "介质故障"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.wal",
+      "label": "日志与 WAL",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.txn",
+      "origin": "refined",
+      "original_labels": [
+        "登记日志文件"
+      ],
+      "aliases": [
+        "Write-Ahead Logging"
+      ],
+      "source_refs": [
+        "db_cmu15445"
+      ]
+    },
+    {
+      "id": "db.undo_redo",
+      "label": "Undo/Redo",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.txn",
+      "origin": "refined",
+      "original_labels": [
+        "事务故障的恢复",
+        "系统故障的恢复"
+      ],
+      "aliases": [
+        "回滚",
+        "重做"
+      ],
+      "source_refs": [
+        "db_cmu15445"
+      ]
+    },
+    {
+      "id": "db.checkpoint",
+      "label": "检查点",
+      "kind": "detail",
+      "course": "db",
+      "parent": "db.wal",
+      "origin": "refined",
+      "original_labels": [
+        "具有检查点的恢复技术"
+      ],
+      "aliases": [
+        "Checkpoint"
+      ],
+      "source_refs": [
+        "db_cmu15445"
+      ]
+    },
+    {
+      "id": "db.recovery",
+      "label": "恢复流程",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.txn",
+      "origin": "refined",
+      "original_labels": [
+        "恢复策略",
+        "恢复的实现技术"
+      ],
+      "aliases": [
+        "崩溃恢复"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.backup",
+      "label": "备份与介质恢复",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.txn",
+      "origin": "refined",
+      "original_labels": [
+        "数据转储",
+        "介质故障的恢复"
+      ],
+      "aliases": [
+        "数据转储"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.concurrency",
+      "label": "并发控制",
+      "kind": "module",
+      "course": "db",
+      "parent": "course.db",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "db_silberschatz",
+        "db_cmu15445",
+        "db_postgres"
+      ]
+    },
+    {
+      "id": "db.concurrency_control",
+      "label": "并发控制概述",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.concurrency",
+      "origin": "retained",
+      "original_labels": [
+        "并发控制",
+        "并发控制概述"
+      ],
+      "aliases": [
+        "并发控制"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.lock",
+      "label": "锁",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.concurrency",
+      "origin": "retained",
+      "original_labels": [
+        "锁",
+        "封锁"
+      ],
+      "aliases": [
+        "共享锁",
+        "排他锁"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.two_phase_lock",
+      "label": "两段锁协议",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.concurrency",
+      "origin": "retained",
+      "original_labels": [
+        "两段锁协议"
+      ],
+      "aliases": [
+        "2PL"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.strict_2pl",
+      "label": "严格两阶段锁",
+      "kind": "detail",
+      "course": "db",
+      "parent": "db.two_phase_lock",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Strict 2PL"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.lock_granularity",
+      "label": "封锁粒度",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.concurrency",
+      "origin": "refined",
+      "original_labels": [
+        "封锁的粒度"
+      ],
+      "aliases": [
+        "表级锁",
+        "行级锁"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.livelock_deadlock",
+      "label": "活锁与死锁",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.concurrency",
+      "origin": "refined",
+      "original_labels": [
+        "活锁与死锁",
+        "死锁"
+      ],
+      "aliases": [
+        "死锁预防",
+        "死锁检测"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.timestamp",
+      "label": "时标排序",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.concurrency",
+      "origin": "refined",
+      "original_labels": [
+        "时标机制"
+      ],
+      "aliases": [
+        "时间戳排序"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.optimistic",
+      "label": "乐观并发控制",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.concurrency",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "乐观锁"
+      ],
+      "source_refs": [
+        "db_cmu15445"
+      ]
+    },
+    {
+      "id": "db.mvcc",
+      "label": "MVCC",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.concurrency",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "多版本并发控制"
+      ],
+      "source_refs": [
+        "db_postgres"
+      ]
+    },
+    {
+      "id": "db.snapshot",
+      "label": "快照隔离",
+      "kind": "detail",
+      "course": "db",
+      "parent": "db.mvcc",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Snapshot Isolation"
+      ],
+      "source_refs": [
+        "db_postgres"
+      ]
+    },
+    {
+      "id": "db.distributed",
+      "label": "分布式与新型数据库",
+      "kind": "module",
+      "course": "db",
+      "parent": "course.db",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "db_silberschatz",
+        "db_redbook"
+      ]
+    },
+    {
+      "id": "db.distributed_db",
+      "label": "分布式数据库",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.distributed",
+      "origin": "retained",
+      "original_labels": [
+        "分布式数据库",
+        "分布式数据库基本概念"
+      ],
+      "aliases": [
+        "分布式数据库系统"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.fragmentation",
+      "label": "数据分片",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.distributed",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "水平分片",
+        "垂直分片"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.replication",
+      "label": "复制",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.distributed",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "主从复制"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.distributed_txn",
+      "label": "分布式事务",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.distributed",
+      "origin": "retained",
+      "original_labels": [
+        "分布式事务"
+      ],
+      "aliases": [
+        "全局事务"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.two_phase_commit",
+      "label": "两阶段提交",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.distributed",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "2PC"
+      ],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.distributed_query",
+      "label": "分布式查询处理",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.distributed",
+      "origin": "refined",
+      "original_labels": [
+        "分布查询处理"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "db_silberschatz"
+      ]
+    },
+    {
+      "id": "db.cap",
+      "label": "CAP",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.distributed",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "一致性",
+        "可用性",
+        "分区容错"
+      ],
+      "source_refs": [
+        "db_redbook"
+      ]
+    },
+    {
+      "id": "db.nosql",
+      "label": "NoSQL",
+      "kind": "concept",
+      "course": "db",
+      "parent": "db.distributed",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "键值",
+        "文档",
+        "列族",
+        "图数据库"
+      ],
+      "source_refs": [
+        "db_redbook"
+      ]
+    }
+  ],
+  "summary": {
+    "course": {
+      "id": "db",
+      "label": "数据库",
+      "domain": "software",
+      "color_dark": "#98a8f2",
+      "color_light": "#4d5aa8"
+    },
+    "modules": 12,
+    "knowledge_points": 121,
+    "details": 4,
+    "from_svg": 91,
+    "added": 30,
+    "per_module": [
+      {
+        "module": "db.intro",
+        "label": "数据库系统与数据模型",
+        "points": 9
+      },
+      {
+        "module": "db.relational",
+        "label": "关系模型与关系代数",
+        "points": 11
+      },
+      {
+        "module": "db.sql",
+        "label": "SQL",
+        "points": 12
+      },
+      {
+        "module": "db.security",
+        "label": "数据库安全性与完整性",
+        "points": 12
+      },
+      {
+        "module": "db.theory",
+        "label": "关系数据理论与范式",
+        "points": 10
+      },
+      {
+        "module": "db.design",
+        "label": "数据库设计",
+        "points": 10
+      },
+      {
+        "module": "db.programming",
+        "label": "数据库编程",
+        "points": 7
+      },
+      {
+        "module": "db.storage",
+        "label": "存储与索引",
+        "points": 9
+      },
+      {
+        "module": "db.query",
+        "label": "查询处理与优化",
+        "points": 12
+      },
+      {
+        "module": "db.txn",
+        "label": "事务与恢复",
+        "points": 11
+      },
+      {
+        "module": "db.concurrency",
+        "label": "并发控制",
+        "points": 10
+      },
+      {
+        "module": "db.distributed",
+        "label": "分布式与新型数据库",
+        "points": 8
+      }
+    ],
+    "errors": []
+  },
+  "stats_delta": {
+    "courses": "+1 (8→9)",
+    "modules": "+12 (79→91)",
+    "knowledge_points": "+121 (797→918)",
+    "hierarchy_links": "+133 (876→1009)",
+    "graph_nodes": "+134 (884→1018)",
+    "relations": "本阶段不新增（897 保持不变）"
+  }
+}

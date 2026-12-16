@@ -1,0 +1,1744 @@
+{
+  "note": "分布式数据库知识点草案：只含课程、模块与知识点节点，不含关系；确认后再合并进 data/knowledge-graph.json。",
+  "course": {
+    "id": "ddb",
+    "label": "分布式数据库",
+    "domain": "software",
+    "color_dark": "#8ea6c9",
+    "color_light": "#46607a"
+  },
+  "sources": [
+    {
+      "id": "ddb_ozsu",
+      "title": "Principles of Distributed Database Systems",
+      "url": "https://link.springer.com/book/10.1007/978-3-030-26253-2",
+      "note": "体系结构、分片、查询、事务与并发。"
+    },
+    {
+      "id": "ddb_spanner",
+      "title": "Spanner: Google's Globally-Distributed Database",
+      "url": "https://research.google/pubs/pub39966/",
+      "note": "全球分布、TrueTime 与外部一致性。"
+    },
+    {
+      "id": "ddb_cap",
+      "title": "CAP Twelve Years Later",
+      "url": "https://www.infoq.com/articles/cap-twelve-years-later-how-the-rules-have-changed/",
+      "note": "CAP、一致性与可用性权衡。"
+    },
+    {
+      "id": "ddb_raft",
+      "title": "Raft Consensus Algorithm",
+      "url": "https://raft.github.io/",
+      "note": "共识、选主与日志复制。"
+    },
+    {
+      "id": "ddb_mongodb",
+      "title": "MongoDB Distributed Architecture",
+      "url": "https://www.mongodb.com/docs/manual/sharding/",
+      "note": "分片、复制集与路由。"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "ddb.intro",
+      "label": "概述与体系结构",
+      "kind": "module",
+      "course": "ddb",
+      "parent": "course.ddb",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.distributed_db",
+      "label": "分布式数据库 DDB",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.intro",
+      "origin": "refined",
+      "original_labels": [
+        "分布式数据库"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.site",
+      "label": "站点",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.intro",
+      "origin": "refined",
+      "original_labels": [
+        "站点"
+      ],
+      "aliases": [
+        "Site"
+      ],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.architecture",
+      "label": "分布式体系结构",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.intro",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.classification",
+      "label": "系统分类",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.intro",
+      "origin": "refined",
+      "original_labels": [
+        "分类"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.homogeneity",
+      "label": "同构与异构",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.intro",
+      "origin": "refined",
+      "original_labels": [
+        "同构型",
+        "异构型"
+      ],
+      "aliases": [
+        "Homogeneous",
+        "Heterogeneous"
+      ],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.autonomy",
+      "label": "站点自治",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.intro",
+      "origin": "retained",
+      "original_labels": [
+        "站点自治"
+      ],
+      "aliases": [
+        "Autonomy"
+      ],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.transparency",
+      "label": "分布透明性",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.intro",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Transparency"
+      ],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.functions",
+      "label": "功能结构",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.intro",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Functional Structure"
+      ],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.advantages",
+      "label": "优点",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.intro",
+      "origin": "retained",
+      "original_labels": [
+        "优点"
+      ],
+      "aliases": [
+        "优势"
+      ],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.challenges",
+      "label": "分布式挑战",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.intro",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.design",
+      "label": "分布式数据设计",
+      "kind": "module",
+      "course": "ddb",
+      "parent": "course.ddb",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.top_down",
+      "label": "自顶向下设计",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.design",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Top-down"
+      ],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.bottom_up",
+      "label": "自底向上设计",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.design",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Bottom-up"
+      ],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.fragmentation",
+      "label": "分布式数据分片",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.design",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.horizontal",
+      "label": "水平分片设计",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.design",
+      "origin": "refined",
+      "original_labels": [
+        "水平分片"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.vertical",
+      "label": "垂直分片设计",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.design",
+      "origin": "refined",
+      "original_labels": [
+        "垂直分片"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.mixed",
+      "label": "混合分片",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.design",
+      "origin": "refined",
+      "original_labels": [
+        "混合分片"
+      ],
+      "aliases": [
+        "Mixed"
+      ],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.derived",
+      "label": "导出分片",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.design",
+      "origin": "refined",
+      "original_labels": [
+        "导出分片"
+      ],
+      "aliases": [
+        "Derived"
+      ],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.replication",
+      "label": "数据复制",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.design",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Replication"
+      ],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.allocation",
+      "label": "片段分配",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.design",
+      "origin": "refined",
+      "original_labels": [
+        "片段的位置分配设计"
+      ],
+      "aliases": [
+        "Allocation"
+      ],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.fragmentation_rules",
+      "label": "分片规则",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.design",
+      "origin": "refined",
+      "original_labels": [
+        "不相交性"
+      ],
+      "aliases": [
+        "完备性",
+        "不相交性"
+      ],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.data_localization",
+      "label": "数据本地化",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.design",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Localization"
+      ],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.distribution_design",
+      "label": "分布设计",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.design",
+      "origin": "retained",
+      "original_labels": [
+        "分布设计"
+      ],
+      "aliases": [
+        "Distribution Design"
+      ],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.query_proc",
+      "label": "查询处理与优化",
+      "kind": "module",
+      "course": "ddb",
+      "parent": "course.ddb",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.query_processing",
+      "label": "分布式查询优化",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.query_proc",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.decomposition",
+      "label": "查询分解",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.query_proc",
+      "origin": "refined",
+      "original_labels": [
+        "查询分解"
+      ],
+      "aliases": [
+        "Decomposition"
+      ],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.localization",
+      "label": "查询本地化",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.query_proc",
+      "origin": "refined",
+      "original_labels": [
+        "查询本地化"
+      ],
+      "aliases": [
+        "Localization"
+      ],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.global_optimization",
+      "label": "全局优化",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.query_proc",
+      "origin": "refined",
+      "original_labels": [
+        "全局查询优化"
+      ],
+      "aliases": [
+        "Global Optimization"
+      ],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.local_optimization",
+      "label": "局部优化",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.query_proc",
+      "origin": "refined",
+      "original_labels": [
+        "局部优化"
+      ],
+      "aliases": [
+        "Local Optimization"
+      ],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.semi_join",
+      "label": "半连接",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.query_proc",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Semi-join"
+      ],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.semi_join_detail",
+      "label": "半连接优化步骤",
+      "kind": "detail",
+      "course": "ddb",
+      "parent": "ddb.semi_join",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "减少传输"
+      ],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.direct_join",
+      "label": "直接连接",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.query_proc",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Direct Join"
+      ],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.cost_model",
+      "label": "代价模型",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.query_proc",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Cost Model"
+      ],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.query_plan",
+      "label": "分布式查询计划",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.query_proc",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.distributed_execution",
+      "label": "分布式执行",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.query_proc",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Execution"
+      ],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.transactions",
+      "label": "分布式事务与两阶段提交",
+      "kind": "module",
+      "course": "ddb",
+      "parent": "course.ddb",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.transaction",
+      "label": "分布式事务机制",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.transactions",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.acid",
+      "label": "分布式事务 ACID",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.transactions",
+      "origin": "refined",
+      "original_labels": [
+        "原子性",
+        "一致性"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.global_transaction",
+      "label": "全局事务管理",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.transactions",
+      "origin": "refined",
+      "original_labels": [
+        "全局事务"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.local_transaction",
+      "label": "局部事务",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.transactions",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Local Transaction"
+      ],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.two_phase_commit",
+      "label": "分布式两阶段提交",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.transactions",
+      "origin": "refined",
+      "original_labels": [
+        "两阶段提交协议"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.two_phase_commit_detail",
+      "label": "2PC 表决与提交",
+      "kind": "detail",
+      "course": "ddb",
+      "parent": "ddb.two_phase_commit",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Prepare",
+        "Commit"
+      ],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.coordinator",
+      "label": "协调者",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.transactions",
+      "origin": "refined",
+      "original_labels": [
+        "协调者（总代理）"
+      ],
+      "aliases": [
+        "Coordinator"
+      ],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.participant",
+      "label": "参与者",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.transactions",
+      "origin": "refined",
+      "original_labels": [
+        "参与者（子代理）"
+      ],
+      "aliases": [
+        "Participant"
+      ],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.commit_protocol",
+      "label": "提交协议",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.transactions",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Commit Protocol"
+      ],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.abort",
+      "label": "事务回滚",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.transactions",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.distributed_transaction",
+      "label": "分布式事务管理",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.transactions",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Transaction Management"
+      ],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.concurrency",
+      "label": "并发控制与调度",
+      "kind": "module",
+      "course": "ddb",
+      "parent": "course.ddb",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.concurrency_control",
+      "label": "分布式并发控制",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.concurrency",
+      "origin": "refined",
+      "original_labels": [
+        "分布式并发控制"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.serializability",
+      "label": "分布式可串行化",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.concurrency",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.locking",
+      "label": "加锁",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.concurrency",
+      "origin": "refined",
+      "original_labels": [
+        "分布式加锁"
+      ],
+      "aliases": [
+        "Locking"
+      ],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.shared_exclusive",
+      "label": "共享锁与排它锁",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.concurrency",
+      "origin": "refined",
+      "original_labels": [
+        "共享锁（s锁）",
+        "排它锁（X锁）"
+      ],
+      "aliases": [
+        "S 锁",
+        "X 锁"
+      ],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.two_phase_locking",
+      "label": "分布式两阶段锁",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.concurrency",
+      "origin": "refined",
+      "original_labels": [
+        "两阶段锁协议"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.strict_2pl",
+      "label": "分布式严格两阶段锁",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.concurrency",
+      "origin": "refined",
+      "original_labels": [
+        "严格化的两阶段所锁议"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.distributed_locking",
+      "label": "分布式加锁",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.concurrency",
+      "origin": "retained",
+      "original_labels": [
+        "分布式加锁"
+      ],
+      "aliases": [
+        "Distributed Locking"
+      ],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.timestamp_ordering",
+      "label": "分布式时标排序",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.concurrency",
+      "origin": "refined",
+      "original_labels": [
+        "并发控制的时标技术"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.optimistic_control",
+      "label": "分布式乐观并发控制",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.concurrency",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.conflict",
+      "label": "冲突",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.concurrency",
+      "origin": "retained",
+      "original_labels": [
+        "冲突"
+      ],
+      "aliases": [
+        "Conflict"
+      ],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.schedule",
+      "label": "分布式调度",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.concurrency",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.deadlock_mgmt",
+      "label": "死锁与故障恢复",
+      "kind": "module",
+      "course": "ddb",
+      "parent": "course.ddb",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.deadlock",
+      "label": "分布式死锁",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.deadlock_mgmt",
+      "origin": "refined",
+      "original_labels": [
+        "死锁"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.wait_die",
+      "label": "Wait-Die",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.deadlock_mgmt",
+      "origin": "refined",
+      "original_labels": [
+        "wait-die"
+      ],
+      "aliases": [
+        "Wait-Die"
+      ],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.wound_die",
+      "label": "Wound-Die",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.deadlock_mgmt",
+      "origin": "refined",
+      "original_labels": [
+        "wound-die"
+      ],
+      "aliases": [
+        "Wound-Die"
+      ],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.deadlock_detection",
+      "label": "分布式死锁检测",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.deadlock_mgmt",
+      "origin": "refined",
+      "original_labels": [
+        "死锁的检测"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.wait_for_graph",
+      "label": "等待图",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.deadlock_mgmt",
+      "origin": "refined",
+      "original_labels": [
+        "等待图"
+      ],
+      "aliases": [
+        "Wait-for Graph"
+      ],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.deadlock_recovery",
+      "label": "死锁恢复",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.deadlock_mgmt",
+      "origin": "refined",
+      "original_labels": [
+        "死锁的恢复"
+      ],
+      "aliases": [
+        "Recovery"
+      ],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.failure_recovery",
+      "label": "故障恢复",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.deadlock_mgmt",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Failure Recovery"
+      ],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.log",
+      "label": "分布式日志",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.deadlock_mgmt",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.checkpoint",
+      "label": "分布式检查点",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.deadlock_mgmt",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.replica",
+      "label": "复制与一致性",
+      "kind": "module",
+      "course": "ddb",
+      "parent": "course.ddb",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ddb_cap",
+        "ddb_raft"
+      ]
+    },
+    {
+      "id": "ddb.replication_consistency",
+      "label": "复制一致性",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.replica",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Replication"
+      ],
+      "source_refs": [
+        "ddb_cap",
+        "ddb_raft"
+      ]
+    },
+    {
+      "id": "ddb.consistency",
+      "label": "分布式一致性",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.replica",
+      "origin": "refined",
+      "original_labels": [
+        "一致性"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "ddb_cap",
+        "ddb_raft"
+      ]
+    },
+    {
+      "id": "ddb.cap",
+      "label": "分布式 CAP",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.replica",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ddb_cap",
+        "ddb_raft"
+      ]
+    },
+    {
+      "id": "ddb.quorum",
+      "label": "Quorum",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.replica",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Quorum"
+      ],
+      "source_refs": [
+        "ddb_cap",
+        "ddb_raft"
+      ]
+    },
+    {
+      "id": "ddb.primary_backup",
+      "label": "主副本复制",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.replica",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Primary-Backup"
+      ],
+      "source_refs": [
+        "ddb_cap",
+        "ddb_raft"
+      ]
+    },
+    {
+      "id": "ddb.multi_master",
+      "label": "多主复制",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.replica",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Multi-Master"
+      ],
+      "source_refs": [
+        "ddb_cap",
+        "ddb_raft"
+      ]
+    },
+    {
+      "id": "ddb.eventual_consistency",
+      "label": "分布式最终一致性",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.replica",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ddb_cap",
+        "ddb_raft"
+      ]
+    },
+    {
+      "id": "ddb.consensus",
+      "label": "共识",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.replica",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Consensus"
+      ],
+      "source_refs": [
+        "ddb_cap",
+        "ddb_raft"
+      ]
+    },
+    {
+      "id": "ddb.raft",
+      "label": "分布式 Raft",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.replica",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ddb_cap",
+        "ddb_raft"
+      ]
+    },
+    {
+      "id": "ddb.schema",
+      "label": "分布式数据库设计",
+      "kind": "module",
+      "course": "ddb",
+      "parent": "course.ddb",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.schema_design",
+      "label": "模式设计",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.schema",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Schema Design"
+      ],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.global_schema",
+      "label": "全局模式",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.schema",
+      "origin": "refined",
+      "original_labels": [
+        "全局模式设计"
+      ],
+      "aliases": [
+        "Global Schema"
+      ],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.local_schema",
+      "label": "局部模式",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.schema",
+      "origin": "refined",
+      "original_labels": [
+        "局部逻辑设计"
+      ],
+      "aliases": [
+        "Local Schema"
+      ],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.fragmentation_transparency",
+      "label": "分片透明性",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.schema",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Fragmentation Transparency"
+      ],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.replication_transparency",
+      "label": "复制透明性",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.schema",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Replication Transparency"
+      ],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.allocation_transparency",
+      "label": "分配透明性",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.schema",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Allocation Transparency"
+      ],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.data_independence",
+      "label": "数据独立性",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.schema",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Data Independence"
+      ],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.physical_design",
+      "label": "物理设计",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.schema",
+      "origin": "retained",
+      "original_labels": [
+        "物理设计"
+      ],
+      "aliases": [
+        "Physical Design"
+      ],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.design_tradeoffs",
+      "label": "设计权衡",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.schema",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Tradeoffs"
+      ],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.catalog",
+      "label": "目录、安全与透明性",
+      "kind": "module",
+      "course": "ddb",
+      "parent": "course.ddb",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.directory",
+      "label": "分布式目录",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.catalog",
+      "origin": "refined",
+      "original_labels": [
+        "分布式目录管理"
+      ],
+      "aliases": [
+        "Directory"
+      ],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.naming",
+      "label": "分布式命名",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.catalog",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.authentication",
+      "label": "分布式认证",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.catalog",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.authorization",
+      "label": "分布式授权",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.catalog",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.access_control",
+      "label": "分布式访问控制",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.catalog",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.security",
+      "label": "安全",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.catalog",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Security"
+      ],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.transparency_management",
+      "label": "透明性管理",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.catalog",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Transparency"
+      ],
+      "source_refs": [
+        "ddb_ozsu"
+      ]
+    },
+    {
+      "id": "ddb.modern",
+      "label": "云原生分布式数据库",
+      "kind": "module",
+      "course": "ddb",
+      "parent": "course.ddb",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ddb_spanner",
+        "ddb_mongodb"
+      ]
+    },
+    {
+      "id": "ddb.newsql",
+      "label": "NewSQL",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.modern",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "NewSQL"
+      ],
+      "source_refs": [
+        "ddb_spanner",
+        "ddb_mongodb"
+      ]
+    },
+    {
+      "id": "ddb.htap",
+      "label": "HTAP",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.modern",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "HTAP"
+      ],
+      "source_refs": [
+        "ddb_spanner",
+        "ddb_mongodb"
+      ]
+    },
+    {
+      "id": "ddb.geo_distribution",
+      "label": "地理分布",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.modern",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Geo-distribution"
+      ],
+      "source_refs": [
+        "ddb_spanner",
+        "ddb_mongodb"
+      ]
+    },
+    {
+      "id": "ddb.sharding",
+      "label": "分片键与路由",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.modern",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Sharding"
+      ],
+      "source_refs": [
+        "ddb_spanner",
+        "ddb_mongodb"
+      ]
+    },
+    {
+      "id": "ddb.distributed_sql",
+      "label": "分布式 SQL",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.modern",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Distributed SQL"
+      ],
+      "source_refs": [
+        "ddb_spanner",
+        "ddb_mongodb"
+      ]
+    },
+    {
+      "id": "ddb.cloud_db",
+      "label": "云原生数据库",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.modern",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ddb_spanner",
+        "ddb_mongodb"
+      ]
+    },
+    {
+      "id": "ddb.serverless_db",
+      "label": "Serverless 数据库",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.modern",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ddb_spanner",
+        "ddb_mongodb"
+      ]
+    },
+    {
+      "id": "ddb.polystore",
+      "label": "多模数据库",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.modern",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Polystore"
+      ],
+      "source_refs": [
+        "ddb_spanner",
+        "ddb_mongodb"
+      ]
+    },
+    {
+      "id": "ddb.benchmarking",
+      "label": "基准测试",
+      "kind": "concept",
+      "course": "ddb",
+      "parent": "ddb.modern",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "TPC-C",
+        "YCSB"
+      ],
+      "source_refs": [
+        "ddb_spanner",
+        "ddb_mongodb"
+      ]
+    }
+  ],
+  "summary": {
+    "modules": 10,
+    "knowledge_points": 98,
+    "details": 2,
+    "from_svg": 41,
+    "added": 57,
+    "per_module": [
+      {
+        "module": "ddb.intro",
+        "label": "概述与体系结构",
+        "points": 10
+      },
+      {
+        "module": "ddb.design",
+        "label": "分布式数据设计",
+        "points": 12
+      },
+      {
+        "module": "ddb.query_proc",
+        "label": "查询处理与优化",
+        "points": 11
+      },
+      {
+        "module": "ddb.transactions",
+        "label": "分布式事务与两阶段提交",
+        "points": 11
+      },
+      {
+        "module": "ddb.concurrency",
+        "label": "并发控制与调度",
+        "points": 11
+      },
+      {
+        "module": "ddb.deadlock_mgmt",
+        "label": "死锁与故障恢复",
+        "points": 9
+      },
+      {
+        "module": "ddb.replica",
+        "label": "复制与一致性",
+        "points": 9
+      },
+      {
+        "module": "ddb.schema",
+        "label": "分布式数据库设计",
+        "points": 9
+      },
+      {
+        "module": "ddb.catalog",
+        "label": "目录、安全与透明性",
+        "points": 7
+      },
+      {
+        "module": "ddb.modern",
+        "label": "云原生分布式数据库",
+        "points": 9
+      }
+    ],
+    "errors": []
+  }
+}

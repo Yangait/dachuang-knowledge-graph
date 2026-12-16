@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="4004" viewBox="0 0 1560 4004" role="img"><title>计算机组成原理知识层级与跨课程关系摘选</title><rect width="100%" height="100%" fill="#fff"/><g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif"><text x="48" y="63" font-size="32" fill="#197c69" font-weight="700">计算机组成原理 · 知识层级</text>
+<text x="48" y="104" font-size="17" fill="#24364b" font-weight="400">模块 → 知识点；底部列出部分跨课连接。完整关系与适用条件见阅读入口。</text>
+<rect x="36" y="145" width="1488" height="175" rx="9" fill="#f3f6fa"/>
+<text x="55" y="180" font-size="21" fill="#197c69" font-weight="700">系统层次与软硬件接口</text>
+<text x="60" y="217" font-size="18" fill="#24364b" font-weight="400">• 存储程序原理</text>
+<text x="550" y="217" font-size="18" fill="#24364b" font-weight="400">• 指令集体系结构（ISA）</text>
+<text x="1040" y="217" font-size="18" fill="#24364b" font-weight="400">• 微体系结构</text>
+<text x="60" y="254" font-size="18" fill="#24364b" font-weight="400">• 机器指令</text>
+<text x="550" y="254" font-size="18" fill="#24364b" font-weight="400">• 指令与数据的角色</text>
+<text x="1040" y="254" font-size="18" fill="#24364b" font-weight="400">• 中央处理器（CPU）</text>
+<text x="60" y="291" font-size="18" fill="#24364b" font-weight="400">• 应用二进制接口（ABI）</text>
+<text x="550" y="291" font-size="18" fill="#24364b" font-weight="400">• 机器字长</text>
+<text x="1040" y="291" font-size="18" fill="#24364b" font-weight="400">• 机器层对象布局</text>
+<rect x="36" y="338" width="1488" height="212" rx="9" fill="#f3f6fa"/>
+<text x="55" y="373" font-size="21" fill="#197c69" font-weight="700">数值与编码表示</text>
+<text x="60" y="410" font-size="18" fill="#24364b" font-weight="400">• 无符号数</text>
+<text x="550" y="410" font-size="18" fill="#24364b" font-weight="400">• 有符号数</text>
+<text x="1040" y="410" font-size="18" fill="#24364b" font-weight="400">• 原码</text>
+<text x="60" y="447" font-size="18" fill="#24364b" font-weight="400">• 反码</text>
+<text x="550" y="447" font-size="18" fill="#24364b" font-weight="400">• 补码</text>
+<text x="1040" y="447" font-size="18" fill="#24364b" font-weight="400">• 定点表示</text>
+<text x="60" y="484" font-size="18" fill="#24364b" font-weight="400">• 浮点表示</text>
+<text x="550" y="484" font-size="18" fill="#24364b" font-weight="400">• IEEE 754 浮点格式</text>
+<text x="1040" y="484" font-size="18" fill="#24364b" font-weight="400">• 字节与按字节编址</text>
+<text x="60" y="521" font-size="18" fill="#24364b" font-weight="400">• 大端与小端</text>
+<text x="550" y="521" font-size="18" fill="#24364b" font-weight="400">• 字符编码</text>
+<rect x="36" y="568" width="1488" height="212" rx="9" fill="#f3f6fa"/>
+<text x="55" y="603" font-size="21" fill="#197c69" font-weight="700">运算器与算术实现</text>
+<text x="60" y="640" font-size="18" fill="#24364b" font-weight="400">• 算术逻辑单元（ALU）</text>
+<text x="550" y="640" font-size="18" fill="#24364b" font-weight="400">• 加法器</text>
+<text x="1040" y="640" font-size="18" fill="#24364b" font-weight="400">• 进位</text>
+<text x="60" y="677" font-size="18" fill="#24364b" font-weight="400">• 有符号溢出检测</text>
+<text x="550" y="677" font-size="18" fill="#24364b" font-weight="400">• 逻辑移位</text>
+<text x="1040" y="677" font-size="18" fill="#24364b" font-weight="400">• 算术移位</text>
+<text x="60" y="714" font-size="18" fill="#24364b" font-weight="400">• 符号扩展</text>
+<text x="550" y="714" font-size="18" fill="#24364b" font-weight="400">• 零扩展</text>
+<text x="1040" y="714" font-size="18" fill="#24364b" font-weight="400">• 乘除法数据通路</text>
+<text x="60" y="751" font-size="18" fill="#24364b" font-weight="400">• 浮点舍入</text>
+<rect x="36" y="798" width="1488" height="212" rx="9" fill="#f3f6fa"/>
+<text x="55" y="833" font-size="21" fill="#197c69" font-weight="700">指令格式与寻址</text>
+<text x="60" y="870" font-size="18" fill="#24364b" font-weight="400">• 操作码</text>
+<text x="550" y="870" font-size="18" fill="#24364b" font-weight="400">• 操作数字段</text>
+<text x="1040" y="870" font-size="18" fill="#24364b" font-weight="400">• 立即数</text>
+<text x="60" y="907" font-size="18" fill="#24364b" font-weight="400">• 有效地址</text>
+<text x="550" y="907" font-size="18" fill="#24364b" font-weight="400">• 寻址方式</text>
+<text x="1040" y="907" font-size="18" fill="#24364b" font-weight="400">• 装入与存储指令</text>
+<text x="60" y="944" font-size="18" fill="#24364b" font-weight="400">• 条件分支指令</text>
+<text x="550" y="944" font-size="18" fill="#24364b" font-weight="400">• 跳转、链接与返回</text>
+<text x="1040" y="944" font-size="18" fill="#24364b" font-weight="400">• 特权指令</text>
+<text x="60" y="981" font-size="18" fill="#24364b" font-weight="400">• 原子读改写指令</text>
+<rect x="36" y="1028" width="1488" height="212" rx="9" fill="#f3f6fa"/>
+<text x="55" y="1063" font-size="21" fill="#197c69" font-weight="700">处理器数据通路与控制</text>
+<text x="60" y="1100" font-size="18" fill="#24364b" font-weight="400">• 数据通路</text>
+<text x="550" y="1100" font-size="18" fill="#24364b" font-weight="400">• 控制单元</text>
+<text x="1040" y="1100" font-size="18" fill="#24364b" font-weight="400">• 寄存器堆</text>
+<text x="60" y="1137" font-size="18" fill="#24364b" font-weight="400">• 程序计数器（PC）</text>
+<text x="550" y="1137" font-size="18" fill="#24364b" font-weight="400">• 指令寄存器（IR）</text>
+<text x="1040" y="1137" font-size="18" fill="#24364b" font-weight="400">• 取指、译码、执行与写回</text>
+<text x="60" y="1174" font-size="18" fill="#24364b" font-weight="400">• 硬布线控制</text>
+<text x="550" y="1174" font-size="18" fill="#24364b" font-weight="400">• 微程序控制</text>
+<text x="1040" y="1174" font-size="18" fill="#24364b" font-weight="400">• 时钟周期与频率</text>
+<text x="60" y="1211" font-size="18" fill="#24364b" font-weight="400">• 调用栈与栈帧</text>
+<text x="550" y="1211" font-size="18" fill="#24364b" font-weight="400">• 返回地址</text>
+<text x="1040" y="1211" font-size="18" fill="#24364b" font-weight="400">• 指令译码</text>
+<rect x="36" y="1258" width="1488" height="212" rx="9" fill="#f3f6fa"/>
+<text x="55" y="1293" font-size="21" fill="#197c69" font-weight="700">流水线与性能</text>
+<text x="60" y="1330" font-size="18" fill="#24364b" font-weight="400">• 指令流水线</text>
+<text x="550" y="1330" font-size="18" fill="#24364b" font-weight="400">• 流水段寄存器</text>
+<text x="1040" y="1330" font-size="18" fill="#24364b" font-weight="400">• 结构冒险</text>
+<text x="60" y="1367" font-size="18" fill="#24364b" font-weight="400">• 数据冒险</text>
+<text x="550" y="1367" font-size="18" fill="#24364b" font-weight="400">• 控制冒险</text>
+<text x="1040" y="1367" font-size="18" fill="#24364b" font-weight="400">• 数据旁路</text>
+<text x="60" y="1404" font-size="18" fill="#24364b" font-weight="400">• 流水线停顿</text>
+<text x="550" y="1404" font-size="18" fill="#24364b" font-weight="400">• 分支预测</text>
+<text x="1040" y="1404" font-size="18" fill="#24364b" font-weight="400">• 平均 CPI</text>
+<text x="60" y="1441" font-size="18" fill="#24364b" font-weight="400">• 动态指令数</text>
+<text x="550" y="1441" font-size="18" fill="#24364b" font-weight="400">• CPU 执行时间</text>
+<text x="1040" y="1441" font-size="18" fill="#24364b" font-weight="400">• 吞吐量与延迟</text>
+<rect x="36" y="1488" width="1488" height="175" rx="9" fill="#f3f6fa"/>
+<text x="55" y="1523" font-size="21" fill="#197c69" font-weight="700">主存与存储器件</text>
+<text x="60" y="1560" font-size="18" fill="#24364b" font-weight="400">• 主存储器</text>
+<text x="550" y="1560" font-size="18" fill="#24364b" font-weight="400">• SRAM</text>
+<text x="1040" y="1560" font-size="18" fill="#24364b" font-weight="400">• DRAM</text>
+<text x="60" y="1597" font-size="18" fill="#24364b" font-weight="400">• DRAM 刷新</text>
+<text x="550" y="1597" font-size="18" fill="#24364b" font-weight="400">• ROM</text>
+<text x="1040" y="1597" font-size="18" fill="#24364b" font-weight="400">• 闪存</text>
+<text x="60" y="1634" font-size="18" fill="#24364b" font-weight="400">• 字扩展与位扩展</text>
+<text x="550" y="1634" font-size="18" fill="#24364b" font-weight="400">• 多体交叉存储</text>
+<rect x="36" y="1681" width="1488" height="212" rx="9" fill="#f3f6fa"/>
+<text x="55" y="1716" font-size="21" fill="#197c69" font-weight="700">缓存与存储层次</text>
+<text x="60" y="1753" font-size="18" fill="#24364b" font-weight="400">• 高速缓冲存储器</text>
+<text x="550" y="1753" font-size="18" fill="#24364b" font-weight="400">• 缓存行</text>
+<text x="1040" y="1753" font-size="18" fill="#24364b" font-weight="400">• 空间局部性</text>
+<text x="60" y="1790" font-size="18" fill="#24364b" font-weight="400">• 时间局部性</text>
+<text x="550" y="1790" font-size="18" fill="#24364b" font-weight="400">• 直接映射</text>
+<text x="1040" y="1790" font-size="18" fill="#24364b" font-weight="400">• 组相联映射</text>
+<text x="60" y="1827" font-size="18" fill="#24364b" font-weight="400">• 全相联映射</text>
+<text x="550" y="1827" font-size="18" fill="#24364b" font-weight="400">• 缓存替换策略</text>
+<text x="1040" y="1827" font-size="18" fill="#24364b" font-weight="400">• 缓存写策略</text>
+<text x="60" y="1864" font-size="18" fill="#24364b" font-weight="400">• 命中、缺失与访存时间</text>
+<rect x="36" y="1911" width="1488" height="175" rx="9" fill="#f3f6fa"/>
+<text x="55" y="1946" font-size="21" fill="#197c69" font-weight="700">地址转换与保护机制</text>
+<text x="60" y="1983" font-size="18" fill="#24364b" font-weight="400">• 虚拟地址</text>
+<text x="550" y="1983" font-size="18" fill="#24364b" font-weight="400">• 物理地址</text>
+<text x="1040" y="1983" font-size="18" fill="#24364b" font-weight="400">• 内存管理单元（MMU）</text>
+<text x="60" y="2020" font-size="18" fill="#24364b" font-weight="400">• 地址转换缓存（TLB）</text>
+<text x="550" y="2020" font-size="18" fill="#24364b" font-weight="400">• 页表遍历</text>
+<text x="1040" y="2020" font-size="18" fill="#24364b" font-weight="400">• 读写执行权限检查</text>
+<text x="60" y="2057" font-size="18" fill="#24364b" font-weight="400">• 异常、陷入与特权切换</text>
+<text x="550" y="2057" font-size="18" fill="#24364b" font-weight="400">• 外部中断</text>
+<text x="1040" y="2057" font-size="18" fill="#24364b" font-weight="400">• 硬件特权级</text>
+<rect x="36" y="2104" width="1488" height="212" rx="9" fill="#f3f6fa"/>
+<text x="55" y="2139" font-size="21" fill="#197c69" font-weight="700">总线、I/O 与外存</text>
+<text x="60" y="2176" font-size="18" fill="#24364b" font-weight="400">• 总线与互连</text>
+<text x="550" y="2176" font-size="18" fill="#24364b" font-weight="400">• 总线仲裁</text>
+<text x="1040" y="2176" font-size="18" fill="#24364b" font-weight="400">• 同步与异步握手</text>
+<text x="60" y="2213" font-size="18" fill="#24364b" font-weight="400">• I/O 控制器与接口</text>
+<text x="550" y="2213" font-size="18" fill="#24364b" font-weight="400">• 存储器映射 I/O</text>
+<text x="1040" y="2213" font-size="18" fill="#24364b" font-weight="400">• 程序查询 I/O</text>
+<text x="60" y="2250" font-size="18" fill="#24364b" font-weight="400">• 中断驱动 I/O</text>
+<text x="550" y="2250" font-size="18" fill="#24364b" font-weight="400">• 直接存储器访问（DMA）</text>
+<text x="1040" y="2250" font-size="18" fill="#24364b" font-weight="400">• 固态硬盘（SSD）</text>
+<text x="60" y="2287" font-size="18" fill="#24364b" font-weight="400">• 磁盘存储器</text>
+<text x="48" y="2372" font-size="25" fill="#197c69" font-weight="700">跨课程关系摘选</text>
+<text x="48" y="2409" font-size="17" fill="#24364b" font-weight="400">该课程共有 56 条跨课程关系；以下按目标课程分散选取，全部可在阅读入口筛选。</text>
+<text x="52" y="2449" font-size="18" fill="#24364b" font-weight="400">计算机组成原理 / 应用二进制接口（ABI）</text>
+<text x="80" y="2478" font-size="18" fill="#197c69" font-weight="400">→ 确定具体目标平台的类型大小与对齐 → C语言 / 类型范围与实现定义大小</text>
+<text x="80" y="2507" font-size="15" fill="#586575" font-weight="400">满足C标准要求的实现中；不能将某ABI的位宽当作C统一规定</text>
+<text x="52" y="2544" font-size="18" fill="#24364b" font-weight="400">编译原理 / 可执行文件</text>
+<text x="80" y="2573" font-size="18" fill="#197c69" font-weight="400">→ 本机可执行文件的代码区可包含目标机器指令 → 计算机组成原理 / 机器指令</text>
+<text x="80" y="2602" font-size="15" fill="#586575" font-weight="400">文件还含头部、数据、映射与链接信息，不能把整个文件等同于指令流</text>
+<text x="52" y="2639" font-size="18" fill="#24364b" font-weight="400">操作系统 / 程序装载</text>
+<text x="80" y="2668" font-size="18" fill="#197c69" font-weight="400">→ 建立代码与数据所需的虚拟地址映射 → 计算机组成原理 / 虚拟地址</text>
+<text x="80" y="2697" font-size="15" fill="#586575" font-weight="400">采用虚拟内存的本机系统；实际页可按需调入</text>
+<text x="52" y="2734" font-size="18" fill="#24364b" font-weight="400">数字电子技术 / 地址译码器</text>
+<text x="80" y="2763" font-size="18" fill="#197c69" font-weight="400">→ 可用于字扩展时的片选逻辑 → 计算机组成原理 / 字扩展与位扩展</text>
+<text x="80" y="2792" font-size="15" fill="#586575" font-weight="400">位扩展通常并联数据位；字扩展需要选择目标存储组</text>
+<text x="52" y="2829" font-size="18" fill="#24364b" font-weight="400">计算机组成原理 / 应用二进制接口（ABI）</text>
+<text x="80" y="2858" font-size="18" fill="#197c69" font-weight="400">→ 约定编译后调用的参数、返回值及保存责任 → C语言 / 函数调用</text>
+<text x="80" y="2887" font-size="15" fill="#586575" font-weight="400">面向该ABI生成并需要互操作的机器代码；优化可消除部分调用</text>
+<text x="52" y="2924" font-size="18" fill="#24364b" font-weight="400">编译原理 / 调用约定</text>
+<text x="80" y="2953" font-size="18" fill="#197c69" font-weight="400">→ 规定返回地址的保存和恢复约定 → 计算机组成原理 / 返回地址</text>
+<text x="80" y="2982" font-size="15" fill="#586575" font-weight="400">具体规则取决于目标 ABI；可能使用链接寄存器与栈</text>
+<text x="52" y="3019" font-size="18" fill="#24364b" font-weight="400">操作系统 / 页访问权限位</text>
+<text x="80" y="3048" font-size="18" fill="#197c69" font-weight="400">→ 向硬件检查提供页级权限配置 → 计算机组成原理 / 读写执行权限检查</text>
+<text x="80" y="3077" font-size="15" fill="#586575" font-weight="400">详见关系来源</text>
+<text x="52" y="3114" font-size="18" fill="#24364b" font-weight="400">数字电子技术 / 存储字长</text>
+<text x="80" y="3143" font-size="18" fill="#197c69" font-weight="400">→ 是位扩展要达到的存储宽度目标 → 计算机组成原理 / 字扩展与位扩展</text>
+<text x="80" y="3172" font-size="15" fill="#586575" font-weight="400">详见关系来源</text>
+<text x="52" y="3209" font-size="18" fill="#24364b" font-weight="400">C语言 / 函数调用</text>
+<text x="80" y="3238" font-size="18" fill="#197c69" font-weight="400">→ 可经带返回位置保存的控制转移实现 → 计算机组成原理 / 跳转、链接与返回</text>
+<text x="80" y="3267" font-size="15" fill="#586575" font-weight="400">普通编译调用示例；内联、尾调用等可能产生不同代码</text>
+<text x="52" y="3304" font-size="18" fill="#24364b" font-weight="400">计算机组成原理 / 指令集体系结构（ISA）</text>
+<text x="80" y="3333" font-size="18" fill="#197c69" font-weight="400">→ 限定代码生成器可选择的目标机器操作 → 编译原理 / 指令选择</text>
+<text x="80" y="3362" font-size="15" fill="#586575" font-weight="400">具体机器及扩展集确定后适用</text>
+<text x="52" y="3399" font-size="18" fill="#24364b" font-weight="400">计算机组成原理 / 页表遍历</text>
+<text x="80" y="3428" font-size="18" fill="#197c69" font-weight="400">→ 遍历分级页表以查找地址映射 → 操作系统 / 页表</text>
+<text x="80" y="3457" font-size="15" fill="#586575" font-weight="400">采用硬件页表遍历的分页架构</text>
+<text x="52" y="3494" font-size="18" fill="#24364b" font-weight="400">数字电子技术 / 存储深度</text>
+<text x="80" y="3523" font-size="18" fill="#197c69" font-weight="400">→ 是字扩展要达到的可寻址单元数量 → 计算机组成原理 / 字扩展与位扩展</text>
+<text x="80" y="3552" font-size="15" fill="#586575" font-weight="400">详见关系来源</text>
+<text x="52" y="3589" font-size="18" fill="#24364b" font-weight="400">计算机组成原理 / 调用栈与栈帧</text>
+<text x="80" y="3618" font-size="18" fill="#197c69" font-weight="400">→ 可为各层递归调用保存独立的调用现场 → C语言 / 递归调用</text>
+<text x="80" y="3647" font-size="15" fill="#586575" font-weight="400">常见本机 ABI；尾调用、内联等可能消除或复用物理栈帧</text>
+<text x="52" y="3684" font-size="18" fill="#24364b" font-weight="400">计算机组成原理 / 应用二进制接口（ABI）</text>
+<text x="80" y="3713" font-size="18" fill="#197c69" font-weight="400">→ 约束函数边界的数据布局与寄存器使用 → 编译原理 / 调用约定</text>
+<text x="80" y="3742" font-size="15" fill="#586575" font-weight="400">链接互操作需要遵守同一目标ABI</text>
+<text x="52" y="3779" font-size="18" fill="#24364b" font-weight="400">计算机组成原理 / 地址转换缓存（TLB）</text>
+<text x="80" y="3808" font-size="18" fill="#197c69" font-weight="400">→ TLB 未命中不必导致缺页异常 → 操作系统 / 缺页异常</text>
+<text x="80" y="3837" font-size="15" fill="#586575" font-weight="400">可通过有效页表补充转换；访问权限失败等也可能触发页异常</text>
+<text x="52" y="3874" font-size="18" fill="#24364b" font-weight="400">数字电子技术 / 与门</text>
+<text x="80" y="3903" font-size="18" fill="#197c69" font-weight="400">→ 可实现 ALU 中逐位与逻辑 → 计算机组成原理 / 算术逻辑单元（ALU）</text>
+<text x="80" y="3932" font-size="15" fill="#586575" font-weight="400">实际 ALU 还包含其他逻辑、算术与选择电路</text></g></svg>

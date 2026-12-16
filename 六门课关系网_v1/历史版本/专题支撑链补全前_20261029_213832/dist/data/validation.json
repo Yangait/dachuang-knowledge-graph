@@ -1,0 +1,125 @@
+{
+  "passed": true,
+  "errors": [],
+  "warnings": [
+    {
+      "id": "de.schmitt",
+      "label": "施密特触发器",
+      "note": "当前只有层级归属，尚无独立语义边；不为增加数量强行连线"
+    }
+  ],
+  "stats": {
+    "courses": 6,
+    "modules": 58,
+    "knowledge_points": 582,
+    "semantic_relations": 604,
+    "cross_course_relations": 107,
+    "hierarchy_links": 640,
+    "sources": 62,
+    "changes": 47,
+    "hierarchy_only_points": 1,
+    "course_pairs": [
+      {
+        "courses": [
+          "c",
+          "co"
+        ],
+        "count": 15
+      },
+      {
+        "courses": [
+          "cp",
+          "os"
+        ],
+        "count": 3
+      },
+      {
+        "courses": [
+          "co",
+          "cp"
+        ],
+        "count": 7
+      },
+      {
+        "courses": [
+          "co",
+          "os"
+        ],
+        "count": 18
+      },
+      {
+        "courses": [
+          "co",
+          "de"
+        ],
+        "count": 16
+      },
+      {
+        "courses": [
+          "c",
+          "cp"
+        ],
+        "count": 15
+      },
+      {
+        "courses": [
+          "c",
+          "de"
+        ],
+        "count": 4
+      },
+      {
+        "courses": [
+          "de",
+          "dm"
+        ],
+        "count": 7
+      },
+      {
+        "courses": [
+          "cp",
+          "dm"
+        ],
+        "count": 10
+      },
+      {
+        "courses": [
+          "dm",
+          "os"
+        ],
+        "count": 3
+      },
+      {
+        "courses": [
+          "c",
+          "dm"
+        ],
+        "count": 2
+      },
+      {
+        "courses": [
+          "c",
+          "os"
+        ],
+        "count": 6
+      },
+      {
+        "courses": [
+          "de",
+          "os"
+        ],
+        "count": 1
+      }
+    ]
+  },
+  "checks": [
+    "唯一节点ID",
+    "父节点存在且课程一致",
+    "层级无循环",
+    "关系端点存在",
+    "无语义自环",
+    "关系类型与标签",
+    "节点与关系来源引用",
+    "范围仅六门课"
+  ]
+}

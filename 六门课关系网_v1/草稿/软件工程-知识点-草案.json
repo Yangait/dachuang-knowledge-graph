@@ -1,0 +1,1846 @@
+{
+  "note": "软件工程课程知识点草案：只含课程、模块与知识点节点，不含关系；确认后再合并进 data/knowledge-graph.json。",
+  "course": {
+    "id": "se",
+    "label": "软件工程",
+    "domain": "software",
+    "color_dark": "#e6c86e",
+    "color_light": "#8a6a1d"
+  },
+  "sources": [
+    {
+      "id": "se_sommerville",
+      "title": "Sommerville《Software Engineering》（10th ed.）",
+      "url": "https://www.software-engin.com/",
+      "note": "软件过程、需求、设计、测试、质量、项目管理与维护的主要结构依据。"
+    },
+    {
+      "id": "se_swebok",
+      "title": "SWEBOK v4：Software Engineering Body of Knowledge",
+      "url": "https://www.computer.org/education/bodies-of-knowledge/software-engineering",
+      "note": "软件工程知识域划分、质量与工程管理的权威参考。"
+    },
+    {
+      "id": "se_istqb",
+      "title": "ISTQB Certified Tester Foundation Level Syllabus",
+      "url": "https://www.istqb.org/",
+      "note": "测试级别、黑盒/白盒技术、覆盖率与测试过程的术语依据。"
+    },
+    {
+      "id": "se_uml",
+      "title": "OMG Unified Modeling Language Specification",
+      "url": "https://www.omg.org/spec/UML/",
+      "note": "UML 图、类/用例/时序/状态模型的规范来源。"
+    },
+    {
+      "id": "se_cd",
+      "title": "Continuous Delivery（Humble、Farley）",
+      "url": "https://continuousdelivery.com/",
+      "note": "持续集成、持续交付、部署流水线与发布实践的参考。"
+    },
+    {
+      "id": "se_agile",
+      "title": "Manifesto for Agile Software Development",
+      "url": "https://agilemanifesto.org/",
+      "note": "敏捷价值观与迭代开发的原典；不把敏捷当成单一流程模板。"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "se.intro",
+      "label": "软件工程与软件过程",
+      "kind": "module",
+      "course": "se",
+      "parent": "course.se",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "se_sommerville",
+        "se_agile",
+        "se_swebok"
+      ]
+    },
+    {
+      "id": "se.software_engineering",
+      "label": "软件工程",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.intro",
+      "origin": "retained",
+      "original_labels": [
+        "软件工程"
+      ],
+      "aliases": [
+        "SE"
+      ],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.software_crisis",
+      "label": "软件危机",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.intro",
+      "origin": "retained",
+      "original_labels": [
+        "软件危机"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.lifecycle",
+      "label": "软件生命周期",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.intro",
+      "origin": "refined",
+      "original_labels": [
+        "软件生命周期模型"
+      ],
+      "aliases": [
+        "SDLC"
+      ],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.waterfall",
+      "label": "瀑布模型",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.intro",
+      "origin": "retained",
+      "original_labels": [
+        "瀑布模型"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.incremental",
+      "label": "增量模型",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.intro",
+      "origin": "retained",
+      "original_labels": [
+        "增量模型"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.evolutionary",
+      "label": "演化模型",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.intro",
+      "origin": "retained",
+      "original_labels": [
+        "演化模型"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.spiral",
+      "label": "螺旋模型",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.intro",
+      "origin": "retained",
+      "original_labels": [
+        "螺旋模型"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.fountain",
+      "label": "喷泉模型",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.intro",
+      "origin": "retained",
+      "original_labels": [
+        "喷泉模型"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.rup",
+      "label": "统一过程 RUP",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.intro",
+      "origin": "refined",
+      "original_labels": [
+        "RUP（统一软件开发过程）"
+      ],
+      "aliases": [
+        "RUP"
+      ],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.agile",
+      "label": "敏捷开发",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.intro",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Agile"
+      ],
+      "source_refs": [
+        "se_agile"
+      ]
+    },
+    {
+      "id": "se.requirements",
+      "label": "需求工程",
+      "kind": "module",
+      "course": "se",
+      "parent": "course.se",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "se_sommerville",
+        "se_swebok"
+      ]
+    },
+    {
+      "id": "se.requirements_overview",
+      "label": "需求",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.requirements",
+      "origin": "refined",
+      "original_labels": [
+        "需求的定义",
+        "需求的性质"
+      ],
+      "aliases": [
+        "需求定义"
+      ],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.functional_req",
+      "label": "功能需求",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.requirements",
+      "origin": "retained",
+      "original_labels": [
+        "功能需求"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.nonfunctional_req",
+      "label": "非功能需求",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.requirements",
+      "origin": "refined",
+      "original_labels": [
+        "非功能需求",
+        "质量属性需求"
+      ],
+      "aliases": [
+        "质量属性需求"
+      ],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.external_interface_req",
+      "label": "外部接口需求",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.requirements",
+      "origin": "retained",
+      "original_labels": [
+        "外部接口需求"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.elicitation",
+      "label": "需求获取",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.requirements",
+      "origin": "retained",
+      "original_labels": [
+        "需求获取",
+        "需求发现技术"
+      ],
+      "aliases": [
+        "需求发现"
+      ],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.analysis",
+      "label": "需求分析",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.requirements",
+      "origin": "retained",
+      "original_labels": [
+        "需求分析"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.use_case",
+      "label": "用例",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.requirements",
+      "origin": "refined",
+      "original_labels": [
+        "用况",
+        "用例图"
+      ],
+      "aliases": [
+        "用况"
+      ],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.use_case_model",
+      "label": "用例建模",
+      "kind": "detail",
+      "course": "se",
+      "parent": "se.use_case",
+      "origin": "refined",
+      "original_labels": [
+        "捕获功能需求：用况模型"
+      ],
+      "aliases": [
+        "用况模型"
+      ],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.srs",
+      "label": "需求规约",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.requirements",
+      "origin": "refined",
+      "original_labels": [
+        "需求规约（SRS）"
+      ],
+      "aliases": [
+        "SRS"
+      ],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.validation",
+      "label": "需求验证",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.requirements",
+      "origin": "retained",
+      "original_labels": [
+        "需求验证"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.change_mgmt",
+      "label": "需求变更管理",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.requirements",
+      "origin": "refined",
+      "original_labels": [
+        "需求的变化性",
+        "配置和变更管理"
+      ],
+      "aliases": [
+        "变更控制"
+      ],
+      "source_refs": [
+        "se_swebok"
+      ]
+    },
+    {
+      "id": "se.structured_analysis",
+      "label": "结构化需求分析",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.requirements",
+      "origin": "retained",
+      "original_labels": [
+        "结构化需求分析"
+      ],
+      "aliases": [
+        "数据流图",
+        "数据字典"
+      ],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.design",
+      "label": "软件设计基础",
+      "kind": "module",
+      "course": "se",
+      "parent": "course.se",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "se_sommerville",
+        "se_swebok"
+      ]
+    },
+    {
+      "id": "se.design_overview",
+      "label": "软件设计",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.design",
+      "origin": "retained",
+      "original_labels": [
+        "软件设计"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.preliminary_design",
+      "label": "概要设计",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.design",
+      "origin": "refined",
+      "original_labels": [
+        "总体设计",
+        "概要设计规约"
+      ],
+      "aliases": [
+        "总体设计"
+      ],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.detailed_design",
+      "label": "详细设计",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.design",
+      "origin": "refined",
+      "original_labels": [
+        "详细设计",
+        "详细设计规约"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.modularity",
+      "label": "模块化",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.design",
+      "origin": "retained",
+      "original_labels": [
+        "模块化",
+        "模块"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.module_interface",
+      "label": "模块接口",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.design",
+      "origin": "retained",
+      "original_labels": [
+        "模块接口"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.coupling",
+      "label": "耦合",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.design",
+      "origin": "refined",
+      "original_labels": [
+        "模块耦合"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.cohesion",
+      "label": "内聚",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.design",
+      "origin": "refined",
+      "original_labels": [
+        "模块内聚"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.high_cohesion",
+      "label": "高内聚低耦合",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.design",
+      "origin": "refined",
+      "original_labels": [
+        "高内聚，低耦合"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.abstraction",
+      "label": "抽象与信息隐藏",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.design",
+      "origin": "refined",
+      "original_labels": [
+        "分而治之，抽象"
+      ],
+      "aliases": [
+        "信息隐藏"
+      ],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.module_structure",
+      "label": "模块结构图",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.design",
+      "origin": "refined",
+      "original_labels": [
+        "模块结构图",
+        "结构图"
+      ],
+      "aliases": [
+        "结构图"
+      ],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.structured_design",
+      "label": "结构化设计",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.design",
+      "origin": "refined",
+      "original_labels": [
+        "结构化设计",
+        "变换设计方式",
+        "事务设计方式"
+      ],
+      "aliases": [
+        "变换设计",
+        "事务设计"
+      ],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.oo",
+      "label": "面向对象与 UML",
+      "kind": "module",
+      "course": "se",
+      "parent": "course.se",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "se_uml",
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.oo_method",
+      "label": "面向对象方法",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.oo",
+      "origin": "retained",
+      "original_labels": [
+        "面向对象方法"
+      ],
+      "aliases": [
+        "OO"
+      ],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.class_object",
+      "label": "类与对象",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.oo",
+      "origin": "refined",
+      "original_labels": [
+        "类",
+        "对象"
+      ],
+      "aliases": [
+        "类",
+        "对象"
+      ],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.encapsulation",
+      "label": "封装",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.oo",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.inheritance",
+      "label": "继承",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.oo",
+      "origin": "refined",
+      "original_labels": [
+        "泛化/继承"
+      ],
+      "aliases": [
+        "泛化"
+      ],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.polymorphism",
+      "label": "多态",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.oo",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.analysis_class",
+      "label": "分析类",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.oo",
+      "origin": "retained",
+      "original_labels": [
+        "分析类",
+        "实体类",
+        "控制类",
+        "边界类"
+      ],
+      "aliases": [
+        "边界类",
+        "控制类",
+        "实体类"
+      ],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.uml",
+      "label": "UML",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.oo",
+      "origin": "retained",
+      "original_labels": [
+        "UML"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "se_uml"
+      ]
+    },
+    {
+      "id": "se.use_case_diagram",
+      "label": "用例图",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.oo",
+      "origin": "refined",
+      "original_labels": [
+        "用例图",
+        "用况图/用例图"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "se_uml"
+      ]
+    },
+    {
+      "id": "se.class_diagram",
+      "label": "类图",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.oo",
+      "origin": "retained",
+      "original_labels": [
+        "类图"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "se_uml"
+      ]
+    },
+    {
+      "id": "se.sequence_diagram",
+      "label": "时序图",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.oo",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "顺序图",
+        "交互图"
+      ],
+      "source_refs": [
+        "se_uml"
+      ]
+    },
+    {
+      "id": "se.state_diagram",
+      "label": "状态图",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.oo",
+      "origin": "refined",
+      "original_labels": [
+        "状态图",
+        "活动图"
+      ],
+      "aliases": [
+        "活动图"
+      ],
+      "source_refs": [
+        "se_uml"
+      ]
+    },
+    {
+      "id": "se.architecture",
+      "label": "软件体系结构与设计模式",
+      "kind": "module",
+      "course": "se",
+      "parent": "course.se",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "se_sommerville",
+        "se_swebok"
+      ]
+    },
+    {
+      "id": "se.architecture_overview",
+      "label": "软件体系结构",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.architecture",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "架构"
+      ],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.layered",
+      "label": "分层架构",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.architecture",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "三层架构"
+      ],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.cs_arch",
+      "label": "客户端-服务器架构",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.architecture",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "C/S"
+      ],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.design_pattern",
+      "label": "设计模式",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.architecture",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.creational",
+      "label": "创建型模式",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.architecture",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "工厂",
+        "单例"
+      ],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.structural",
+      "label": "结构型模式",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.architecture",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "适配器",
+        "装饰器"
+      ],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.behavioral",
+      "label": "行为型模式",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.architecture",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "观察者",
+        "策略"
+      ],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.component",
+      "label": "构件与接口",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.architecture",
+      "origin": "refined",
+      "original_labels": [
+        "构件图",
+        "接口"
+      ],
+      "aliases": [
+        "组件"
+      ],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.coding",
+      "label": "编码实现与代码质量",
+      "kind": "module",
+      "course": "se",
+      "parent": "course.se",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "se_sommerville",
+        "se_cd"
+      ]
+    },
+    {
+      "id": "se.coding_overview",
+      "label": "程序编码",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.coding",
+      "origin": "retained",
+      "original_labels": [
+        "程序编码"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.coding_standard",
+      "label": "编码规范",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.coding",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "命名",
+        "注释"
+      ],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.code_review",
+      "label": "代码评审",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.coding",
+      "origin": "refined",
+      "original_labels": [
+        "走查",
+        "会审"
+      ],
+      "aliases": [
+        "走查",
+        "会审"
+      ],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.refactoring",
+      "label": "重构",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.coding",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.version_control",
+      "label": "版本控制",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.coding",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "VCS"
+      ],
+      "source_refs": [
+        "se_cd"
+      ]
+    },
+    {
+      "id": "se.tech_debt",
+      "label": "技术债",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.coding",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "se_cd"
+      ]
+    },
+    {
+      "id": "se.static_analysis",
+      "label": "静态分析",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.coding",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "se_cd"
+      ]
+    },
+    {
+      "id": "se.code_complexity",
+      "label": "代码复杂度",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.coding",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "圈复杂度"
+      ],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.pair_programming",
+      "label": "结对编程",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.coding",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Pair Programming"
+      ],
+      "source_refs": [
+        "se_agile"
+      ]
+    },
+    {
+      "id": "se.testing",
+      "label": "软件测试与验证",
+      "kind": "module",
+      "course": "se",
+      "parent": "course.se",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "se_istqb",
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.testing_overview",
+      "label": "软件测试",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.testing",
+      "origin": "retained",
+      "original_labels": [
+        "软件测试"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "se_istqb"
+      ]
+    },
+    {
+      "id": "se.unit_test",
+      "label": "单元测试",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.testing",
+      "origin": "retained",
+      "original_labels": [
+        "单元测试"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "se_istqb"
+      ]
+    },
+    {
+      "id": "se.integration_test",
+      "label": "集成测试",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.testing",
+      "origin": "retained",
+      "original_labels": [
+        "集成测试"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "se_istqb"
+      ]
+    },
+    {
+      "id": "se.system_test",
+      "label": "系统测试",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.testing",
+      "origin": "retained",
+      "original_labels": [
+        "系统测试"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "se_istqb"
+      ]
+    },
+    {
+      "id": "se.acceptance_test",
+      "label": "验收测试",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.testing",
+      "origin": "refined",
+      "original_labels": [
+        "有效性测试"
+      ],
+      "aliases": [
+        "有效性测试"
+      ],
+      "source_refs": [
+        "se_istqb"
+      ]
+    },
+    {
+      "id": "se.black_box",
+      "label": "黑盒测试",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.testing",
+      "origin": "retained",
+      "original_labels": [
+        "黑盒测试"
+      ],
+      "aliases": [
+        "功能测试"
+      ],
+      "source_refs": [
+        "se_istqb"
+      ]
+    },
+    {
+      "id": "se.equivalence_partition",
+      "label": "等价类划分",
+      "kind": "detail",
+      "course": "se",
+      "parent": "se.black_box",
+      "origin": "refined",
+      "original_labels": [
+        "等价类",
+        "等价类法"
+      ],
+      "aliases": [
+        "等价类法"
+      ],
+      "source_refs": [
+        "se_istqb"
+      ]
+    },
+    {
+      "id": "se.boundary_value",
+      "label": "边界值分析",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.testing",
+      "origin": "refined",
+      "original_labels": [
+        "边值分析法"
+      ],
+      "aliases": [
+        "边值分析"
+      ],
+      "source_refs": [
+        "se_istqb"
+      ]
+    },
+    {
+      "id": "se.white_box",
+      "label": "白盒测试",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.testing",
+      "origin": "retained",
+      "original_labels": [
+        "白盒测试"
+      ],
+      "aliases": [
+        "结构测试"
+      ],
+      "source_refs": [
+        "se_istqb"
+      ]
+    },
+    {
+      "id": "se.coverage",
+      "label": "逻辑覆盖",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.testing",
+      "origin": "refined",
+      "original_labels": [
+        "语句覆盖",
+        "分支覆盖",
+        "路径覆盖",
+        "条件组合覆盖"
+      ],
+      "aliases": [
+        "语句覆盖",
+        "分支覆盖",
+        "路径覆盖"
+      ],
+      "source_refs": [
+        "se_istqb"
+      ]
+    },
+    {
+      "id": "se.test_case",
+      "label": "测试用例设计",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.testing",
+      "origin": "refined",
+      "original_labels": [
+        "用例设计"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "se_istqb"
+      ]
+    },
+    {
+      "id": "se.regression_test",
+      "label": "回归测试",
+      "kind": "detail",
+      "course": "se",
+      "parent": "se.testing_overview",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "se_istqb"
+      ]
+    },
+    {
+      "id": "se.tdd",
+      "label": "测试驱动开发",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.testing",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "TDD"
+      ],
+      "source_refs": [
+        "se_agile"
+      ]
+    },
+    {
+      "id": "se.quality",
+      "label": "软件质量与度量",
+      "kind": "module",
+      "course": "se",
+      "parent": "course.se",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "se_swebok",
+        "se_istqb"
+      ]
+    },
+    {
+      "id": "se.quality_overview",
+      "label": "软件质量",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.quality",
+      "origin": "refined",
+      "original_labels": [
+        "质量"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "se_swebok"
+      ]
+    },
+    {
+      "id": "se.quality_model",
+      "label": "质量模型",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.quality",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "ISO 25010"
+      ],
+      "source_refs": [
+        "se_swebok"
+      ]
+    },
+    {
+      "id": "se.measurement",
+      "label": "软件度量",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.quality",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "度量"
+      ],
+      "source_refs": [
+        "se_swebok"
+      ]
+    },
+    {
+      "id": "se.reliability",
+      "label": "可靠性",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.quality",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "se_swebok"
+      ]
+    },
+    {
+      "id": "se.defect_mgmt",
+      "label": "缺陷管理",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.quality",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "缺陷跟踪"
+      ],
+      "source_refs": [
+        "se_swebok"
+      ]
+    },
+    {
+      "id": "se.complexity_metric",
+      "label": "复杂度度量",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.quality",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "se_swebok"
+      ]
+    },
+    {
+      "id": "se.coverage_metric",
+      "label": "测试覆盖率",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.quality",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "覆盖率"
+      ],
+      "source_refs": [
+        "se_istqb"
+      ]
+    },
+    {
+      "id": "se.sqa",
+      "label": "质量保证",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.quality",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "SQA"
+      ],
+      "source_refs": [
+        "se_swebok"
+      ]
+    },
+    {
+      "id": "se.management",
+      "label": "软件项目管理",
+      "kind": "module",
+      "course": "se",
+      "parent": "course.se",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "se_swebok",
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.management_overview",
+      "label": "项目管理",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.management",
+      "origin": "retained",
+      "original_labels": [
+        "项目管理"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "se_swebok"
+      ]
+    },
+    {
+      "id": "se.plan",
+      "label": "软件计划",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.management",
+      "origin": "retained",
+      "original_labels": [
+        "软件计划"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.estimation",
+      "label": "成本估算",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.management",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "工作量估算"
+      ],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.schedule",
+      "label": "进度管理",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.management",
+      "origin": "refined",
+      "original_labels": [
+        "进度"
+      ],
+      "aliases": [
+        "甘特图"
+      ],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.risk",
+      "label": "风险管理",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.management",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "se_swebok"
+      ]
+    },
+    {
+      "id": "se.team",
+      "label": "人员与团队",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.management",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "团队"
+      ],
+      "source_refs": [
+        "se_swebok"
+      ]
+    },
+    {
+      "id": "se.configuration",
+      "label": "配置管理",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.management",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "SCM"
+      ],
+      "source_refs": [
+        "se_swebok"
+      ]
+    },
+    {
+      "id": "se.change_control",
+      "label": "变更控制",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.management",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "se_swebok"
+      ]
+    },
+    {
+      "id": "se.documentation",
+      "label": "软件文档",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.management",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.maintenance",
+      "label": "维护、演化与 DevOps",
+      "kind": "module",
+      "course": "se",
+      "parent": "course.se",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "se_cd",
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.maintenance_overview",
+      "label": "软件维护",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.maintenance",
+      "origin": "refined",
+      "original_labels": [
+        "运行维护"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.maintenance_types",
+      "label": "维护类型",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.maintenance",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "改正性维护",
+        "适应性维护",
+        "完善性维护",
+        "预防性维护"
+      ],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.evolution",
+      "label": "软件演化",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.maintenance",
+      "origin": "refined",
+      "original_labels": [
+        "演化模型"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.reverse_engineering",
+      "label": "逆向工程",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.maintenance",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.reengineering",
+      "label": "再工程",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.maintenance",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "se_sommerville"
+      ]
+    },
+    {
+      "id": "se.devops",
+      "label": "DevOps",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.maintenance",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "se_cd"
+      ]
+    },
+    {
+      "id": "se.continuous_integration",
+      "label": "持续集成",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.maintenance",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "CI"
+      ],
+      "source_refs": [
+        "se_cd"
+      ]
+    },
+    {
+      "id": "se.continuous_delivery",
+      "label": "持续交付",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.maintenance",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "CD"
+      ],
+      "source_refs": [
+        "se_cd"
+      ]
+    },
+    {
+      "id": "se.cicd_pipeline",
+      "label": "CI/CD 流水线",
+      "kind": "detail",
+      "course": "se",
+      "parent": "se.continuous_integration",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "se_cd"
+      ]
+    },
+    {
+      "id": "se.deployment",
+      "label": "部署与发布",
+      "kind": "concept",
+      "course": "se",
+      "parent": "se.maintenance",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "发布"
+      ],
+      "source_refs": [
+        "se_cd"
+      ]
+    }
+  ],
+  "summary": {
+    "course": {
+      "id": "se",
+      "label": "软件工程",
+      "domain": "software",
+      "color_dark": "#e6c86e",
+      "color_light": "#8a6a1d"
+    },
+    "modules": 10,
+    "knowledge_points": 101,
+    "details": 4,
+    "from_svg": 60,
+    "added": 41,
+    "per_module": [
+      {
+        "module": "se.intro",
+        "label": "软件工程与软件过程",
+        "points": 10
+      },
+      {
+        "module": "se.requirements",
+        "label": "需求工程",
+        "points": 12
+      },
+      {
+        "module": "se.design",
+        "label": "软件设计基础",
+        "points": 11
+      },
+      {
+        "module": "se.oo",
+        "label": "面向对象与 UML",
+        "points": 11
+      },
+      {
+        "module": "se.architecture",
+        "label": "软件体系结构与设计模式",
+        "points": 8
+      },
+      {
+        "module": "se.coding",
+        "label": "编码实现与代码质量",
+        "points": 9
+      },
+      {
+        "module": "se.testing",
+        "label": "软件测试与验证",
+        "points": 13
+      },
+      {
+        "module": "se.quality",
+        "label": "软件质量与度量",
+        "points": 8
+      },
+      {
+        "module": "se.management",
+        "label": "软件项目管理",
+        "points": 9
+      },
+      {
+        "module": "se.maintenance",
+        "label": "维护、演化与 DevOps",
+        "points": 10
+      }
+    ],
+    "errors": []
+  },
+  "stats_delta": {
+    "courses": "+1 (9→10)",
+    "modules": "+10 (91→101)",
+    "knowledge_points": "+101 (918→1019)",
+    "hierarchy_links": "+111 (1009→1120)",
+    "graph_nodes": "+112 (1018→1130)",
+    "relations": "本阶段不新增（1050 保持不变）"
+  }
+}

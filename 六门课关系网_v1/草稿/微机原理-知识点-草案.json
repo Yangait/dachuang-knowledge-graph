@@ -1,0 +1,1921 @@
+{
+  "note": "微机原理知识点草案：只含课程、模块与知识点节点，不含关系；确认后再合并进 data/knowledge-graph.json。",
+  "course": {
+    "id": "micro",
+    "label": "微机原理",
+    "domain": "hardware",
+    "color_dark": "#8fa9c4",
+    "color_light": "#405f80"
+  },
+  "sources": [
+    {
+      "id": "micro_intel",
+      "title": "Intel 8086 Family User's Manual",
+      "url": "https://www.intel.com/content/dam/www/public/us/en/documents/manuals/8086-family-user-manual.pdf",
+      "note": "8086/8088 结构、引脚、总线、指令与中断。"
+    },
+    {
+      "id": "micro_irvine",
+      "title": "Assembly Language for x86 Processors",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/assembly-language-for-x86-processors/P200000003539",
+      "note": "8086 汇编、寻址、过程与中断。"
+    },
+    {
+      "id": "micro_8255",
+      "title": "8255A Programmable Peripheral Interface",
+      "url": "https://www.ti.com/lit/ds/symlink/8255a.pdf",
+      "note": "并行接口、方式控制字与端口。"
+    },
+    {
+      "id": "micro_8253",
+      "title": "8253 Programmable Interval Timer",
+      "url": "https://www.ti.com/lit/ds/symlink/8253.pdf",
+      "note": "定时/计数、工作方式与初始化。"
+    },
+    {
+      "id": "micro_adc",
+      "title": "ADC0809 / DAC0832 Datasheets",
+      "url": "https://www.ti.com/lit/ds/symlink/adc0809.pdf",
+      "note": "A/D、D/A 转换与接口。"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "micro.intro",
+      "label": "微机系统概述与组成",
+      "kind": "module",
+      "course": "micro",
+      "parent": "course.micro",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "micro_intel",
+        "micro_irvine"
+      ]
+    },
+    {
+      "id": "micro.microcomputer",
+      "label": "微型计算机",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.intro",
+      "origin": "refined",
+      "original_labels": [
+        "微型计算机"
+      ],
+      "aliases": [
+        "Microcomputer"
+      ],
+      "source_refs": [
+        "micro_intel",
+        "micro_irvine"
+      ]
+    },
+    {
+      "id": "micro.system_composition",
+      "label": "微机系统组成",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.intro",
+      "origin": "refined",
+      "original_labels": [
+        "微型计算机组成"
+      ],
+      "aliases": [
+        "硬件/软件"
+      ],
+      "source_refs": [
+        "micro_intel",
+        "micro_irvine"
+      ]
+    },
+    {
+      "id": "micro.hardware_software",
+      "label": "硬件与软件",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.intro",
+      "origin": "refined",
+      "original_labels": [
+        "硬件系统",
+        "软件系统"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "micro_intel",
+        "micro_irvine"
+      ]
+    },
+    {
+      "id": "micro.performance",
+      "label": "性能指标",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.intro",
+      "origin": "refined",
+      "original_labels": [
+        "性能指标"
+      ],
+      "aliases": [
+        "字长",
+        "主频"
+      ],
+      "source_refs": [
+        "micro_intel",
+        "micro_irvine"
+      ]
+    },
+    {
+      "id": "micro.history",
+      "label": "微机发展",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.intro",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "8086",
+        "x86"
+      ],
+      "source_refs": [
+        "micro_intel",
+        "micro_irvine"
+      ]
+    },
+    {
+      "id": "micro.number_systems",
+      "label": "微机数制与编码",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.intro",
+      "origin": "refined",
+      "original_labels": [
+        "数制"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "micro_intel",
+        "micro_irvine"
+      ]
+    },
+    {
+      "id": "micro.coding",
+      "label": "原码/反码/补码",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.intro",
+      "origin": "refined",
+      "original_labels": [
+        "原码",
+        "补码"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "micro_intel",
+        "micro_irvine"
+      ]
+    },
+    {
+      "id": "micro.family_8086",
+      "label": "8086/8088 系列",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.intro",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "8086",
+        "8088"
+      ],
+      "source_refs": [
+        "micro_intel",
+        "micro_irvine"
+      ]
+    },
+    {
+      "id": "micro.applications",
+      "label": "微机应用",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.intro",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "micro_intel",
+        "micro_irvine"
+      ]
+    },
+    {
+      "id": "micro.cpu",
+      "label": "8086/8088 处理器结构",
+      "kind": "module",
+      "course": "micro",
+      "parent": "course.micro",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.cpu_8086",
+      "label": "8086 CPU",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.cpu",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "8086"
+      ],
+      "source_refs": [
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.registers",
+      "label": "寄存器组",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.cpu",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Register Set"
+      ],
+      "source_refs": [
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.general_registers",
+      "label": "8086 通用寄存器",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.cpu",
+      "origin": "refined",
+      "original_labels": [
+        "8个通用寄存器"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.segment_registers",
+      "label": "段寄存器",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.cpu",
+      "origin": "refined",
+      "original_labels": [
+        "8088寄存器"
+      ],
+      "aliases": [
+        "CS/DS/SS/ES"
+      ],
+      "source_refs": [
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.ip",
+      "label": "指令指针 IP",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.cpu",
+      "origin": "refined",
+      "original_labels": [
+        "IP：指令指针寄存器"
+      ],
+      "aliases": [
+        "IP"
+      ],
+      "source_refs": [
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.flags",
+      "label": "标志寄存器",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.cpu",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "FLAGS"
+      ],
+      "source_refs": [
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.alu",
+      "label": "ALU",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.cpu",
+      "origin": "refined",
+      "original_labels": [
+        "运算器"
+      ],
+      "aliases": [
+        "算术逻辑单元"
+      ],
+      "source_refs": [
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.control_unit",
+      "label": "控制器",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.cpu",
+      "origin": "refined",
+      "original_labels": [
+        "控制器"
+      ],
+      "aliases": [
+        "Control Unit"
+      ],
+      "source_refs": [
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.biu_eu",
+      "label": "BIU 与 EU",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.cpu",
+      "origin": "refined",
+      "original_labels": [
+        "总线接口单元（BIU）"
+      ],
+      "aliases": [
+        "总线接口单元",
+        "执行单元"
+      ],
+      "source_refs": [
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.pinout",
+      "label": "引脚与信号",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.cpu",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Pinout"
+      ],
+      "source_refs": [
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.min_max_mode",
+      "label": "最小/最大模式",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.cpu",
+      "origin": "refined",
+      "original_labels": [
+        "最小模式",
+        "最大模式"
+      ],
+      "aliases": [
+        "Min/Max Mode"
+      ],
+      "source_refs": [
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.memory",
+      "label": "存储器与地址译码",
+      "kind": "module",
+      "course": "micro",
+      "parent": "course.micro",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.memory_system",
+      "label": "存储器系统",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.memory",
+      "origin": "refined",
+      "original_labels": [
+        "存储器系统"
+      ],
+      "aliases": [
+        "Memory System"
+      ],
+      "source_refs": [
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.ram",
+      "label": "RAM",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.memory",
+      "origin": "refined",
+      "original_labels": [
+        "随机存取存储器（RAM）"
+      ],
+      "aliases": [
+        "RAM"
+      ],
+      "source_refs": [
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.rom",
+      "label": "ROM 芯片",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.memory",
+      "origin": "refined",
+      "original_labels": [
+        "只读存储器（ROM）"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.sram",
+      "label": "SRAM 芯片",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.memory",
+      "origin": "refined",
+      "original_labels": [
+        "静态存储器（SRAM）"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.dram",
+      "label": "DRAM 芯片",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.memory",
+      "origin": "refined",
+      "original_labels": [
+        "动态存储器（DRAM）"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.address_decoding",
+      "label": "地址译码",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.memory",
+      "origin": "refined",
+      "original_labels": [
+        "译码方式"
+      ],
+      "aliases": [
+        "Address Decoding"
+      ],
+      "source_refs": [
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.chip_select",
+      "label": "片选",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.memory",
+      "origin": "refined",
+      "original_labels": [
+        "片选信号"
+      ],
+      "aliases": [
+        "Chip Select"
+      ],
+      "source_refs": [
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.decoder_138",
+      "label": "74LS138 译码器",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.memory",
+      "origin": "refined",
+      "original_labels": [
+        "74LS138译码器"
+      ],
+      "aliases": [
+        "74LS138"
+      ],
+      "source_refs": [
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.memory_expansion",
+      "label": "存储器扩展",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.memory",
+      "origin": "refined",
+      "original_labels": [
+        "存储器扩展技术"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.segment_address",
+      "label": "段地址与偏移",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.memory",
+      "origin": "refined",
+      "original_labels": [
+        "段（基）地址"
+      ],
+      "aliases": [
+        "Segment/Offset"
+      ],
+      "source_refs": [
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.physical_address",
+      "label": "8086 物理地址",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.memory",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.bus_timing",
+      "label": "总线与时序",
+      "kind": "module",
+      "course": "micro",
+      "parent": "course.micro",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.bus",
+      "label": "微机总线",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.bus_timing",
+      "origin": "refined",
+      "original_labels": [
+        "系统总线"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.address_bus",
+      "label": "8086 地址总线",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.bus_timing",
+      "origin": "refined",
+      "original_labels": [
+        "地址总线(AB)"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.data_bus",
+      "label": "8086 数据总线",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.bus_timing",
+      "origin": "refined",
+      "original_labels": [
+        "数据总线(DB)"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.control_bus",
+      "label": "控制总线",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.bus_timing",
+      "origin": "refined",
+      "original_labels": [
+        "控制总线(CB)"
+      ],
+      "aliases": [
+        "CB"
+      ],
+      "source_refs": [
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.bus_cycle",
+      "label": "总线周期",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.bus_timing",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Bus Cycle"
+      ],
+      "source_refs": [
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.bus_cycle_detail",
+      "label": "总线周期时序",
+      "kind": "detail",
+      "course": "micro",
+      "parent": "micro.bus_cycle",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "T1-T4"
+      ],
+      "source_refs": [
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.timing",
+      "label": "时序",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.bus_timing",
+      "origin": "refined",
+      "original_labels": [
+        "总线时序"
+      ],
+      "aliases": [
+        "Timing"
+      ],
+      "source_refs": [
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.bus_width",
+      "label": "总线宽度与带宽",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.bus_timing",
+      "origin": "refined",
+      "original_labels": [
+        "总线位宽",
+        "总线带宽"
+      ],
+      "aliases": [
+        "Bandwidth"
+      ],
+      "source_refs": [
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.bus_arbitration",
+      "label": "微机总线仲裁",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.bus_timing",
+      "origin": "refined",
+      "original_labels": [
+        "仲裁控制"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.addressing",
+      "label": "寻址方式与指令系统",
+      "kind": "module",
+      "course": "micro",
+      "parent": "course.micro",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "micro_intel",
+        "micro_irvine"
+      ]
+    },
+    {
+      "id": "micro.addressing_modes",
+      "label": "8086 寻址方式",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.addressing",
+      "origin": "refined",
+      "original_labels": [
+        "寻址方式"
+      ],
+      "aliases": [
+        "Addressing"
+      ],
+      "source_refs": [
+        "micro_intel",
+        "micro_irvine"
+      ]
+    },
+    {
+      "id": "micro.immediate",
+      "label": "8086 立即寻址",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.addressing",
+      "origin": "refined",
+      "original_labels": [
+        "立即寻址"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "micro_intel",
+        "micro_irvine"
+      ]
+    },
+    {
+      "id": "micro.direct",
+      "label": "直接寻址",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.addressing",
+      "origin": "refined",
+      "original_labels": [
+        "直接寻址"
+      ],
+      "aliases": [
+        "Direct"
+      ],
+      "source_refs": [
+        "micro_intel",
+        "micro_irvine"
+      ]
+    },
+    {
+      "id": "micro.register_addressing",
+      "label": "8086 寄存器寻址",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.addressing",
+      "origin": "refined",
+      "original_labels": [
+        "寄存器寻址"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "micro_intel",
+        "micro_irvine"
+      ]
+    },
+    {
+      "id": "micro.indirect",
+      "label": "间接寻址",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.addressing",
+      "origin": "refined",
+      "original_labels": [
+        "寄存器间接寻址"
+      ],
+      "aliases": [
+        "Indirect"
+      ],
+      "source_refs": [
+        "micro_intel",
+        "micro_irvine"
+      ]
+    },
+    {
+      "id": "micro.relative",
+      "label": "8086 相对寻址",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.addressing",
+      "origin": "refined",
+      "original_labels": [
+        "寄存器相对寻址"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "micro_intel",
+        "micro_irvine"
+      ]
+    },
+    {
+      "id": "micro.base_index",
+      "label": "基址变址寻址",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.addressing",
+      "origin": "refined",
+      "original_labels": [
+        "基址、变址寻址"
+      ],
+      "aliases": [
+        "Base-Index"
+      ],
+      "source_refs": [
+        "micro_intel",
+        "micro_irvine"
+      ]
+    },
+    {
+      "id": "micro.instruction_format",
+      "label": "指令格式",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.addressing",
+      "origin": "refined",
+      "original_labels": [
+        "指令格式"
+      ],
+      "aliases": [
+        "Opcode"
+      ],
+      "source_refs": [
+        "micro_intel",
+        "micro_irvine"
+      ]
+    },
+    {
+      "id": "micro.data_transfer",
+      "label": "数据传送指令",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.addressing",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "MOV"
+      ],
+      "source_refs": [
+        "micro_intel",
+        "micro_irvine"
+      ]
+    },
+    {
+      "id": "micro.arithmetic",
+      "label": "算术运算指令",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.addressing",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "ADD/SUB"
+      ],
+      "source_refs": [
+        "micro_intel",
+        "micro_irvine"
+      ]
+    },
+    {
+      "id": "micro.logic",
+      "label": "逻辑运算指令",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.addressing",
+      "origin": "retained",
+      "original_labels": [
+        "逻辑运算指令"
+      ],
+      "aliases": [
+        "AND/OR"
+      ],
+      "source_refs": [
+        "micro_intel",
+        "micro_irvine"
+      ]
+    },
+    {
+      "id": "micro.shift",
+      "label": "移位指令",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.addressing",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "SHL/SHR"
+      ],
+      "source_refs": [
+        "micro_intel",
+        "micro_irvine"
+      ]
+    },
+    {
+      "id": "micro.control_transfer",
+      "label": "控制转移指令",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.addressing",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "JMP/CALL"
+      ],
+      "source_refs": [
+        "micro_intel",
+        "micro_irvine"
+      ]
+    },
+    {
+      "id": "micro.assembly_prog",
+      "label": "汇编语言与程序",
+      "kind": "module",
+      "course": "micro",
+      "parent": "course.micro",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "micro_irvine"
+      ]
+    },
+    {
+      "id": "micro.assembly_intro",
+      "label": "汇编语言初步",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.assembly_prog",
+      "origin": "refined",
+      "original_labels": [
+        "汇编语言"
+      ],
+      "aliases": [
+        "Assembly"
+      ],
+      "source_refs": [
+        "micro_irvine"
+      ]
+    },
+    {
+      "id": "micro.source_structure",
+      "label": "源程序结构",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.assembly_prog",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "段结构"
+      ],
+      "source_refs": [
+        "micro_irvine"
+      ]
+    },
+    {
+      "id": "micro.pseudo_instructions",
+      "label": "伪指令",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.assembly_prog",
+      "origin": "refined",
+      "original_labels": [
+        "伪指令"
+      ],
+      "aliases": [
+        "Pseudo"
+      ],
+      "source_refs": [
+        "micro_irvine"
+      ]
+    },
+    {
+      "id": "micro.segments",
+      "label": "段定义",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.assembly_prog",
+      "origin": "refined",
+      "original_labels": [
+        "段定义伪指令"
+      ],
+      "aliases": [
+        "Segment"
+      ],
+      "source_refs": [
+        "micro_irvine"
+      ]
+    },
+    {
+      "id": "micro.data_definition",
+      "label": "汇编数据定义",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.assembly_prog",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "micro_irvine"
+      ]
+    },
+    {
+      "id": "micro.program_return",
+      "label": "程序返回",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.assembly_prog",
+      "origin": "refined",
+      "original_labels": [
+        "RET"
+      ],
+      "aliases": [
+        "RET"
+      ],
+      "source_refs": [
+        "micro_irvine"
+      ]
+    },
+    {
+      "id": "micro.masm",
+      "label": "MASM",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.assembly_prog",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "MASM"
+      ],
+      "source_refs": [
+        "micro_irvine"
+      ]
+    },
+    {
+      "id": "micro.debug",
+      "label": "DEBUG",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.assembly_prog",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "DEBUG"
+      ],
+      "source_refs": [
+        "micro_irvine"
+      ]
+    },
+    {
+      "id": "micro.simple_program",
+      "label": "简单程序",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.assembly_prog",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Example"
+      ],
+      "source_refs": [
+        "micro_irvine"
+      ]
+    },
+    {
+      "id": "micro.interrupt_system",
+      "label": "中断系统",
+      "kind": "module",
+      "course": "micro",
+      "parent": "course.micro",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.interrupt",
+      "label": "8086 中断",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.interrupt_system",
+      "origin": "refined",
+      "original_labels": [
+        "中断"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.interrupt_types",
+      "label": "中断类型",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.interrupt_system",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "内/外中断"
+      ],
+      "source_refs": [
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.vector_table",
+      "label": "中断向量表",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.interrupt_system",
+      "origin": "refined",
+      "original_labels": [
+        "中断向量表"
+      ],
+      "aliases": [
+        "Vector Table"
+      ],
+      "source_refs": [
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.interrupt_response",
+      "label": "中断响应",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.interrupt_system",
+      "origin": "retained",
+      "original_labels": [
+        "中断响应"
+      ],
+      "aliases": [
+        "Response"
+      ],
+      "source_refs": [
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.interrupt_response_detail",
+      "label": "中断响应过程",
+      "kind": "detail",
+      "course": "micro",
+      "parent": "micro.interrupt_response",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "断点/向量"
+      ],
+      "source_refs": [
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.interrupt_priority",
+      "label": "中断优先级",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.interrupt_system",
+      "origin": "refined",
+      "original_labels": [
+        "中断判优"
+      ],
+      "aliases": [
+        "Priority"
+      ],
+      "source_refs": [
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.pic_8259",
+      "label": "8259A",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.interrupt_system",
+      "origin": "refined",
+      "original_labels": [
+        "可编程中断控制器8259A"
+      ],
+      "aliases": [
+        "8259A"
+      ],
+      "source_refs": [
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.maskable",
+      "label": "可屏蔽中断",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.interrupt_system",
+      "origin": "refined",
+      "original_labels": [
+        "可屏蔽中断(INTR中断)"
+      ],
+      "aliases": [
+        "INTR"
+      ],
+      "source_refs": [
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.nmi",
+      "label": "非屏蔽中断",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.interrupt_system",
+      "origin": "refined",
+      "original_labels": [
+        "非屏蔽中断(NMI中断)"
+      ],
+      "aliases": [
+        "NMI"
+      ],
+      "source_refs": [
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.software_interrupt",
+      "label": "软件中断",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.interrupt_system",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "INT n"
+      ],
+      "source_refs": [
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.interrupt_service",
+      "label": "中断服务程序",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.interrupt_system",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.interface",
+      "label": "并行接口与定时计数",
+      "kind": "module",
+      "course": "micro",
+      "parent": "course.micro",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "micro_8255",
+        "micro_8253"
+      ]
+    },
+    {
+      "id": "micro.io_interface",
+      "label": "微机 I/O 接口",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.interface",
+      "origin": "refined",
+      "original_labels": [
+        "I/O接口"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "micro_8255",
+        "micro_8253"
+      ]
+    },
+    {
+      "id": "micro.port",
+      "label": "I/O 端口",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.interface",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "micro_8255",
+        "micro_8253"
+      ]
+    },
+    {
+      "id": "micro.ppi_8255",
+      "label": "8255A",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.interface",
+      "origin": "refined",
+      "original_labels": [
+        "并行接口8255"
+      ],
+      "aliases": [
+        "8255A"
+      ],
+      "source_refs": [
+        "micro_8255",
+        "micro_8253"
+      ]
+    },
+    {
+      "id": "micro.ppi_modes",
+      "label": "8255 工作方式",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.interface",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "方式 0/1/2"
+      ],
+      "source_refs": [
+        "micro_8255",
+        "micro_8253"
+      ]
+    },
+    {
+      "id": "micro.ppi_init",
+      "label": "8255 初始化",
+      "kind": "detail",
+      "course": "micro",
+      "parent": "micro.ppi_8255",
+      "origin": "refined",
+      "original_labels": [
+        "控制字"
+      ],
+      "aliases": [
+        "控制字"
+      ],
+      "source_refs": [
+        "micro_8255",
+        "micro_8253"
+      ]
+    },
+    {
+      "id": "micro.timer_8253",
+      "label": "8253",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.interface",
+      "origin": "refined",
+      "original_labels": [
+        "可编程定时器8253"
+      ],
+      "aliases": [
+        "8253"
+      ],
+      "source_refs": [
+        "micro_8255",
+        "micro_8253"
+      ]
+    },
+    {
+      "id": "micro.timer_modes",
+      "label": "8253 工作方式",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.interface",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "方式 0-5"
+      ],
+      "source_refs": [
+        "micro_8255",
+        "micro_8253"
+      ]
+    },
+    {
+      "id": "micro.parallel_interface",
+      "label": "并行接口",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.interface",
+      "origin": "refined",
+      "original_labels": [
+        "并行接口"
+      ],
+      "aliases": [
+        "Parallel"
+      ],
+      "source_refs": [
+        "micro_8255",
+        "micro_8253"
+      ]
+    },
+    {
+      "id": "micro.keyboard",
+      "label": "键盘接口",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.interface",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Keyboard"
+      ],
+      "source_refs": [
+        "micro_8255",
+        "micro_8253"
+      ]
+    },
+    {
+      "id": "micro.display",
+      "label": "显示接口",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.interface",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Display"
+      ],
+      "source_refs": [
+        "micro_8255",
+        "micro_8253"
+      ]
+    },
+    {
+      "id": "micro.latch_tristate",
+      "label": "锁存器与三态门",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.interface",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Latch",
+        "Tri-state"
+      ],
+      "source_refs": [
+        "micro_8255",
+        "micro_8253"
+      ]
+    },
+    {
+      "id": "micro.serial",
+      "label": "串行、ADC/DAC 与 DMA",
+      "kind": "module",
+      "course": "micro",
+      "parent": "course.micro",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "micro_adc",
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.serial_interface",
+      "label": "串行接口",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.serial",
+      "origin": "refined",
+      "original_labels": [
+        "串行接口"
+      ],
+      "aliases": [
+        "Serial"
+      ],
+      "source_refs": [
+        "micro_adc",
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.uart_8251",
+      "label": "8251A",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.serial",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "8251A"
+      ],
+      "source_refs": [
+        "micro_adc",
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.rs232",
+      "label": "RS-232",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.serial",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "RS-232"
+      ],
+      "source_refs": [
+        "micro_adc",
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.adc_0809",
+      "label": "ADC0809",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.serial",
+      "origin": "refined",
+      "original_labels": [
+        "A/D转换器芯片ADC0809"
+      ],
+      "aliases": [
+        "ADC0809"
+      ],
+      "source_refs": [
+        "micro_adc",
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.dac_0832",
+      "label": "DAC0832",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.serial",
+      "origin": "refined",
+      "original_labels": [
+        "D/A转换器芯片DAC0832"
+      ],
+      "aliases": [
+        "DAC0832"
+      ],
+      "source_refs": [
+        "micro_adc",
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.dma",
+      "label": "8237 DMA",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.serial",
+      "origin": "refined",
+      "original_labels": [
+        "直接存储器存取DMA"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "micro_adc",
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.dma_8237",
+      "label": "8237A",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.serial",
+      "origin": "refined",
+      "original_labels": [
+        "DMA控制器8237"
+      ],
+      "aliases": [
+        "8237A"
+      ],
+      "source_refs": [
+        "micro_adc",
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.analog_interface",
+      "label": "模拟接口",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.serial",
+      "origin": "retained",
+      "original_labels": [
+        "模拟接口"
+      ],
+      "aliases": [
+        "Analog"
+      ],
+      "source_refs": [
+        "micro_adc",
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.digital_interface",
+      "label": "数字接口",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.serial",
+      "origin": "retained",
+      "original_labels": [
+        "数字接口"
+      ],
+      "aliases": [
+        "Digital"
+      ],
+      "source_refs": [
+        "micro_adc",
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.conversion_accuracy",
+      "label": "转换精度",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.serial",
+      "origin": "retained",
+      "original_labels": [
+        "转换精度"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "micro_adc",
+        "micro_intel"
+      ]
+    },
+    {
+      "id": "micro.design",
+      "label": "系统设计与应用",
+      "kind": "module",
+      "course": "micro",
+      "parent": "course.micro",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "micro_intel",
+        "micro_irvine"
+      ]
+    },
+    {
+      "id": "micro.system_design",
+      "label": "系统设计",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.design",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "System Design"
+      ],
+      "source_refs": [
+        "micro_intel",
+        "micro_irvine"
+      ]
+    },
+    {
+      "id": "micro.address_allocation",
+      "label": "地址分配",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.design",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Address Map"
+      ],
+      "source_refs": [
+        "micro_intel",
+        "micro_irvine"
+      ]
+    },
+    {
+      "id": "micro.interface_design",
+      "label": "接口设计",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.design",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Interface Design"
+      ],
+      "source_refs": [
+        "micro_intel",
+        "micro_irvine"
+      ]
+    },
+    {
+      "id": "micro.timing_design",
+      "label": "时序设计",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.design",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Timing"
+      ],
+      "source_refs": [
+        "micro_intel",
+        "micro_irvine"
+      ]
+    },
+    {
+      "id": "micro.debugging",
+      "label": "系统调试",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.design",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Debug"
+      ],
+      "source_refs": [
+        "micro_intel",
+        "micro_irvine"
+      ]
+    },
+    {
+      "id": "micro.experiments",
+      "label": "微机实验",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.design",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Experiment"
+      ],
+      "source_refs": [
+        "micro_intel",
+        "micro_irvine"
+      ]
+    },
+    {
+      "id": "micro.application_cases",
+      "label": "应用案例",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.design",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Cases"
+      ],
+      "source_refs": [
+        "micro_intel",
+        "micro_irvine"
+      ]
+    },
+    {
+      "id": "micro.reliability",
+      "label": "系统可靠性",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.design",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "micro_intel",
+        "micro_irvine"
+      ]
+    },
+    {
+      "id": "micro.cost",
+      "label": "成本",
+      "kind": "concept",
+      "course": "micro",
+      "parent": "micro.design",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Cost"
+      ],
+      "source_refs": [
+        "micro_intel",
+        "micro_irvine"
+      ]
+    }
+  ],
+  "summary": {
+    "modules": 10,
+    "knowledge_points": 103,
+    "details": 3,
+    "from_svg": 63,
+    "added": 40,
+    "per_module": [
+      {
+        "module": "micro.intro",
+        "label": "微机系统概述与组成",
+        "points": 9
+      },
+      {
+        "module": "micro.cpu",
+        "label": "8086/8088 处理器结构",
+        "points": 11
+      },
+      {
+        "module": "micro.memory",
+        "label": "存储器与地址译码",
+        "points": 11
+      },
+      {
+        "module": "micro.bus_timing",
+        "label": "总线与时序",
+        "points": 9
+      },
+      {
+        "module": "micro.addressing",
+        "label": "寻址方式与指令系统",
+        "points": 13
+      },
+      {
+        "module": "micro.assembly_prog",
+        "label": "汇编语言与程序",
+        "points": 9
+      },
+      {
+        "module": "micro.interrupt_system",
+        "label": "中断系统",
+        "points": 11
+      },
+      {
+        "module": "micro.interface",
+        "label": "并行接口与定时计数",
+        "points": 11
+      },
+      {
+        "module": "micro.serial",
+        "label": "串行、ADC/DAC 与 DMA",
+        "points": 10
+      },
+      {
+        "module": "micro.design",
+        "label": "系统设计与应用",
+        "points": 9
+      }
+    ],
+    "errors": []
+  }
+}

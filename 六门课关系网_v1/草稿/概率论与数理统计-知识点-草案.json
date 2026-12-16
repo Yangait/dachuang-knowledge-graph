@@ -1,0 +1,3501 @@
+{
+  "note": "概率论与数理统计知识点草案：只含课程、模块与知识点节点，不含关系；确认后再合并进 data/knowledge-graph.json。",
+  "course": {
+    "id": "prob",
+    "label": "概率论与数理统计",
+    "domain": "math",
+    "color_dark": "#c9a27a",
+    "color_light": "#7a5636"
+  },
+  "sources": [
+    {
+      "id": "prob_mit1805",
+      "title": "MIT 18.05：Introduction to Probability and Statistics",
+      "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2014/",
+      "note": "概率、随机变量、估计与假设检验的课程主线。"
+    },
+    {
+      "id": "prob_blitzstein",
+      "title": "Introduction to Probability（Blitzstein & Hwang）",
+      "url": "https://probabilitybook.net/",
+      "note": "条件概率、随机变量、期望与极限定理的教材依据。"
+    },
+    {
+      "id": "prob_nist",
+      "title": "NIST/SEMATECH e-Handbook of Statistical Methods",
+      "url": "https://www.itl.nist.gov/div898/handbook/",
+      "note": "抽样分布、估计、假设检验、回归与方差分析。"
+    },
+    {
+      "id": "prob_isl",
+      "title": "Introduction to Statistical Learning",
+      "url": "https://www.statlearning.com/",
+      "note": "回归、分类与统计学习的应用参考。"
+    },
+    {
+      "id": "prob_bishop",
+      "title": "Pattern Recognition and Machine Learning",
+      "url": "https://www.microsoft.com/en-us/research/publication/pattern-recognition-machine-learning/",
+      "note": "贝叶斯视角、概率图模型与机器学习衔接。"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "prob.intro",
+      "label": "概率论基本概念",
+      "kind": "module",
+      "course": "prob",
+      "parent": "course.prob",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.random_experiment",
+      "label": "随机试验",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.intro",
+      "origin": "retained",
+      "original_labels": [
+        "随机试验"
+      ],
+      "aliases": [
+        "Random Experiment"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.sample_space",
+      "label": "样本空间",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.intro",
+      "origin": "retained",
+      "original_labels": [
+        "样本空间"
+      ],
+      "aliases": [
+        "Sample Space"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.random_event",
+      "label": "随机事件",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.intro",
+      "origin": "retained",
+      "original_labels": [
+        "随机事件"
+      ],
+      "aliases": [
+        "Event"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.event_relations",
+      "label": "事件的关系与运算",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.intro",
+      "origin": "refined",
+      "original_labels": [
+        "并(和)、交(积)、差",
+        "相等、互斥(互不相容)、对立(逆)"
+      ],
+      "aliases": [
+        "事件运算"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.probability_axioms",
+      "label": "概率的定义与公理",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.intro",
+      "origin": "refined",
+      "original_labels": [
+        "定义：非负性、规范性、可列可加性"
+      ],
+      "aliases": [
+        "概率公理",
+        "可列可加性"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.classical_probability",
+      "label": "古典概型",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.intro",
+      "origin": "retained",
+      "original_labels": [
+        "古典概型"
+      ],
+      "aliases": [
+        "等可能概型"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.geometric_probability",
+      "label": "几何概型",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.intro",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Geometric Probability"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.conditional_probability",
+      "label": "条件概率",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.intro",
+      "origin": "retained",
+      "original_labels": [
+        "条件概率"
+      ],
+      "aliases": [
+        "Conditional Probability"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.multiplication_formula",
+      "label": "乘法公式",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.intro",
+      "origin": "refined",
+      "original_labels": [
+        "乘法定理(公式)"
+      ],
+      "aliases": [
+        "乘法定理"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.total_probability",
+      "label": "全概率公式",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.intro",
+      "origin": "retained",
+      "original_labels": [
+        "全概率公式"
+      ],
+      "aliases": [
+        "Law of Total Probability"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.bayes_formula",
+      "label": "贝叶斯公式",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.intro",
+      "origin": "retained",
+      "original_labels": [
+        "贝叶斯公式"
+      ],
+      "aliases": [
+        "Bayes' Theorem"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.bayes_process",
+      "label": "贝叶斯推断流程",
+      "kind": "detail",
+      "course": "prob",
+      "parent": "prob.bayes_formula",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "先验",
+        "后验"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.independence",
+      "label": "事件独立性",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.intro",
+      "origin": "refined",
+      "original_labels": [
+        "独立事件间条件概率的关系",
+        "n个事件独立"
+      ],
+      "aliases": [
+        "Independent Events"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.random_variables",
+      "label": "随机变量及其分布",
+      "kind": "module",
+      "course": "prob",
+      "parent": "course.prob",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.random_variable",
+      "label": "随机变量",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.random_variables",
+      "origin": "retained",
+      "original_labels": [
+        "随机变量"
+      ],
+      "aliases": [
+        "Random Variable"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.distribution_function",
+      "label": "分布函数",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.random_variables",
+      "origin": "refined",
+      "original_labels": [
+        "随机变量分布函数"
+      ],
+      "aliases": [
+        "CDF"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.discrete_variable",
+      "label": "离散型随机变量",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.random_variables",
+      "origin": "refined",
+      "original_labels": [
+        "离散型",
+        "离散随机变量及其分布列"
+      ],
+      "aliases": [
+        "分布列"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.bernoulli",
+      "label": "0-1 分布",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.random_variables",
+      "origin": "retained",
+      "original_labels": [
+        "0-1分布"
+      ],
+      "aliases": [
+        "伯努利分布"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.binomial",
+      "label": "二项分布",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.random_variables",
+      "origin": "retained",
+      "original_labels": [
+        "二项分布"
+      ],
+      "aliases": [
+        "Binomial"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.poisson",
+      "label": "泊松分布",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.random_variables",
+      "origin": "retained",
+      "original_labels": [
+        "泊松分布"
+      ],
+      "aliases": [
+        "Poisson"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.geometric",
+      "label": "几何分布",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.random_variables",
+      "origin": "retained",
+      "original_labels": [
+        "几何分布"
+      ],
+      "aliases": [
+        "Geometric"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.hypergeometric",
+      "label": "超几何分布",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.random_variables",
+      "origin": "retained",
+      "original_labels": [
+        "超几何分布"
+      ],
+      "aliases": [
+        "Hypergeometric"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.continuous_variable",
+      "label": "连续型随机变量",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.random_variables",
+      "origin": "refined",
+      "original_labels": [
+        "连续型",
+        "连续随机变量及其概率密度"
+      ],
+      "aliases": [
+        "概率密度"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.uniform",
+      "label": "均匀分布",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.random_variables",
+      "origin": "retained",
+      "original_labels": [
+        "均匀分布"
+      ],
+      "aliases": [
+        "Uniform"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.exponential",
+      "label": "指数分布",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.random_variables",
+      "origin": "retained",
+      "original_labels": [
+        "指数分布"
+      ],
+      "aliases": [
+        "Exponential"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.normal",
+      "label": "正态分布",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.random_variables",
+      "origin": "retained",
+      "original_labels": [
+        "正态分布"
+      ],
+      "aliases": [
+        "Normal",
+        "高斯分布"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.standard_normal",
+      "label": "标准正态分布",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.random_variables",
+      "origin": "retained",
+      "original_labels": [
+        "标准正态分布"
+      ],
+      "aliases": [
+        "Standard Normal"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.function_distribution",
+      "label": "随机变量函数的分布",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.random_variables",
+      "origin": "retained",
+      "original_labels": [
+        "随机变量函数的分布"
+      ],
+      "aliases": [
+        "随机变量函数"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.multivariate",
+      "label": "多维随机变量及其分布",
+      "kind": "module",
+      "course": "prob",
+      "parent": "course.prob",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.two_dim_variable",
+      "label": "二维随机变量",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.multivariate",
+      "origin": "refined",
+      "original_labels": [
+        "二维随机向量(变量)"
+      ],
+      "aliases": [
+        "二维随机向量"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.joint_distribution",
+      "label": "联合分布",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.multivariate",
+      "origin": "refined",
+      "original_labels": [
+        "联合分布函数"
+      ],
+      "aliases": [
+        "联合分布函数"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.marginal_distribution",
+      "label": "边缘分布",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.multivariate",
+      "origin": "refined",
+      "original_labels": [
+        "边缘分布函数",
+        "离散型边缘分布率"
+      ],
+      "aliases": [
+        "Marginal Distribution"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.conditional_distribution",
+      "label": "条件分布",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.multivariate",
+      "origin": "retained",
+      "original_labels": [
+        "条件分布"
+      ],
+      "aliases": [
+        "Conditional Distribution"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.variable_independence",
+      "label": "随机变量独立性",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.multivariate",
+      "origin": "refined",
+      "original_labels": [
+        "相互独立随机变量"
+      ],
+      "aliases": [
+        "Independent Variables"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.bivariate_normal",
+      "label": "二维正态分布",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.multivariate",
+      "origin": "retained",
+      "original_labels": [
+        "二维正态分布"
+      ],
+      "aliases": [
+        "Bivariate Normal"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.sum_distribution",
+      "label": "和的分布",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.multivariate",
+      "origin": "refined",
+      "original_labels": [
+        "Z=X+Y的分布"
+      ],
+      "aliases": [
+        "Z=X+Y"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.quotient_product",
+      "label": "商与积的分布",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.multivariate",
+      "origin": "refined",
+      "original_labels": [
+        "Z=Y/X、Z=XY的分布"
+      ],
+      "aliases": [
+        "Z=Y/X",
+        "Z=XY"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.max_min_distribution",
+      "label": "最大值与最小值分布",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.multivariate",
+      "origin": "refined",
+      "original_labels": [
+        "M=max{X, Y}、N=min{X, Y}的分布"
+      ],
+      "aliases": [
+        "M=max",
+        "N=min"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.convolution",
+      "label": "卷积公式",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.multivariate",
+      "origin": "retained",
+      "original_labels": [
+        "卷积公式"
+      ],
+      "aliases": [
+        "Convolution"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.random_vector",
+      "label": "n 维随机向量",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.multivariate",
+      "origin": "refined",
+      "original_labels": [
+        "n维随机向量(变量)"
+      ],
+      "aliases": [
+        "随机向量"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.variable_transform",
+      "label": "随机变量变换",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.multivariate",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "雅可比"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.numerical_characteristics",
+      "label": "随机变量的数字特征",
+      "kind": "module",
+      "course": "prob",
+      "parent": "course.prob",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.expectation",
+      "label": "数学期望",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.numerical_characteristics",
+      "origin": "retained",
+      "original_labels": [
+        "数学期望"
+      ],
+      "aliases": [
+        "Expectation",
+        "均值"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.expectation_properties",
+      "label": "期望的性质",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.numerical_characteristics",
+      "origin": "refined",
+      "original_labels": [
+        "E(X+Y)=E(X)+E(Y)",
+        "E(CX)=CE(X)"
+      ],
+      "aliases": [
+        "线性性"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.function_expectation",
+      "label": "随机变量函数的期望",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.numerical_characteristics",
+      "origin": "refined",
+      "original_labels": [
+        "随机变量函数数学期望"
+      ],
+      "aliases": [
+        "LOTUS"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.variance",
+      "label": "方差",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.numerical_characteristics",
+      "origin": "retained",
+      "original_labels": [
+        "方差"
+      ],
+      "aliases": [
+        "Variance"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.variance_properties",
+      "label": "方差的性质",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.numerical_characteristics",
+      "origin": "refined",
+      "original_labels": [
+        "D(CX)=C2D(X); D(X+C)=D(X)",
+        "X, Y独立, D(X+Y)=D(X)+D(Y)"
+      ],
+      "aliases": [
+        "方差公式"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.standard_deviation",
+      "label": "标准差",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.numerical_characteristics",
+      "origin": "retained",
+      "original_labels": [
+        "标准差"
+      ],
+      "aliases": [
+        "Standard Deviation"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.moments",
+      "label": "矩",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.numerical_characteristics",
+      "origin": "retained",
+      "original_labels": [
+        "矩"
+      ],
+      "aliases": [
+        "原点矩",
+        "中心矩"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.covariance",
+      "label": "协方差",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.numerical_characteristics",
+      "origin": "retained",
+      "original_labels": [
+        "协方差"
+      ],
+      "aliases": [
+        "Covariance"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.correlation_coefficient",
+      "label": "相关系数",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.numerical_characteristics",
+      "origin": "retained",
+      "original_labels": [
+        "相关系数"
+      ],
+      "aliases": [
+        "Correlation"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.uncorrelated",
+      "label": "不相关与独立",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.numerical_characteristics",
+      "origin": "refined",
+      "original_labels": [
+        "不相关"
+      ],
+      "aliases": [
+        "Uncorrelated"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.conditional_expectation",
+      "label": "条件期望",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.numerical_characteristics",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Conditional Expectation"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.covariance_matrix",
+      "label": "协方差矩阵",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.numerical_characteristics",
+      "origin": "refined",
+      "original_labels": [
+        "协方差矩阵(n维)"
+      ],
+      "aliases": [
+        "Covariance Matrix"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.limit_theorems",
+      "label": "大数定律与中心极限定理",
+      "kind": "module",
+      "course": "prob",
+      "parent": "course.prob",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.convergence_probability",
+      "label": "依概率收敛",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.limit_theorems",
+      "origin": "retained",
+      "original_labels": [
+        "依概率收敛"
+      ],
+      "aliases": [
+        "Convergence in Probability"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.chebyshev_inequality",
+      "label": "切比雪夫不等式",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.limit_theorems",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Chebyshev"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.bernoulli_lln",
+      "label": "伯努利大数定律",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.limit_theorems",
+      "origin": "retained",
+      "original_labels": [
+        "伯努利大数定律"
+      ],
+      "aliases": [
+        "Bernoulli LLN"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.khinchin_lln",
+      "label": "辛钦大数定律",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.limit_theorems",
+      "origin": "retained",
+      "original_labels": [
+        "辛钦大数定律"
+      ],
+      "aliases": [
+        "Khinchin LLN"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.clt",
+      "label": "中心极限定理",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.limit_theorems",
+      "origin": "retained",
+      "original_labels": [
+        "中心极限定理"
+      ],
+      "aliases": [
+        "CLT"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.iid_clt",
+      "label": "独立同分布中心极限定理",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.limit_theorems",
+      "origin": "retained",
+      "original_labels": [
+        "独立同分布中心极限定理"
+      ],
+      "aliases": [
+        "i.i.d. CLT"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.demoivre_laplace",
+      "label": "棣莫弗-拉普拉斯定理",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.limit_theorems",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "De Moivre-Laplace"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.lyapunov",
+      "label": "李雅普诺夫定理",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.limit_theorems",
+      "origin": "retained",
+      "original_labels": [
+        "李雅普诺夫定理"
+      ],
+      "aliases": [
+        "Lyapunov CLT"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_blitzstein"
+      ]
+    },
+    {
+      "id": "prob.sampling",
+      "label": "样本及抽样分布",
+      "kind": "module",
+      "course": "prob",
+      "parent": "course.prob",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_nist"
+      ]
+    },
+    {
+      "id": "prob.population_sample",
+      "label": "总体与样本",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.sampling",
+      "origin": "refined",
+      "original_labels": [
+        "总体",
+        "个体"
+      ],
+      "aliases": [
+        "Population",
+        "Sample"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_nist"
+      ]
+    },
+    {
+      "id": "prob.simple_random_sample",
+      "label": "简单随机样本",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.sampling",
+      "origin": "refined",
+      "original_labels": [
+        "简单随机样本(样本)"
+      ],
+      "aliases": [
+        "i.i.d. 样本"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_nist"
+      ]
+    },
+    {
+      "id": "prob.statistic",
+      "label": "统计量",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.sampling",
+      "origin": "retained",
+      "original_labels": [
+        "统计量"
+      ],
+      "aliases": [
+        "Statistic"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_nist"
+      ]
+    },
+    {
+      "id": "prob.sample_mean",
+      "label": "样本均值",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.sampling",
+      "origin": "retained",
+      "original_labels": [
+        "样本均值"
+      ],
+      "aliases": [
+        "Sample Mean"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_nist"
+      ]
+    },
+    {
+      "id": "prob.sample_variance",
+      "label": "样本方差",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.sampling",
+      "origin": "retained",
+      "original_labels": [
+        "样本方差"
+      ],
+      "aliases": [
+        "Sample Variance"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_nist"
+      ]
+    },
+    {
+      "id": "prob.sample_moments",
+      "label": "样本矩",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.sampling",
+      "origin": "retained",
+      "original_labels": [
+        "样本矩"
+      ],
+      "aliases": [
+        "Sample Moments"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_nist"
+      ]
+    },
+    {
+      "id": "prob.empirical_distribution",
+      "label": "经验分布函数",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.sampling",
+      "origin": "retained",
+      "original_labels": [
+        "经验分布函数"
+      ],
+      "aliases": [
+        "Empirical CDF"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_nist"
+      ]
+    },
+    {
+      "id": "prob.chi_square",
+      "label": "χ² 分布",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.sampling",
+      "origin": "refined",
+      "original_labels": [
+        "卡方分布"
+      ],
+      "aliases": [
+        "卡方分布"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_nist"
+      ]
+    },
+    {
+      "id": "prob.t_distribution",
+      "label": "t 分布",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.sampling",
+      "origin": "retained",
+      "original_labels": [
+        "t分布"
+      ],
+      "aliases": [
+        "Student's t"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_nist"
+      ]
+    },
+    {
+      "id": "prob.f_distribution",
+      "label": "F 分布",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.sampling",
+      "origin": "retained",
+      "original_labels": [
+        "F分布"
+      ],
+      "aliases": [
+        "F Distribution"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_nist"
+      ]
+    },
+    {
+      "id": "prob.sampling_distribution",
+      "label": "抽样分布",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.sampling",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Sampling Distribution"
+      ],
+      "source_refs": [
+        "prob_mit1805",
+        "prob_nist"
+      ]
+    },
+    {
+      "id": "prob.estimation",
+      "label": "参数估计",
+      "kind": "module",
+      "course": "prob",
+      "parent": "course.prob",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "prob_nist",
+        "prob_mit1805"
+      ]
+    },
+    {
+      "id": "prob.point_estimation",
+      "label": "点估计",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.estimation",
+      "origin": "retained",
+      "original_labels": [
+        "点估计"
+      ],
+      "aliases": [
+        "Point Estimation"
+      ],
+      "source_refs": [
+        "prob_nist",
+        "prob_mit1805"
+      ]
+    },
+    {
+      "id": "prob.moment_estimation",
+      "label": "矩估计法",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.estimation",
+      "origin": "retained",
+      "original_labels": [
+        "矩估计法"
+      ],
+      "aliases": [
+        "Method of Moments"
+      ],
+      "source_refs": [
+        "prob_nist",
+        "prob_mit1805"
+      ]
+    },
+    {
+      "id": "prob.mle",
+      "label": "最大似然估计",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.estimation",
+      "origin": "retained",
+      "original_labels": [
+        "最大似然估计"
+      ],
+      "aliases": [
+        "MLE"
+      ],
+      "source_refs": [
+        "prob_nist",
+        "prob_mit1805"
+      ]
+    },
+    {
+      "id": "prob.mle_steps",
+      "label": "最大似然估计步骤",
+      "kind": "detail",
+      "course": "prob",
+      "parent": "prob.mle",
+      "origin": "refined",
+      "original_labels": [
+        "似然函数取最大值(通常取对数)"
+      ],
+      "aliases": [
+        "对数似然"
+      ],
+      "source_refs": [
+        "prob_nist",
+        "prob_mit1805"
+      ]
+    },
+    {
+      "id": "prob.unbiasedness",
+      "label": "无偏性",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.estimation",
+      "origin": "refined",
+      "original_labels": [
+        "估计量的无偏性"
+      ],
+      "aliases": [
+        "Unbiased"
+      ],
+      "source_refs": [
+        "prob_nist",
+        "prob_mit1805"
+      ]
+    },
+    {
+      "id": "prob.efficiency",
+      "label": "有效性",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.estimation",
+      "origin": "retained",
+      "original_labels": [
+        "有效性"
+      ],
+      "aliases": [
+        "Efficiency"
+      ],
+      "source_refs": [
+        "prob_nist",
+        "prob_mit1805"
+      ]
+    },
+    {
+      "id": "prob.consistency",
+      "label": "相合性",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.estimation",
+      "origin": "retained",
+      "original_labels": [
+        "相合性"
+      ],
+      "aliases": [
+        "Consistency"
+      ],
+      "source_refs": [
+        "prob_nist",
+        "prob_mit1805"
+      ]
+    },
+    {
+      "id": "prob.interval_estimation",
+      "label": "区间估计",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.estimation",
+      "origin": "retained",
+      "original_labels": [
+        "区间估计"
+      ],
+      "aliases": [
+        "Interval Estimation"
+      ],
+      "source_refs": [
+        "prob_nist",
+        "prob_mit1805"
+      ]
+    },
+    {
+      "id": "prob.confidence_interval",
+      "label": "置信区间",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.estimation",
+      "origin": "retained",
+      "original_labels": [
+        "置信区间"
+      ],
+      "aliases": [
+        "Confidence Interval"
+      ],
+      "source_refs": [
+        "prob_nist",
+        "prob_mit1805"
+      ]
+    },
+    {
+      "id": "prob.mean_ci",
+      "label": "均值置信区间",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.estimation",
+      "origin": "retained",
+      "original_labels": [
+        "均值置信区间"
+      ],
+      "aliases": [
+        "均值区间"
+      ],
+      "source_refs": [
+        "prob_nist",
+        "prob_mit1805"
+      ]
+    },
+    {
+      "id": "prob.variance_ci",
+      "label": "方差置信区间",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.estimation",
+      "origin": "retained",
+      "original_labels": [
+        "方差置信区间"
+      ],
+      "aliases": [
+        "方差区间"
+      ],
+      "source_refs": [
+        "prob_nist",
+        "prob_mit1805"
+      ]
+    },
+    {
+      "id": "prob.proportion_ci",
+      "label": "比例置信区间",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.estimation",
+      "origin": "refined",
+      "original_labels": [
+        "发生概率p的置信区间"
+      ],
+      "aliases": [
+        "p 的置信区间"
+      ],
+      "source_refs": [
+        "prob_nist",
+        "prob_mit1805"
+      ]
+    },
+    {
+      "id": "prob.testing",
+      "label": "统计假设检验",
+      "kind": "module",
+      "course": "prob",
+      "parent": "course.prob",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "prob_nist",
+        "prob_mit1805"
+      ]
+    },
+    {
+      "id": "prob.hypothesis_testing",
+      "label": "假设检验",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.testing",
+      "origin": "refined",
+      "original_labels": [
+        "8.假设检验"
+      ],
+      "aliases": [
+        "Hypothesis Testing"
+      ],
+      "source_refs": [
+        "prob_nist",
+        "prob_mit1805"
+      ]
+    },
+    {
+      "id": "prob.null_alternative",
+      "label": "原假设与备择假设",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.testing",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "H0",
+        "H1"
+      ],
+      "source_refs": [
+        "prob_nist",
+        "prob_mit1805"
+      ]
+    },
+    {
+      "id": "prob.two_errors",
+      "label": "两类错误",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.testing",
+      "origin": "retained",
+      "original_labels": [
+        "两类错误"
+      ],
+      "aliases": [
+        "弃真",
+        "取伪"
+      ],
+      "source_refs": [
+        "prob_nist",
+        "prob_mit1805"
+      ]
+    },
+    {
+      "id": "prob.significance_level",
+      "label": "显著性水平",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.testing",
+      "origin": "retained",
+      "original_labels": [
+        "显著性水平"
+      ],
+      "aliases": [
+        "α"
+      ],
+      "source_refs": [
+        "prob_nist",
+        "prob_mit1805"
+      ]
+    },
+    {
+      "id": "prob.test_statistic",
+      "label": "检验统计量",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.testing",
+      "origin": "retained",
+      "original_labels": [
+        "检验统计量"
+      ],
+      "aliases": [
+        "Test Statistic"
+      ],
+      "source_refs": [
+        "prob_nist",
+        "prob_mit1805"
+      ]
+    },
+    {
+      "id": "prob.rejection_region",
+      "label": "拒绝域",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.testing",
+      "origin": "retained",
+      "original_labels": [
+        "拒绝域"
+      ],
+      "aliases": [
+        "Rejection Region"
+      ],
+      "source_refs": [
+        "prob_nist",
+        "prob_mit1805"
+      ]
+    },
+    {
+      "id": "prob.p_value",
+      "label": "p 值",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.testing",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "p-value"
+      ],
+      "source_refs": [
+        "prob_nist",
+        "prob_mit1805"
+      ]
+    },
+    {
+      "id": "prob.one_two_sided",
+      "label": "单侧与双侧检验",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.testing",
+      "origin": "refined",
+      "original_labels": [
+        "单边检验"
+      ],
+      "aliases": [
+        "单边检验",
+        "双边检验"
+      ],
+      "source_refs": [
+        "prob_nist",
+        "prob_mit1805"
+      ]
+    },
+    {
+      "id": "prob.mean_test",
+      "label": "均值检验",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.testing",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Z 检验",
+        "t 检验"
+      ],
+      "source_refs": [
+        "prob_nist",
+        "prob_mit1805"
+      ]
+    },
+    {
+      "id": "prob.variance_test",
+      "label": "方差检验",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.testing",
+      "origin": "refined",
+      "original_labels": [
+        "均值未知(卡方检验)"
+      ],
+      "aliases": [
+        "χ² 检验"
+      ],
+      "source_refs": [
+        "prob_nist",
+        "prob_mit1805"
+      ]
+    },
+    {
+      "id": "prob.two_sample_test",
+      "label": "两个总体检验",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.testing",
+      "origin": "refined",
+      "original_labels": [
+        "两个正态总体",
+        "两个总体(均值差)"
+      ],
+      "aliases": [
+        "t 检验",
+        "F 检验"
+      ],
+      "source_refs": [
+        "prob_nist",
+        "prob_mit1805"
+      ]
+    },
+    {
+      "id": "prob.goodness_of_fit",
+      "label": "拟合优度检验",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.testing",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "χ² 拟合"
+      ],
+      "source_refs": [
+        "prob_nist",
+        "prob_mit1805"
+      ]
+    },
+    {
+      "id": "prob.independence_test",
+      "label": "独立性检验",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.testing",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "列联表"
+      ],
+      "source_refs": [
+        "prob_nist",
+        "prob_mit1805"
+      ]
+    },
+    {
+      "id": "prob.hypothesis_steps",
+      "label": "假设检验流程",
+      "kind": "detail",
+      "course": "prob",
+      "parent": "prob.hypothesis_testing",
+      "origin": "refined",
+      "original_labels": [
+        "拒绝域"
+      ],
+      "aliases": [
+        "提出假设",
+        "拒绝域"
+      ],
+      "source_refs": [
+        "prob_nist",
+        "prob_mit1805"
+      ]
+    },
+    {
+      "id": "prob.regression",
+      "label": "回归分析与方差分析",
+      "kind": "module",
+      "course": "prob",
+      "parent": "course.prob",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "prob_nist",
+        "prob_isl"
+      ]
+    },
+    {
+      "id": "prob.correlation",
+      "label": "相关关系",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.regression",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Correlation"
+      ],
+      "source_refs": [
+        "prob_nist",
+        "prob_isl"
+      ]
+    },
+    {
+      "id": "prob.simple_linear_regression",
+      "label": "一元线性回归",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.regression",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Simple Linear Regression"
+      ],
+      "source_refs": [
+        "prob_nist",
+        "prob_isl"
+      ]
+    },
+    {
+      "id": "prob.ols",
+      "label": "最小二乘估计",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.regression",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "OLS"
+      ],
+      "source_refs": [
+        "prob_nist",
+        "prob_isl"
+      ]
+    },
+    {
+      "id": "prob.ols_derivation",
+      "label": "最小二乘推导",
+      "kind": "detail",
+      "course": "prob",
+      "parent": "prob.ols",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "正规方程"
+      ],
+      "source_refs": [
+        "prob_nist",
+        "prob_isl"
+      ]
+    },
+    {
+      "id": "prob.regression_significance",
+      "label": "回归显著性检验",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.regression",
+      "origin": "refined",
+      "original_labels": [
+        "显著性检验"
+      ],
+      "aliases": [
+        "F 检验",
+        "t 检验"
+      ],
+      "source_refs": [
+        "prob_nist",
+        "prob_isl"
+      ]
+    },
+    {
+      "id": "prob.prediction",
+      "label": "预测与区间",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.regression",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Prediction Interval"
+      ],
+      "source_refs": [
+        "prob_nist",
+        "prob_isl"
+      ]
+    },
+    {
+      "id": "prob.multiple_regression",
+      "label": "多元线性回归",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.regression",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Multiple Regression"
+      ],
+      "source_refs": [
+        "prob_nist",
+        "prob_isl"
+      ]
+    },
+    {
+      "id": "prob.one_way_anova",
+      "label": "单因素方差分析",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.regression",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "One-way ANOVA"
+      ],
+      "source_refs": [
+        "prob_nist",
+        "prob_isl"
+      ]
+    },
+    {
+      "id": "prob.two_way_anova",
+      "label": "双因素方差分析",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.regression",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Two-way ANOVA"
+      ],
+      "source_refs": [
+        "prob_nist",
+        "prob_isl"
+      ]
+    },
+    {
+      "id": "prob.design_of_experiments",
+      "label": "试验设计",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.regression",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "DOE"
+      ],
+      "source_refs": [
+        "prob_nist",
+        "prob_isl"
+      ]
+    },
+    {
+      "id": "prob.bayes_stochastic",
+      "label": "贝叶斯统计与随机过程初步",
+      "kind": "module",
+      "course": "prob",
+      "parent": "course.prob",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "prob_bishop",
+        "prob_isl"
+      ]
+    },
+    {
+      "id": "prob.prior",
+      "label": "先验分布",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.bayes_stochastic",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Prior"
+      ],
+      "source_refs": [
+        "prob_bishop",
+        "prob_isl"
+      ]
+    },
+    {
+      "id": "prob.posterior",
+      "label": "后验分布",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.bayes_stochastic",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Posterior"
+      ],
+      "source_refs": [
+        "prob_bishop",
+        "prob_isl"
+      ]
+    },
+    {
+      "id": "prob.conjugate_prior",
+      "label": "共轭先验",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.bayes_stochastic",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Conjugate Prior"
+      ],
+      "source_refs": [
+        "prob_bishop",
+        "prob_isl"
+      ]
+    },
+    {
+      "id": "prob.bayesian_estimation",
+      "label": "贝叶斯估计",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.bayes_stochastic",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Bayes Estimator"
+      ],
+      "source_refs": [
+        "prob_bishop",
+        "prob_isl"
+      ]
+    },
+    {
+      "id": "prob.markov_chain",
+      "label": "马尔可夫链",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.bayes_stochastic",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Markov Chain"
+      ],
+      "source_refs": [
+        "prob_bishop",
+        "prob_isl"
+      ]
+    },
+    {
+      "id": "prob.transition_matrix",
+      "label": "转移概率矩阵",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.bayes_stochastic",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Transition Matrix"
+      ],
+      "source_refs": [
+        "prob_bishop",
+        "prob_isl"
+      ]
+    },
+    {
+      "id": "prob.stationary_distribution",
+      "label": "平稳分布",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.bayes_stochastic",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Stationary Distribution"
+      ],
+      "source_refs": [
+        "prob_bishop",
+        "prob_isl"
+      ]
+    },
+    {
+      "id": "prob.poisson_process",
+      "label": "泊松过程",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.bayes_stochastic",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Poisson Process"
+      ],
+      "source_refs": [
+        "prob_bishop",
+        "prob_isl"
+      ]
+    },
+    {
+      "id": "prob.stochastic_process",
+      "label": "随机过程",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.bayes_stochastic",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Stochastic Process"
+      ],
+      "source_refs": [
+        "prob_bishop",
+        "prob_isl"
+      ]
+    },
+    {
+      "id": "prob.monte_carlo",
+      "label": "蒙特卡洛方法",
+      "kind": "concept",
+      "course": "prob",
+      "parent": "prob.bayes_stochastic",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Monte Carlo"
+      ],
+      "source_refs": [
+        "prob_bishop",
+        "prob_isl"
+      ]
+    }
+  ],
+  "summary": {
+    "course": {
+      "id": "prob",
+      "label": "概率论与数理统计",
+      "domain": "math",
+      "color_dark": "#c9a27a",
+      "color_light": "#7a5636",
+      "principles": [
+        "按“概率—随机变量—多维—数字特征—极限—抽样—估计—检验—回归—贝叶斯/随机过程”组织。",
+        "公式推导不单独成点，重点放在定义、性质、适用条件与直觉。",
+        "概率部分与数理统计分开：前五章回答“怎么描述随机性”，后五章回答“怎么从样本推断总体”。",
+        "补回归、方差分析、贝叶斯与随机过程，和 AI、数据挖掘、数据库代价估算衔接。",
+        "细分节点只给需要展开的流程：贝叶斯推断、最大似然步骤、假设检验流程、最小二乘推导。"
+      ],
+      "sources": [
+        {
+          "id": "prob_mit1805",
+          "title": "MIT 18.05：Introduction to Probability and Statistics",
+          "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2014/",
+          "note": "概率、随机变量、估计与假设检验的课程主线。"
+        },
+        {
+          "id": "prob_blitzstein",
+          "title": "Introduction to Probability（Blitzstein & Hwang）",
+          "url": "https://probabilitybook.net/",
+          "note": "条件概率、随机变量、期望与极限定理的教材依据。"
+        },
+        {
+          "id": "prob_nist",
+          "title": "NIST/SEMATECH e-Handbook of Statistical Methods",
+          "url": "https://www.itl.nist.gov/div898/handbook/",
+          "note": "抽样分布、估计、假设检验、回归与方差分析。"
+        },
+        {
+          "id": "prob_isl",
+          "title": "Introduction to Statistical Learning",
+          "url": "https://www.statlearning.com/",
+          "note": "回归、分类与统计学习的应用参考。"
+        },
+        {
+          "id": "prob_bishop",
+          "title": "Pattern Recognition and Machine Learning",
+          "url": "https://www.microsoft.com/en-us/research/publication/pattern-recognition-machine-learning/",
+          "note": "贝叶斯视角、概率图模型与机器学习衔接。"
+        }
+      ],
+      "modules": [
+        [
+          "intro",
+          "概率论基本概念",
+          [
+            "prob_mit1805",
+            "prob_blitzstein"
+          ],
+          [
+            [
+              "random_experiment",
+              "随机试验",
+              [
+                "Random Experiment"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "sample_space",
+              "样本空间",
+              [
+                "Sample Space"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "random_event",
+              "随机事件",
+              [
+                "Event"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "event_relations",
+              "事件的关系与运算",
+              [
+                "事件运算"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "probability_axioms",
+              "概率的定义与公理",
+              [
+                "概率公理",
+                "可列可加性"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "classical_probability",
+              "古典概型",
+              [
+                "等可能概型"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "geometric_probability",
+              "几何概型",
+              [
+                "Geometric Probability"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "conditional_probability",
+              "条件概率",
+              [
+                "Conditional Probability"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "multiplication_formula",
+              "乘法公式",
+              [
+                "乘法定理"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "total_probability",
+              "全概率公式",
+              [
+                "Law of Total Probability"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "bayes_formula",
+              "贝叶斯公式",
+              [
+                "Bayes' Theorem"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "bayes_process",
+              "贝叶斯推断流程",
+              [
+                "先验",
+                "后验"
+              ],
+              "detail",
+              "prob.bayes_formula"
+            ],
+            [
+              "independence",
+              "事件独立性",
+              [
+                "Independent Events"
+              ],
+              "concept",
+              null
+            ]
+          ]
+        ],
+        [
+          "random_variables",
+          "随机变量及其分布",
+          [
+            "prob_mit1805",
+            "prob_blitzstein"
+          ],
+          [
+            [
+              "random_variable",
+              "随机变量",
+              [
+                "Random Variable"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "distribution_function",
+              "分布函数",
+              [
+                "CDF"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "discrete_variable",
+              "离散型随机变量",
+              [
+                "分布列"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "bernoulli",
+              "0-1 分布",
+              [
+                "伯努利分布"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "binomial",
+              "二项分布",
+              [
+                "Binomial"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "poisson",
+              "泊松分布",
+              [
+                "Poisson"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "geometric",
+              "几何分布",
+              [
+                "Geometric"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "hypergeometric",
+              "超几何分布",
+              [
+                "Hypergeometric"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "continuous_variable",
+              "连续型随机变量",
+              [
+                "概率密度"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "uniform",
+              "均匀分布",
+              [
+                "Uniform"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "exponential",
+              "指数分布",
+              [
+                "Exponential"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "normal",
+              "正态分布",
+              [
+                "Normal",
+                "高斯分布"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "standard_normal",
+              "标准正态分布",
+              [
+                "Standard Normal"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "function_distribution",
+              "随机变量函数的分布",
+              [
+                "随机变量函数"
+              ],
+              "concept",
+              null
+            ]
+          ]
+        ],
+        [
+          "multivariate",
+          "多维随机变量及其分布",
+          [
+            "prob_mit1805",
+            "prob_blitzstein"
+          ],
+          [
+            [
+              "two_dim_variable",
+              "二维随机变量",
+              [
+                "二维随机向量"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "joint_distribution",
+              "联合分布",
+              [
+                "联合分布函数"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "marginal_distribution",
+              "边缘分布",
+              [
+                "Marginal Distribution"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "conditional_distribution",
+              "条件分布",
+              [
+                "Conditional Distribution"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "variable_independence",
+              "随机变量独立性",
+              [
+                "Independent Variables"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "bivariate_normal",
+              "二维正态分布",
+              [
+                "Bivariate Normal"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "sum_distribution",
+              "和的分布",
+              [
+                "Z=X+Y"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "quotient_product",
+              "商与积的分布",
+              [
+                "Z=Y/X",
+                "Z=XY"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "max_min_distribution",
+              "最大值与最小值分布",
+              [
+                "M=max",
+                "N=min"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "convolution",
+              "卷积公式",
+              [
+                "Convolution"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "random_vector",
+              "n 维随机向量",
+              [
+                "随机向量"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "variable_transform",
+              "随机变量变换",
+              [
+                "雅可比"
+              ],
+              "concept",
+              null
+            ]
+          ]
+        ],
+        [
+          "numerical_characteristics",
+          "随机变量的数字特征",
+          [
+            "prob_mit1805",
+            "prob_blitzstein"
+          ],
+          [
+            [
+              "expectation",
+              "数学期望",
+              [
+                "Expectation",
+                "均值"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "expectation_properties",
+              "期望的性质",
+              [
+                "线性性"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "function_expectation",
+              "随机变量函数的期望",
+              [
+                "LOTUS"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "variance",
+              "方差",
+              [
+                "Variance"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "variance_properties",
+              "方差的性质",
+              [
+                "方差公式"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "standard_deviation",
+              "标准差",
+              [
+                "Standard Deviation"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "moments",
+              "矩",
+              [
+                "原点矩",
+                "中心矩"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "covariance",
+              "协方差",
+              [
+                "Covariance"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "correlation_coefficient",
+              "相关系数",
+              [
+                "Correlation"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "uncorrelated",
+              "不相关与独立",
+              [
+                "Uncorrelated"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "conditional_expectation",
+              "条件期望",
+              [
+                "Conditional Expectation"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "covariance_matrix",
+              "协方差矩阵",
+              [
+                "Covariance Matrix"
+              ],
+              "concept",
+              null
+            ]
+          ]
+        ],
+        [
+          "limit_theorems",
+          "大数定律与中心极限定理",
+          [
+            "prob_mit1805",
+            "prob_blitzstein"
+          ],
+          [
+            [
+              "convergence_probability",
+              "依概率收敛",
+              [
+                "Convergence in Probability"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "chebyshev_inequality",
+              "切比雪夫不等式",
+              [
+                "Chebyshev"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "bernoulli_lln",
+              "伯努利大数定律",
+              [
+                "Bernoulli LLN"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "khinchin_lln",
+              "辛钦大数定律",
+              [
+                "Khinchin LLN"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "clt",
+              "中心极限定理",
+              [
+                "CLT"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "iid_clt",
+              "独立同分布中心极限定理",
+              [
+                "i.i.d. CLT"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "demoivre_laplace",
+              "棣莫弗-拉普拉斯定理",
+              [
+                "De Moivre-Laplace"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "lyapunov",
+              "李雅普诺夫定理",
+              [
+                "Lyapunov CLT"
+              ],
+              "concept",
+              null
+            ]
+          ]
+        ],
+        [
+          "sampling",
+          "样本及抽样分布",
+          [
+            "prob_mit1805",
+            "prob_nist"
+          ],
+          [
+            [
+              "population_sample",
+              "总体与样本",
+              [
+                "Population",
+                "Sample"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "simple_random_sample",
+              "简单随机样本",
+              [
+                "i.i.d. 样本"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "statistic",
+              "统计量",
+              [
+                "Statistic"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "sample_mean",
+              "样本均值",
+              [
+                "Sample Mean"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "sample_variance",
+              "样本方差",
+              [
+                "Sample Variance"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "sample_moments",
+              "样本矩",
+              [
+                "Sample Moments"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "empirical_distribution",
+              "经验分布函数",
+              [
+                "Empirical CDF"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "chi_square",
+              "χ² 分布",
+              [
+                "卡方分布"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "t_distribution",
+              "t 分布",
+              [
+                "Student's t"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "f_distribution",
+              "F 分布",
+              [
+                "F Distribution"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "sampling_distribution",
+              "抽样分布",
+              [
+                "Sampling Distribution"
+              ],
+              "concept",
+              null
+            ]
+          ]
+        ],
+        [
+          "estimation",
+          "参数估计",
+          [
+            "prob_nist",
+            "prob_mit1805"
+          ],
+          [
+            [
+              "point_estimation",
+              "点估计",
+              [
+                "Point Estimation"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "moment_estimation",
+              "矩估计法",
+              [
+                "Method of Moments"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "mle",
+              "最大似然估计",
+              [
+                "MLE"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "mle_steps",
+              "最大似然估计步骤",
+              [
+                "对数似然"
+              ],
+              "detail",
+              "prob.mle"
+            ],
+            [
+              "unbiasedness",
+              "无偏性",
+              [
+                "Unbiased"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "efficiency",
+              "有效性",
+              [
+                "Efficiency"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "consistency",
+              "相合性",
+              [
+                "Consistency"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "interval_estimation",
+              "区间估计",
+              [
+                "Interval Estimation"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "confidence_interval",
+              "置信区间",
+              [
+                "Confidence Interval"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "mean_ci",
+              "均值置信区间",
+              [
+                "均值区间"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "variance_ci",
+              "方差置信区间",
+              [
+                "方差区间"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "proportion_ci",
+              "比例置信区间",
+              [
+                "p 的置信区间"
+              ],
+              "concept",
+              null
+            ]
+          ]
+        ],
+        [
+          "testing",
+          "统计假设检验",
+          [
+            "prob_nist",
+            "prob_mit1805"
+          ],
+          [
+            [
+              "hypothesis_testing",
+              "假设检验",
+              [
+                "Hypothesis Testing"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "null_alternative",
+              "原假设与备择假设",
+              [
+                "H0",
+                "H1"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "two_errors",
+              "两类错误",
+              [
+                "弃真",
+                "取伪"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "significance_level",
+              "显著性水平",
+              [
+                "α"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "test_statistic",
+              "检验统计量",
+              [
+                "Test Statistic"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "rejection_region",
+              "拒绝域",
+              [
+                "Rejection Region"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "p_value",
+              "p 值",
+              [
+                "p-value"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "one_two_sided",
+              "单侧与双侧检验",
+              [
+                "单边检验",
+                "双边检验"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "mean_test",
+              "均值检验",
+              [
+                "Z 检验",
+                "t 检验"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "variance_test",
+              "方差检验",
+              [
+                "χ² 检验"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "two_sample_test",
+              "两个总体检验",
+              [
+                "t 检验",
+                "F 检验"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "goodness_of_fit",
+              "拟合优度检验",
+              [
+                "χ² 拟合"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "independence_test",
+              "独立性检验",
+              [
+                "列联表"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "hypothesis_steps",
+              "假设检验流程",
+              [
+                "提出假设",
+                "拒绝域"
+              ],
+              "detail",
+              "prob.hypothesis_testing"
+            ]
+          ]
+        ],
+        [
+          "regression",
+          "回归分析与方差分析",
+          [
+            "prob_nist",
+            "prob_isl"
+          ],
+          [
+            [
+              "correlation",
+              "相关关系",
+              [
+                "Correlation"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "simple_linear_regression",
+              "一元线性回归",
+              [
+                "Simple Linear Regression"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "ols",
+              "最小二乘估计",
+              [
+                "OLS"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "ols_derivation",
+              "最小二乘推导",
+              [
+                "正规方程"
+              ],
+              "detail",
+              "prob.ols"
+            ],
+            [
+              "regression_significance",
+              "回归显著性检验",
+              [
+                "F 检验",
+                "t 检验"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "prediction",
+              "预测与区间",
+              [
+                "Prediction Interval"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "multiple_regression",
+              "多元线性回归",
+              [
+                "Multiple Regression"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "one_way_anova",
+              "单因素方差分析",
+              [
+                "One-way ANOVA"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "two_way_anova",
+              "双因素方差分析",
+              [
+                "Two-way ANOVA"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "design_of_experiments",
+              "试验设计",
+              [
+                "DOE"
+              ],
+              "concept",
+              null
+            ]
+          ]
+        ],
+        [
+          "bayes_stochastic",
+          "贝叶斯统计与随机过程初步",
+          [
+            "prob_bishop",
+            "prob_isl"
+          ],
+          [
+            [
+              "prior",
+              "先验分布",
+              [
+                "Prior"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "posterior",
+              "后验分布",
+              [
+                "Posterior"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "conjugate_prior",
+              "共轭先验",
+              [
+                "Conjugate Prior"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "bayesian_estimation",
+              "贝叶斯估计",
+              [
+                "Bayes Estimator"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "markov_chain",
+              "马尔可夫链",
+              [
+                "Markov Chain"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "transition_matrix",
+              "转移概率矩阵",
+              [
+                "Transition Matrix"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "stationary_distribution",
+              "平稳分布",
+              [
+                "Stationary Distribution"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "poisson_process",
+              "泊松过程",
+              [
+                "Poisson Process"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "stochastic_process",
+              "随机过程",
+              [
+                "Stochastic Process"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "monte_carlo",
+              "蒙特卡洛方法",
+              [
+                "Monte Carlo"
+              ],
+              "concept",
+              null
+            ]
+          ]
+        ]
+      ]
+    },
+    "modules": 10,
+    "knowledge_points": 116,
+    "details": 4,
+    "from_svg": 85,
+    "added": 31,
+    "per_module": [
+      {
+        "module": "prob.intro",
+        "label": "概率论基本概念",
+        "points": 13
+      },
+      {
+        "module": "prob.random_variables",
+        "label": "随机变量及其分布",
+        "points": 14
+      },
+      {
+        "module": "prob.multivariate",
+        "label": "多维随机变量及其分布",
+        "points": 12
+      },
+      {
+        "module": "prob.numerical_characteristics",
+        "label": "随机变量的数字特征",
+        "points": 12
+      },
+      {
+        "module": "prob.limit_theorems",
+        "label": "大数定律与中心极限定理",
+        "points": 8
+      },
+      {
+        "module": "prob.sampling",
+        "label": "样本及抽样分布",
+        "points": 11
+      },
+      {
+        "module": "prob.estimation",
+        "label": "参数估计",
+        "points": 12
+      },
+      {
+        "module": "prob.testing",
+        "label": "统计假设检验",
+        "points": 14
+      },
+      {
+        "module": "prob.regression",
+        "label": "回归分析与方差分析",
+        "points": 10
+      },
+      {
+        "module": "prob.bayes_stochastic",
+        "label": "贝叶斯统计与随机过程初步",
+        "points": 10
+      }
+    ],
+    "errors": []
+  }
+}

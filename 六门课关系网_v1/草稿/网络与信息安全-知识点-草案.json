@@ -1,0 +1,2182 @@
+{
+  "note": "网络与信息安全课程知识点草案：只含课程、模块与知识点节点，不含关系；确认后再合并进 data/knowledge-graph.json。",
+  "course": {
+    "id": "sec",
+    "label": "网络与信息安全",
+    "domain": "software",
+    "color_dark": "#d97b7b",
+    "color_light": "#8f3a3a"
+  },
+  "sources": [
+    {
+      "id": "sec_nist_csf",
+      "title": "NIST Cybersecurity Framework 2.0",
+      "url": "https://www.nist.gov/cyberframework",
+      "note": "识别、保护、检测、响应、恢复的安全治理框架。"
+    },
+    {
+      "id": "sec_nist_crypto",
+      "title": "NIST SP 800-57：Key Management",
+      "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final",
+      "note": "密钥生命周期、密码算法选择与密钥管理。"
+    },
+    {
+      "id": "sec_owasp",
+      "title": "OWASP Top 10",
+      "url": "https://owasp.org/www-project-top-ten/",
+      "note": "Web 应用主要风险类别与防护要点。"
+    },
+    {
+      "id": "sec_rfc_tls",
+      "title": "RFC 8446（TLS 1.3）",
+      "url": "https://www.rfc-editor.org/rfc/rfc8446.html",
+      "note": "TLS 握手、记录层与证书认证。"
+    },
+    {
+      "id": "sec_rfc_ipsec",
+      "title": "RFC 4301（IPsec）",
+      "url": "https://www.rfc-editor.org/rfc/rfc4301.html",
+      "note": "IPsec 架构、AH/ESP 与安全关联。"
+    },
+    {
+      "id": "sec_rfc_pki",
+      "title": "RFC 5280（X.509 PKI）",
+      "url": "https://www.rfc-editor.org/rfc/rfc5280.html",
+      "note": "证书、CA、证书路径与吊销。"
+    },
+    {
+      "id": "sec_mitre",
+      "title": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/",
+      "note": "攻击战术、技术与威胁情报的通用语言。"
+    },
+    {
+      "id": "sec_iso27001",
+      "title": "ISO/IEC 27001",
+      "url": "https://www.iso.org/standard/27001",
+      "note": "信息安全管理体系、风险处置与控制措施。"
+    },
+    {
+      "id": "sec_cis",
+      "title": "CIS Benchmarks",
+      "url": "https://www.cisecurity.org/cis-benchmarks",
+      "note": "操作系统与云平台的安全加固基线。"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "sec.intro",
+      "label": "信息安全概述与体系",
+      "kind": "module",
+      "course": "sec",
+      "parent": "course.sec",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "sec_nist_csf",
+        "sec_iso27001"
+      ]
+    },
+    {
+      "id": "sec.information_security",
+      "label": "信息安全基础",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.intro",
+      "origin": "refined",
+      "original_labels": [
+        "网络与信息安全",
+        "信息安全技术"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "sec_nist_csf"
+      ]
+    },
+    {
+      "id": "sec.cia",
+      "label": "CIA 三要素",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.intro",
+      "origin": "refined",
+      "original_labels": [
+        "机密性",
+        "完整性"
+      ],
+      "aliases": [
+        "CIA"
+      ],
+      "source_refs": [
+        "sec_nist_csf"
+      ]
+    },
+    {
+      "id": "sec.threat_vulnerability",
+      "label": "威胁与脆弱性",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.intro",
+      "origin": "refined",
+      "original_labels": [
+        "风险和隐患"
+      ],
+      "aliases": [
+        "威胁",
+        "脆弱性",
+        "风险"
+      ],
+      "source_refs": [
+        "sec_nist_csf"
+      ]
+    },
+    {
+      "id": "sec.attack_surface",
+      "label": "攻击面",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.intro",
+      "origin": "refined",
+      "original_labels": [
+        "攻击技术",
+        "网络攻击技术"
+      ],
+      "aliases": [
+        "攻击面"
+      ],
+      "source_refs": [
+        "sec_mitre"
+      ]
+    },
+    {
+      "id": "sec.kill_chain",
+      "label": "攻击链",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.intro",
+      "origin": "refined",
+      "original_labels": [
+        "攻击技术"
+      ],
+      "aliases": [
+        "Kill Chain",
+        "ATT&CK"
+      ],
+      "source_refs": [
+        "sec_mitre"
+      ]
+    },
+    {
+      "id": "sec.security_service",
+      "label": "安全服务",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.intro",
+      "origin": "retained",
+      "original_labels": [
+        "安全服务"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "sec_nist_csf"
+      ]
+    },
+    {
+      "id": "sec.security_mechanism",
+      "label": "安全机制",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.intro",
+      "origin": "retained",
+      "original_labels": [
+        "安全机制"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "sec_nist_csf"
+      ]
+    },
+    {
+      "id": "sec.security_arch",
+      "label": "安全体系结构",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.intro",
+      "origin": "refined",
+      "original_labels": [
+        "信息安全体系框架"
+      ],
+      "aliases": [
+        "OSI 安全体系"
+      ],
+      "source_refs": [
+        "sec_nist_csf"
+      ]
+    },
+    {
+      "id": "sec.defense_in_depth",
+      "label": "纵深防御",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.intro",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Defense in Depth"
+      ],
+      "source_refs": [
+        "sec_nist_csf"
+      ]
+    },
+    {
+      "id": "sec.security_model",
+      "label": "安全模型",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.intro",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "BLP",
+        "Biba"
+      ],
+      "source_refs": [
+        "sec_iso27001"
+      ]
+    },
+    {
+      "id": "sec.crypto",
+      "label": "密码学基础",
+      "kind": "module",
+      "course": "sec",
+      "parent": "course.sec",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "sec_nist_crypto",
+        "sec_rfc_pki"
+      ]
+    },
+    {
+      "id": "sec.cryptography",
+      "label": "密码学",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.crypto",
+      "origin": "refined",
+      "original_labels": [
+        "密码学概述"
+      ],
+      "aliases": [
+        "Cryptography"
+      ],
+      "source_refs": [
+        "sec_nist_crypto"
+      ]
+    },
+    {
+      "id": "sec.classical_cipher",
+      "label": "古典密码",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.crypto",
+      "origin": "refined",
+      "original_labels": [
+        "古典密码",
+        "移位密码",
+        "代替密码"
+      ],
+      "aliases": [
+        "凯撒密码",
+        "维吉尼亚密码"
+      ],
+      "source_refs": [
+        "sec_nist_crypto"
+      ]
+    },
+    {
+      "id": "sec.symmetric_crypto",
+      "label": "对称密码",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.crypto",
+      "origin": "refined",
+      "original_labels": [
+        "对称式加密",
+        "对称密码算法"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "sec_nist_crypto"
+      ]
+    },
+    {
+      "id": "sec.block_cipher",
+      "label": "分组密码",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.crypto",
+      "origin": "refined",
+      "original_labels": [
+        "分组密码",
+        "DES"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "sec_nist_crypto"
+      ]
+    },
+    {
+      "id": "sec.stream_cipher",
+      "label": "流密码",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.crypto",
+      "origin": "retained",
+      "original_labels": [
+        "流密码"
+      ],
+      "aliases": [
+        "Stream Cipher"
+      ],
+      "source_refs": [
+        "sec_nist_crypto"
+      ]
+    },
+    {
+      "id": "sec.asymmetric_crypto",
+      "label": "非对称密码",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.crypto",
+      "origin": "refined",
+      "original_labels": [
+        "非对称密钥",
+        "RSA算法"
+      ],
+      "aliases": [
+        "公钥密码"
+      ],
+      "source_refs": [
+        "sec_nist_crypto"
+      ]
+    },
+    {
+      "id": "sec.hash_function",
+      "label": "密码哈希函数",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.crypto",
+      "origin": "refined",
+      "original_labels": [
+        "散列算法"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "sec_nist_crypto"
+      ]
+    },
+    {
+      "id": "sec.mac",
+      "label": "消息认证码",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.crypto",
+      "origin": "refined",
+      "original_labels": [
+        "消息认证",
+        "认证性"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "sec_nist_crypto"
+      ]
+    },
+    {
+      "id": "sec.digital_signature",
+      "label": "数字签名",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.crypto",
+      "origin": "refined",
+      "original_labels": [
+        "数字签名",
+        "数字签名机制"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "sec_nist_crypto"
+      ]
+    },
+    {
+      "id": "sec.key_exchange",
+      "label": "密钥交换",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.crypto",
+      "origin": "refined",
+      "original_labels": [
+        "密钥交换",
+        "密钥分配"
+      ],
+      "aliases": [
+        "Diffie-Hellman"
+      ],
+      "source_refs": [
+        "sec_nist_crypto"
+      ]
+    },
+    {
+      "id": "sec.key_management",
+      "label": "密钥生命周期管理",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.crypto",
+      "origin": "refined",
+      "original_labels": [
+        "密钥管理技术"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "sec_nist_crypto"
+      ]
+    },
+    {
+      "id": "sec.cryptanalysis",
+      "label": "密码分析",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.crypto",
+      "origin": "refined",
+      "original_labels": [
+        "密码算法的安全性"
+      ],
+      "aliases": [
+        "密码分析学"
+      ],
+      "source_refs": [
+        "sec_nist_crypto"
+      ]
+    },
+    {
+      "id": "sec.auth",
+      "label": "认证与访问控制",
+      "kind": "module",
+      "course": "sec",
+      "parent": "course.sec",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "sec_rfc_pki",
+        "sec_nist_crypto"
+      ]
+    },
+    {
+      "id": "sec.identity_auth",
+      "label": "身份鉴别",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.auth",
+      "origin": "refined",
+      "original_labels": [
+        "身份认证",
+        "身份认证概念"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "sec_rfc_pki"
+      ]
+    },
+    {
+      "id": "sec.password_auth",
+      "label": "口令认证",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.auth",
+      "origin": "refined",
+      "original_labels": [
+        "静态密码方式"
+      ],
+      "aliases": [
+        "静态密码"
+      ],
+      "source_refs": [
+        "sec_nist_crypto"
+      ]
+    },
+    {
+      "id": "sec.mfa",
+      "label": "多因素认证",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.auth",
+      "origin": "refined",
+      "original_labels": [
+        "动态口令认证"
+      ],
+      "aliases": [
+        "MFA",
+        "动态口令"
+      ],
+      "source_refs": [
+        "sec_nist_crypto"
+      ]
+    },
+    {
+      "id": "sec.biometric_auth",
+      "label": "生物认证",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.auth",
+      "origin": "refined",
+      "original_labels": [
+        "声音识别技术",
+        "认证技术的种类"
+      ],
+      "aliases": [
+        "指纹",
+        "人脸"
+      ],
+      "source_refs": [
+        "sec_nist_crypto"
+      ]
+    },
+    {
+      "id": "sec.kerberos",
+      "label": "Kerberos",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.auth",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "sec_rfc_pki"
+      ]
+    },
+    {
+      "id": "sec.sso",
+      "label": "单点登录 SSO",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.auth",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "SSO"
+      ],
+      "source_refs": [
+        "sec_rfc_pki"
+      ]
+    },
+    {
+      "id": "sec.pki",
+      "label": "公钥基础设施 PKI",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.auth",
+      "origin": "refined",
+      "original_labels": [
+        "PKI的组成",
+        "公钥体系"
+      ],
+      "aliases": [
+        "PKI"
+      ],
+      "source_refs": [
+        "sec_rfc_pki"
+      ]
+    },
+    {
+      "id": "sec.digital_certificate",
+      "label": "数字证书",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.auth",
+      "origin": "refined",
+      "original_labels": [
+        "数字证书",
+        "证书查询"
+      ],
+      "aliases": [
+        "X.509"
+      ],
+      "source_refs": [
+        "sec_rfc_pki"
+      ]
+    },
+    {
+      "id": "sec.access_control",
+      "label": "访问控制",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.auth",
+      "origin": "refined",
+      "original_labels": [
+        "访问控制",
+        "访问控制技术"
+      ],
+      "aliases": [
+        "Access Control"
+      ],
+      "source_refs": [
+        "sec_nist_csf"
+      ]
+    },
+    {
+      "id": "sec.dac_mac",
+      "label": "自主与强制访问控制",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.auth",
+      "origin": "refined",
+      "original_labels": [
+        "访问控制的模式"
+      ],
+      "aliases": [
+        "自主访问控制",
+        "强制访问控制"
+      ],
+      "source_refs": [
+        "sec_iso27001"
+      ]
+    },
+    {
+      "id": "sec.rbac_abac",
+      "label": "RBAC 与 ABAC",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.auth",
+      "origin": "refined",
+      "original_labels": [
+        "基于角色的策略",
+        "基于身份的策略"
+      ],
+      "aliases": [
+        "RBAC",
+        "ABAC"
+      ],
+      "source_refs": [
+        "sec_nist_csf"
+      ]
+    },
+    {
+      "id": "sec.zero_trust",
+      "label": "零信任安全",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.auth",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "sec_nist_csf"
+      ]
+    },
+    {
+      "id": "sec.zero_trust_arch",
+      "label": "零信任架构",
+      "kind": "detail",
+      "course": "sec",
+      "parent": "sec.zero_trust",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "SDP",
+        "微隔离"
+      ],
+      "source_refs": [
+        "sec_nist_csf"
+      ]
+    },
+    {
+      "id": "sec.network",
+      "label": "网络与协议安全",
+      "kind": "module",
+      "course": "sec",
+      "parent": "course.sec",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "sec_rfc_tls",
+        "sec_rfc_ipsec"
+      ]
+    },
+    {
+      "id": "sec.network_attack",
+      "label": "网络攻击",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.network",
+      "origin": "refined",
+      "original_labels": [
+        "网络攻击技术",
+        "攻击技术"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "sec_mitre"
+      ]
+    },
+    {
+      "id": "sec.scan_sniff",
+      "label": "扫描与嗅探",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.network",
+      "origin": "refined",
+      "original_labels": [
+        "扫描技术",
+        "嗅探技术"
+      ],
+      "aliases": [
+        "端口扫描",
+        "嗅探"
+      ],
+      "source_refs": [
+        "sec_mitre"
+      ]
+    },
+    {
+      "id": "sec.arp_spoof",
+      "label": "ARP 欺骗攻击",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.network",
+      "origin": "refined",
+      "original_labels": [
+        "ARP欺骗"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "sec_mitre"
+      ]
+    },
+    {
+      "id": "sec.dns_spoof",
+      "label": "DNS 欺骗",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.network",
+      "origin": "retained",
+      "original_labels": [
+        "DNS欺骗"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "sec_mitre"
+      ]
+    },
+    {
+      "id": "sec.mitm",
+      "label": "中间人劫持",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.network",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "sec_mitre"
+      ]
+    },
+    {
+      "id": "sec.ddos",
+      "label": "分布式拒绝服务攻击",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.network",
+      "origin": "refined",
+      "original_labels": [
+        "拒绝服务（Dos）"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "sec_mitre"
+      ]
+    },
+    {
+      "id": "sec.tls",
+      "label": "TLS/SSL",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.network",
+      "origin": "refined",
+      "original_labels": [
+        "SSL"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "sec_rfc_tls"
+      ]
+    },
+    {
+      "id": "sec.tls_handshake",
+      "label": "TLS 握手",
+      "kind": "detail",
+      "course": "sec",
+      "parent": "sec.tls",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "握手协议"
+      ],
+      "source_refs": [
+        "sec_rfc_tls"
+      ]
+    },
+    {
+      "id": "sec.ipsec",
+      "label": "IPsec 协议",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.network",
+      "origin": "refined",
+      "original_labels": [
+        "IP SEC"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "sec_rfc_ipsec"
+      ]
+    },
+    {
+      "id": "sec.vpn",
+      "label": "VPN",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.network",
+      "origin": "refined",
+      "original_labels": [
+        "虚拟专用网（VPN）",
+        "VPN技术原理"
+      ],
+      "aliases": [
+        "虚拟专用网"
+      ],
+      "source_refs": [
+        "sec_rfc_ipsec"
+      ]
+    },
+    {
+      "id": "sec.firewall",
+      "label": "防火墙技术",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.network",
+      "origin": "refined",
+      "original_labels": [
+        "防火墙技术"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "sec_nist_csf"
+      ]
+    },
+    {
+      "id": "sec.ids_ips",
+      "label": "IDS/IPS",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.network",
+      "origin": "refined",
+      "original_labels": [
+        "入侵检测系统",
+        "入侵检测技术"
+      ],
+      "aliases": [
+        "入侵检测",
+        "入侵防御"
+      ],
+      "source_refs": [
+        "sec_mitre"
+      ]
+    },
+    {
+      "id": "sec.wireless_security",
+      "label": "无线网络安全",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.network",
+      "origin": "refined",
+      "original_labels": [
+        "无线网络安全",
+        "WPA用户认证"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "sec_nist_csf"
+      ]
+    },
+    {
+      "id": "sec.web",
+      "label": "Web 与应用安全",
+      "kind": "module",
+      "course": "sec",
+      "parent": "course.sec",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "sec_owasp"
+      ]
+    },
+    {
+      "id": "sec.web_security",
+      "label": "Web 安全",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.web",
+      "origin": "refined",
+      "original_labels": [
+        "Web攻击技术",
+        "攻击Web服务器"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "sec_owasp"
+      ]
+    },
+    {
+      "id": "sec.sql_injection",
+      "label": "SQL 注入",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.web",
+      "origin": "refined",
+      "original_labels": [
+        "数据库：SQL注入"
+      ],
+      "aliases": [
+        "SQLi"
+      ],
+      "source_refs": [
+        "sec_owasp"
+      ]
+    },
+    {
+      "id": "sec.xss",
+      "label": "XSS",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.web",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "跨站脚本"
+      ],
+      "source_refs": [
+        "sec_owasp"
+      ]
+    },
+    {
+      "id": "sec.csrf",
+      "label": "CSRF",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.web",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "跨站请求伪造"
+      ],
+      "source_refs": [
+        "sec_owasp"
+      ]
+    },
+    {
+      "id": "sec.ssrf",
+      "label": "SSRF",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.web",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "服务端请求伪造"
+      ],
+      "source_refs": [
+        "sec_owasp"
+      ]
+    },
+    {
+      "id": "sec.session_hijack",
+      "label": "会话劫持",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.web",
+      "origin": "retained",
+      "original_labels": [
+        "会话劫持"
+      ],
+      "aliases": [
+        "Session Hijacking"
+      ],
+      "source_refs": [
+        "sec_owasp"
+      ]
+    },
+    {
+      "id": "sec.file_upload",
+      "label": "文件上传漏洞",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.web",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "sec_owasp"
+      ]
+    },
+    {
+      "id": "sec.command_injection",
+      "label": "命令注入",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.web",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "sec_owasp"
+      ]
+    },
+    {
+      "id": "sec.deserialization",
+      "label": "反序列化漏洞",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.web",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "sec_owasp"
+      ]
+    },
+    {
+      "id": "sec.clickjacking",
+      "label": "点击劫持",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.web",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Clickjacking"
+      ],
+      "source_refs": [
+        "sec_owasp"
+      ]
+    },
+    {
+      "id": "sec.owasp_top10",
+      "label": "OWASP Top 10",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.web",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "sec_owasp"
+      ]
+    },
+    {
+      "id": "sec.secure_session",
+      "label": "安全会话与 Cookie",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.web",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "会话管理"
+      ],
+      "source_refs": [
+        "sec_owasp"
+      ]
+    },
+    {
+      "id": "sec.system",
+      "label": "系统与主机安全",
+      "kind": "module",
+      "course": "sec",
+      "parent": "course.sec",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "sec_cis",
+        "sec_mitre"
+      ]
+    },
+    {
+      "id": "sec.host_security",
+      "label": "主机安全",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.system",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "sec_cis"
+      ]
+    },
+    {
+      "id": "sec.os_access_control",
+      "label": "操作系统访问控制",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.system",
+      "origin": "refined",
+      "original_labels": [
+        "访问控制"
+      ],
+      "aliases": [
+        "权限位"
+      ],
+      "source_refs": [
+        "sec_cis"
+      ]
+    },
+    {
+      "id": "sec.buffer_overflow",
+      "label": "缓冲区溢出",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.system",
+      "origin": "retained",
+      "original_labels": [
+        "缓冲区溢出"
+      ],
+      "aliases": [
+        "栈溢出"
+      ],
+      "source_refs": [
+        "sec_mitre"
+      ]
+    },
+    {
+      "id": "sec.buffer_overflow_exploit",
+      "label": "缓冲区溢出利用",
+      "kind": "detail",
+      "course": "sec",
+      "parent": "sec.buffer_overflow",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Shellcode",
+        "ROP"
+      ],
+      "source_refs": [
+        "sec_mitre"
+      ]
+    },
+    {
+      "id": "sec.privilege_escalation",
+      "label": "提权",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.system",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Privilege Escalation"
+      ],
+      "source_refs": [
+        "sec_mitre"
+      ]
+    },
+    {
+      "id": "sec.malware",
+      "label": "恶意代码",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.system",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Malware"
+      ],
+      "source_refs": [
+        "sec_mitre"
+      ]
+    },
+    {
+      "id": "sec.virus",
+      "label": "计算机病毒",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.system",
+      "origin": "refined",
+      "original_labels": [
+        "计算机病毒",
+        "病毒防护技术"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "sec_mitre"
+      ]
+    },
+    {
+      "id": "sec.worm_trojan",
+      "label": "蠕虫与木马",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.system",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Worm",
+        "Trojan"
+      ],
+      "source_refs": [
+        "sec_mitre"
+      ]
+    },
+    {
+      "id": "sec.rootkit",
+      "label": "Rootkit",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.system",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "sec_mitre"
+      ]
+    },
+    {
+      "id": "sec.sandbox",
+      "label": "沙箱",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.system",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Sandbox"
+      ],
+      "source_refs": [
+        "sec_mitre"
+      ]
+    },
+    {
+      "id": "sec.host_hardening",
+      "label": "主机加固与补丁",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.system",
+      "origin": "refined",
+      "original_labels": [
+        "主机加固技术（打补丁）"
+      ],
+      "aliases": [
+        "基线加固"
+      ],
+      "source_refs": [
+        "sec_cis"
+      ]
+    },
+    {
+      "id": "sec.edr",
+      "label": "EDR",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.system",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "端点检测与响应"
+      ],
+      "source_refs": [
+        "sec_mitre"
+      ]
+    },
+    {
+      "id": "sec.data",
+      "label": "数据安全与隐私",
+      "kind": "module",
+      "course": "sec",
+      "parent": "course.sec",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "sec_nist_crypto",
+        "sec_iso27001"
+      ]
+    },
+    {
+      "id": "sec.data_security",
+      "label": "数据安全",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.data",
+      "origin": "refined",
+      "original_labels": [
+        "数据保密性",
+        "数据完整性"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "sec_nist_crypto"
+      ]
+    },
+    {
+      "id": "sec.data_encryption",
+      "label": "数据加密存储",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.data",
+      "origin": "refined",
+      "original_labels": [
+        "数据加密算法"
+      ],
+      "aliases": [
+        "静态加密"
+      ],
+      "source_refs": [
+        "sec_nist_crypto"
+      ]
+    },
+    {
+      "id": "sec.transit_encryption",
+      "label": "传输加密保护",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.data",
+      "origin": "refined",
+      "original_labels": [
+        "链路加密",
+        "网络数据加密"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "sec_rfc_tls"
+      ]
+    },
+    {
+      "id": "sec.data_masking",
+      "label": "数据脱敏",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.data",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "脱敏"
+      ],
+      "source_refs": [
+        "sec_iso27001"
+      ]
+    },
+    {
+      "id": "sec.data_classification",
+      "label": "数据分类分级",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.data",
+      "origin": "refined",
+      "original_labels": [
+        "按保护对象分类"
+      ],
+      "aliases": [
+        "数据分级"
+      ],
+      "source_refs": [
+        "sec_iso27001"
+      ]
+    },
+    {
+      "id": "sec.dlp",
+      "label": "数据防泄漏 DLP",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.data",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "DLP"
+      ],
+      "source_refs": [
+        "sec_iso27001"
+      ]
+    },
+    {
+      "id": "sec.secure_deletion",
+      "label": "安全删除",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.data",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "数据销毁"
+      ],
+      "source_refs": [
+        "sec_iso27001"
+      ]
+    },
+    {
+      "id": "sec.backup_recovery",
+      "label": "备份与恢复",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.data",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "sec_iso27001"
+      ]
+    },
+    {
+      "id": "sec.privacy",
+      "label": "隐私保护",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.data",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Privacy"
+      ],
+      "source_refs": [
+        "sec_iso27001"
+      ]
+    },
+    {
+      "id": "sec.privacy_law",
+      "label": "隐私法规",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.data",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "GDPR",
+        "个人信息保护法"
+      ],
+      "source_refs": [
+        "sec_iso27001"
+      ]
+    },
+    {
+      "id": "sec.dev",
+      "label": "安全开发与供应链",
+      "kind": "module",
+      "course": "sec",
+      "parent": "course.sec",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "sec_owasp",
+        "sec_cis"
+      ]
+    },
+    {
+      "id": "sec.sdl",
+      "label": "安全开发生命周期 SDL",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.dev",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "SDL"
+      ],
+      "source_refs": [
+        "sec_owasp"
+      ]
+    },
+    {
+      "id": "sec.threat_modeling",
+      "label": "威胁建模",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.dev",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "STRIDE"
+      ],
+      "source_refs": [
+        "sec_owasp"
+      ]
+    },
+    {
+      "id": "sec.secure_coding",
+      "label": "安全编码",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.dev",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "sec_owasp"
+      ]
+    },
+    {
+      "id": "sec.code_audit",
+      "label": "代码审计",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.dev",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "sec_owasp"
+      ]
+    },
+    {
+      "id": "sec.dependency_vuln",
+      "label": "依赖漏洞",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.dev",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "第三方组件"
+      ],
+      "source_refs": [
+        "sec_cis"
+      ]
+    },
+    {
+      "id": "sec.supply_chain_security",
+      "label": "软件供应链安全",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.dev",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "sec_cis"
+      ]
+    },
+    {
+      "id": "sec.sbom",
+      "label": "SBOM",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.dev",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "软件物料清单"
+      ],
+      "source_refs": [
+        "sec_cis"
+      ]
+    },
+    {
+      "id": "sec.devsecops",
+      "label": "DevSecOps",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.dev",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "sec_cis"
+      ]
+    },
+    {
+      "id": "sec.security_testing",
+      "label": "安全测试",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.dev",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "SAST",
+        "DAST",
+        "IAST"
+      ],
+      "source_refs": [
+        "sec_owasp"
+      ]
+    },
+    {
+      "id": "sec.ops",
+      "label": "安全运营与响应",
+      "kind": "module",
+      "course": "sec",
+      "parent": "course.sec",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "sec_nist_csf",
+        "sec_mitre"
+      ]
+    },
+    {
+      "id": "sec.security_operations",
+      "label": "安全运营",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.ops",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "SecOps"
+      ],
+      "source_refs": [
+        "sec_nist_csf"
+      ]
+    },
+    {
+      "id": "sec.soc",
+      "label": "SOC",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.ops",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "安全运营中心"
+      ],
+      "source_refs": [
+        "sec_nist_csf"
+      ]
+    },
+    {
+      "id": "sec.siem",
+      "label": "SIEM",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.ops",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "安全信息与事件管理"
+      ],
+      "source_refs": [
+        "sec_nist_csf"
+      ]
+    },
+    {
+      "id": "sec.log_audit",
+      "label": "日志与审计",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.ops",
+      "origin": "refined",
+      "original_labels": [
+        "安全审计",
+        "系统级审计"
+      ],
+      "aliases": [
+        "审计日志"
+      ],
+      "source_refs": [
+        "sec_nist_csf"
+      ]
+    },
+    {
+      "id": "sec.vuln_management",
+      "label": "漏洞管理",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.ops",
+      "origin": "refined",
+      "original_labels": [
+        "漏洞扫描"
+      ],
+      "aliases": [
+        "漏洞扫描"
+      ],
+      "source_refs": [
+        "sec_cis"
+      ]
+    },
+    {
+      "id": "sec.incident_response",
+      "label": "事件响应",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.ops",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "sec_nist_csf"
+      ]
+    },
+    {
+      "id": "sec.ir_process",
+      "label": "事件响应流程",
+      "kind": "detail",
+      "course": "sec",
+      "parent": "sec.incident_response",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "准备",
+        "检测",
+        "遏制",
+        "恢复"
+      ],
+      "source_refs": [
+        "sec_nist_csf"
+      ]
+    },
+    {
+      "id": "sec.digital_forensics",
+      "label": "数字取证",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.ops",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "取证"
+      ],
+      "source_refs": [
+        "sec_mitre"
+      ]
+    },
+    {
+      "id": "sec.threat_intel",
+      "label": "威胁情报",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.ops",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "CTI"
+      ],
+      "source_refs": [
+        "sec_mitre"
+      ]
+    },
+    {
+      "id": "sec.bcp_dr",
+      "label": "业务连续与灾备",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.ops",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "BCP"
+      ],
+      "source_refs": [
+        "sec_nist_csf"
+      ]
+    },
+    {
+      "id": "sec.manage",
+      "label": "安全管理与合规",
+      "kind": "module",
+      "course": "sec",
+      "parent": "course.sec",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "sec_iso27001",
+        "sec_nist_csf"
+      ]
+    },
+    {
+      "id": "sec.management_system",
+      "label": "安全管理体系",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.manage",
+      "origin": "refined",
+      "original_labels": [
+        "管理体系"
+      ],
+      "aliases": [
+        "ISMS"
+      ],
+      "source_refs": [
+        "sec_iso27001"
+      ]
+    },
+    {
+      "id": "sec.risk_assessment",
+      "label": "风险评估",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.manage",
+      "origin": "refined",
+      "original_labels": [
+        "风险和隐患"
+      ],
+      "aliases": [
+        "Risk Assessment"
+      ],
+      "source_refs": [
+        "sec_iso27001"
+      ]
+    },
+    {
+      "id": "sec.risk_treatment",
+      "label": "风险处置",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.manage",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Risk Treatment"
+      ],
+      "source_refs": [
+        "sec_iso27001"
+      ]
+    },
+    {
+      "id": "sec.security_policy",
+      "label": "安全策略",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.manage",
+      "origin": "refined",
+      "original_labels": [
+        "控制策略"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "sec_iso27001"
+      ]
+    },
+    {
+      "id": "sec.iso27001",
+      "label": "ISO 27001",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.manage",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "ISO/IEC 27001"
+      ],
+      "source_refs": [
+        "sec_iso27001"
+      ]
+    },
+    {
+      "id": "sec.mlps",
+      "label": "网络安全等级保护",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.manage",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "等保"
+      ],
+      "source_refs": [
+        "sec_iso27001"
+      ]
+    },
+    {
+      "id": "sec.security_audit",
+      "label": "信息安全审计",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.manage",
+      "origin": "refined",
+      "original_labels": [
+        "安全审计",
+        "审计的目标"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "sec_iso27001"
+      ]
+    },
+    {
+      "id": "sec.awareness_training",
+      "label": "安全意识培训",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.manage",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "sec_iso27001"
+      ]
+    },
+    {
+      "id": "sec.physical_security",
+      "label": "物理安全",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.manage",
+      "origin": "refined",
+      "original_labels": [
+        "物理安全的内容"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "sec_iso27001"
+      ]
+    },
+    {
+      "id": "sec.environment_security",
+      "label": "环境与供电安全",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.manage",
+      "origin": "refined",
+      "original_labels": [
+        "供电系统安全",
+        "电源系统安全"
+      ],
+      "aliases": [
+        "机房安全"
+      ],
+      "source_refs": [
+        "sec_iso27001"
+      ]
+    },
+    {
+      "id": "sec.cloud",
+      "label": "云与新兴安全",
+      "kind": "module",
+      "course": "sec",
+      "parent": "course.sec",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "sec_nist_csf",
+        "sec_cis"
+      ]
+    },
+    {
+      "id": "sec.cloud_security",
+      "label": "云平台安全",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.cloud",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "sec_nist_csf"
+      ]
+    },
+    {
+      "id": "sec.cloud_iam",
+      "label": "云身份管理",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.cloud",
+      "origin": "refined",
+      "original_labels": [
+        "访问控制"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "sec_cis"
+      ]
+    },
+    {
+      "id": "sec.cloud_kms",
+      "label": "云密钥管理",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.cloud",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "sec_nist_crypto"
+      ]
+    },
+    {
+      "id": "sec.tenant_isolation",
+      "label": "多租户隔离",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.cloud",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "租户隔离"
+      ],
+      "source_refs": [
+        "sec_nist_csf"
+      ]
+    },
+    {
+      "id": "sec.container_security",
+      "label": "容器与 K8s 安全",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.cloud",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "sec_cis"
+      ]
+    },
+    {
+      "id": "sec.ai_security",
+      "label": "AI 安全",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.cloud",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "模型安全",
+        "对抗样本"
+      ],
+      "source_refs": [
+        "sec_nist_csf"
+      ]
+    },
+    {
+      "id": "sec.iot_security",
+      "label": "物联网安全",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.cloud",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "IoT 安全"
+      ],
+      "source_refs": [
+        "sec_nist_csf"
+      ]
+    },
+    {
+      "id": "sec.edge_security",
+      "label": "边缘安全",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.cloud",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "sec_nist_csf"
+      ]
+    },
+    {
+      "id": "sec.privacy_computing",
+      "label": "隐私计算",
+      "kind": "concept",
+      "course": "sec",
+      "parent": "sec.cloud",
+      "origin": "refined",
+      "original_labels": [
+        "同态密码"
+      ],
+      "aliases": [
+        "联邦学习",
+        "安全多方计算"
+      ],
+      "source_refs": [
+        "sec_nist_crypto"
+      ]
+    }
+  ],
+  "summary": {
+    "course": {
+      "id": "sec",
+      "label": "网络与信息安全",
+      "domain": "software",
+      "color_dark": "#d97b7b",
+      "color_light": "#8f3a3a"
+    },
+    "modules": 11,
+    "knowledge_points": 120,
+    "details": 4,
+    "from_svg": 61,
+    "added": 59,
+    "per_module": [
+      {
+        "module": "sec.intro",
+        "label": "信息安全概述与体系",
+        "points": 10
+      },
+      {
+        "module": "sec.crypto",
+        "label": "密码学基础",
+        "points": 12
+      },
+      {
+        "module": "sec.auth",
+        "label": "认证与访问控制",
+        "points": 13
+      },
+      {
+        "module": "sec.network",
+        "label": "网络与协议安全",
+        "points": 13
+      },
+      {
+        "module": "sec.web",
+        "label": "Web 与应用安全",
+        "points": 12
+      },
+      {
+        "module": "sec.system",
+        "label": "系统与主机安全",
+        "points": 12
+      },
+      {
+        "module": "sec.data",
+        "label": "数据安全与隐私",
+        "points": 10
+      },
+      {
+        "module": "sec.dev",
+        "label": "安全开发与供应链",
+        "points": 9
+      },
+      {
+        "module": "sec.ops",
+        "label": "安全运营与响应",
+        "points": 10
+      },
+      {
+        "module": "sec.manage",
+        "label": "安全管理与合规",
+        "points": 10
+      },
+      {
+        "module": "sec.cloud",
+        "label": "云与新兴安全",
+        "points": 9
+      }
+    ],
+    "errors": []
+  },
+  "stats_delta": {
+    "courses": "+1 (11→12)",
+    "modules": "+11 (112→123)",
+    "knowledge_points": "+120 (1138→1258)",
+    "hierarchy_links": "+131 (1250→1381)",
+    "graph_nodes": "+132 (1261→1393)",
+    "relations": "本阶段不新增（1307 保持不变）"
+  }
+}

@@ -1,0 +1,12 @@
+# Dependencies, current production build and local configuration
+node_modules/
+.vite/
+coverage/
+test-results/
+playwright-report/
+__pycache__/
+/六门课关系网_v1/dist/
+.env
+.env.*
+!.env.example
+*.local

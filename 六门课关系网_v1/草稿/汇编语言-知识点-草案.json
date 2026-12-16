@@ -1,0 +1,1636 @@
+{
+  "note": "汇编语言知识点草案：只含课程、模块与知识点节点，不含关系；确认后再合并进 data/knowledge-graph.json。",
+  "course": {
+    "id": "asm",
+    "label": "汇编语言",
+    "domain": "software",
+    "color_dark": "#d9b36a",
+    "color_light": "#80642f"
+  },
+  "sources": [
+    {
+      "id": "asm_irvine",
+      "title": "Assembly Language for x86 Processors",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/assembly-language-for-x86-processors/P200000003539",
+      "note": "8086 寄存器、寻址、指令、过程与中断。"
+    },
+    {
+      "id": "asm_masm",
+      "title": "MASM Documentation",
+      "url": "https://learn.microsoft.com/en-us/cpp/assembler/masm/masm-for-x64?view=msvc-170",
+      "note": "伪指令、段、宏与模块。"
+    },
+    {
+      "id": "asm_int21",
+      "title": "Ralf Brown's Interrupt List",
+      "url": "https://www.ctyme.com/intr/int.htm",
+      "note": "DOS/BIOS 中断调用。"
+    },
+    {
+      "id": "asm_emu8086",
+      "title": "emu8086 Documentation",
+      "url": "https://www.emu8086.com/",
+      "note": "8086 汇编与调试环境。"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "asm.intro",
+      "label": "汇编语言概述与开发环境",
+      "kind": "module",
+      "course": "asm",
+      "parent": "course.asm",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "asm_irvine",
+        "asm_masm"
+      ]
+    },
+    {
+      "id": "asm.assembly_language",
+      "label": "汇编语言",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.intro",
+      "origin": "refined",
+      "original_labels": [
+        "汇编语言"
+      ],
+      "aliases": [
+        "Assembly Language"
+      ],
+      "source_refs": [
+        "asm_irvine",
+        "asm_masm"
+      ]
+    },
+    {
+      "id": "asm.development_env",
+      "label": "开发环境",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.intro",
+      "origin": "refined",
+      "original_labels": [
+        "masm"
+      ],
+      "aliases": [
+        "MASM/TASM"
+      ],
+      "source_refs": [
+        "asm_irvine",
+        "asm_masm"
+      ]
+    },
+    {
+      "id": "asm.edit",
+      "label": "编辑源程序",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.intro",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Edit"
+      ],
+      "source_refs": [
+        "asm_irvine",
+        "asm_masm"
+      ]
+    },
+    {
+      "id": "asm.compile_link",
+      "label": "汇编与链接",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.intro",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Compile/Link"
+      ],
+      "source_refs": [
+        "asm_irvine",
+        "asm_masm"
+      ]
+    },
+    {
+      "id": "asm.compile_link_detail",
+      "label": "汇编链接过程",
+      "kind": "detail",
+      "course": "asm",
+      "parent": "asm.compile_link",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "ASM→OBJ→EXE"
+      ],
+      "source_refs": [
+        "asm_irvine",
+        "asm_masm"
+      ]
+    },
+    {
+      "id": "asm.debug",
+      "label": "调试",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.intro",
+      "origin": "refined",
+      "original_labels": [
+        "debug"
+      ],
+      "aliases": [
+        "DEBUG"
+      ],
+      "source_refs": [
+        "asm_irvine",
+        "asm_masm"
+      ]
+    },
+    {
+      "id": "asm.source_format",
+      "label": "源程序格式",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.intro",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Segment"
+      ],
+      "source_refs": [
+        "asm_irvine",
+        "asm_masm"
+      ]
+    },
+    {
+      "id": "asm.program_execution",
+      "label": "程序执行",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.intro",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Load/Execute"
+      ],
+      "source_refs": [
+        "asm_irvine",
+        "asm_masm"
+      ]
+    },
+    {
+      "id": "asm.registers",
+      "label": "寄存器与内存模型",
+      "kind": "module",
+      "course": "asm",
+      "parent": "course.asm",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.register_model",
+      "label": "寄存器模型",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.registers",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Register Model"
+      ],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.general_registers",
+      "label": "8086 通用寄存器",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.registers",
+      "origin": "refined",
+      "original_labels": [
+        "通用寄存器"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.segment_registers",
+      "label": "段寄存器",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.registers",
+      "origin": "refined",
+      "original_labels": [
+        "段寄存器"
+      ],
+      "aliases": [
+        "CS/DS/SS/ES"
+      ],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.ip",
+      "label": "指令指针 IP",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.registers",
+      "origin": "refined",
+      "original_labels": [
+        "IP：指令指针寄存器"
+      ],
+      "aliases": [
+        "IP"
+      ],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.flags_register",
+      "label": "标志寄存器",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.registers",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "FLAGS"
+      ],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.flag_bits",
+      "label": "标志位",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.registers",
+      "origin": "refined",
+      "original_labels": [
+        "标志位"
+      ],
+      "aliases": [
+        "CF/ZF/SF/OF"
+      ],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.memory_model",
+      "label": "内存模型",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.registers",
+      "origin": "refined",
+      "original_labels": [
+        "内存地址空间"
+      ],
+      "aliases": [
+        "Memory Model"
+      ],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.physical_address",
+      "label": "汇编物理地址",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.registers",
+      "origin": "refined",
+      "original_labels": [
+        "物理地址"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.segment_offset",
+      "label": "段地址与偏移",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.registers",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Segment/Offset"
+      ],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.stack",
+      "label": "汇编栈",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.registers",
+      "origin": "refined",
+      "original_labels": [
+        "栈"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.byte_order",
+      "label": "字在内存中的存储",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.registers",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Little Endian"
+      ],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.addressing",
+      "label": "寻址方式",
+      "kind": "module",
+      "course": "asm",
+      "parent": "course.asm",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.addressing_modes",
+      "label": "汇编寻址方式",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.addressing",
+      "origin": "refined",
+      "original_labels": [
+        "寻址方式"
+      ],
+      "aliases": [
+        "Addressing"
+      ],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.immediate",
+      "label": "8086 立即寻址",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.addressing",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.register_addressing",
+      "label": "8086 寄存器寻址",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.addressing",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.direct",
+      "label": "直接寻址",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.addressing",
+      "origin": "refined",
+      "original_labels": [
+        "直接寻址"
+      ],
+      "aliases": [
+        "Direct"
+      ],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.indirect",
+      "label": "间接寻址",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.addressing",
+      "origin": "refined",
+      "original_labels": [
+        "寄存器间接寻址"
+      ],
+      "aliases": [
+        "Indirect"
+      ],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.relative",
+      "label": "8086 相对寻址",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.addressing",
+      "origin": "refined",
+      "original_labels": [
+        "寄存器相对寻址"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.base_index",
+      "label": "基址变址寻址",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.addressing",
+      "origin": "refined",
+      "original_labels": [
+        "基址变址寻址"
+      ],
+      "aliases": [
+        "Base-Index"
+      ],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.segment_prefix",
+      "label": "段前缀",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.addressing",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Segment Prefix"
+      ],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.operand_size",
+      "label": "操作数大小",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.addressing",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "BYTE/WORD"
+      ],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.instructions",
+      "label": "指令系统",
+      "kind": "module",
+      "course": "asm",
+      "parent": "course.asm",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.mov",
+      "label": "MOV 指令",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.instructions",
+      "origin": "refined",
+      "original_labels": [
+        "mov ax，bx"
+      ],
+      "aliases": [
+        "MOV"
+      ],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.arithmetic",
+      "label": "算术指令",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.instructions",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "ADD/SUB"
+      ],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.adc_sbb",
+      "label": "ADC/SBB",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.instructions",
+      "origin": "refined",
+      "original_labels": [
+        "带进位加法指令",
+        "带借位减法指令"
+      ],
+      "aliases": [
+        "ADC/SBB"
+      ],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.logic",
+      "label": "逻辑指令",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.instructions",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "AND/OR/XOR"
+      ],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.shift",
+      "label": "移位指令",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.instructions",
+      "origin": "refined",
+      "original_labels": [
+        "shl是逻辑左移指令",
+        "shr是逻辑右移指令"
+      ],
+      "aliases": [
+        "SHL/SHR"
+      ],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.cmp_test",
+      "label": "CMP/TEST",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.instructions",
+      "origin": "refined",
+      "original_labels": [
+        "cmp"
+      ],
+      "aliases": [
+        "CMP/TEST"
+      ],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.jmp",
+      "label": "JMP 指令",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.instructions",
+      "origin": "refined",
+      "original_labels": [
+        "无条件转移指令"
+      ],
+      "aliases": [
+        "JMP"
+      ],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.conditional_jump",
+      "label": "条件转移",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.instructions",
+      "origin": "refined",
+      "original_labels": [
+        "条件转移指令"
+      ],
+      "aliases": [
+        "JZ/JNZ"
+      ],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.loop",
+      "label": "LOOP 指令",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.instructions",
+      "origin": "refined",
+      "original_labels": [
+        "循环指令"
+      ],
+      "aliases": [
+        "LOOP"
+      ],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.call_ret",
+      "label": "CALL/RET",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.instructions",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "CALL/RET"
+      ],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.string_ops",
+      "label": "串操作",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.instructions",
+      "origin": "refined",
+      "original_labels": [
+        "串传送指令（复制串）"
+      ],
+      "aliases": [
+        "MOVSB/STOSB"
+      ],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.stack_ops",
+      "label": "堆栈操作",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.instructions",
+      "origin": "refined",
+      "original_labels": [
+        "PUSH：进栈",
+        "POP：出栈"
+      ],
+      "aliases": [
+        "PUSH/POP"
+      ],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.io_in_out",
+      "label": "IN/OUT",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.instructions",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "IN/OUT"
+      ],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.int_instruction",
+      "label": "INT 指令",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.instructions",
+      "origin": "refined",
+      "original_labels": [
+        "int指令"
+      ],
+      "aliases": [
+        "INT n"
+      ],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.pseudo_prog",
+      "label": "伪指令与程序结构",
+      "kind": "module",
+      "course": "asm",
+      "parent": "course.asm",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "asm_masm"
+      ]
+    },
+    {
+      "id": "asm.pseudo",
+      "label": "伪指令",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.pseudo_prog",
+      "origin": "refined",
+      "original_labels": [
+        "伪指令"
+      ],
+      "aliases": [
+        "Pseudo"
+      ],
+      "source_refs": [
+        "asm_masm"
+      ]
+    },
+    {
+      "id": "asm.segment_def",
+      "label": "段定义",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.pseudo_prog",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "SEGMENT"
+      ],
+      "source_refs": [
+        "asm_masm"
+      ]
+    },
+    {
+      "id": "asm.assume",
+      "label": "ASSUME",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.pseudo_prog",
+      "origin": "refined",
+      "original_labels": [
+        "assume"
+      ],
+      "aliases": [
+        "ASSUME"
+      ],
+      "source_refs": [
+        "asm_masm"
+      ]
+    },
+    {
+      "id": "asm.data_def",
+      "label": "汇编数据定义",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.pseudo_prog",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "asm_masm"
+      ]
+    },
+    {
+      "id": "asm.symbol_def",
+      "label": "符号定义",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.pseudo_prog",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "EQU"
+      ],
+      "source_refs": [
+        "asm_masm"
+      ]
+    },
+    {
+      "id": "asm.proc_def",
+      "label": "过程定义",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.pseudo_prog",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "PROC/ENDP"
+      ],
+      "source_refs": [
+        "asm_masm"
+      ]
+    },
+    {
+      "id": "asm.macro_def",
+      "label": "宏定义",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.pseudo_prog",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "MACRO/ENDM"
+      ],
+      "source_refs": [
+        "asm_masm"
+      ]
+    },
+    {
+      "id": "asm.end",
+      "label": "END",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.pseudo_prog",
+      "origin": "refined",
+      "original_labels": [
+        "end"
+      ],
+      "aliases": [
+        "END"
+      ],
+      "source_refs": [
+        "asm_masm"
+      ]
+    },
+    {
+      "id": "asm.offset",
+      "label": "OFFSET",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.pseudo_prog",
+      "origin": "refined",
+      "original_labels": [
+        "offset"
+      ],
+      "aliases": [
+        "OFFSET"
+      ],
+      "source_refs": [
+        "asm_masm"
+      ]
+    },
+    {
+      "id": "asm.dup",
+      "label": "DUP",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.pseudo_prog",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "DUP"
+      ],
+      "source_refs": [
+        "asm_masm"
+      ]
+    },
+    {
+      "id": "asm.structures",
+      "label": "顺序、分支与循环",
+      "kind": "module",
+      "course": "asm",
+      "parent": "course.asm",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.sequential",
+      "label": "顺序结构",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.structures",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Sequential"
+      ],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.branch",
+      "label": "分支结构",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.structures",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Branch"
+      ],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.loop_structure",
+      "label": "循环结构",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.structures",
+      "origin": "refined",
+      "original_labels": [
+        "loop"
+      ],
+      "aliases": [
+        "Loop"
+      ],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.array",
+      "label": "数组处理",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.structures",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Array"
+      ],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.string_program",
+      "label": "字符串程序",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.structures",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "String"
+      ],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.multi_segment",
+      "label": "多段程序",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.structures",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Multiple Segments"
+      ],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.stack_use",
+      "label": "栈的使用",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.structures",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Stack"
+      ],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.input_output",
+      "label": "输入输出",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.structures",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "I/O"
+      ],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.program_example",
+      "label": "综合程序",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.structures",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Example"
+      ],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.sub_prog",
+      "label": "子程序与宏",
+      "kind": "module",
+      "course": "asm",
+      "parent": "course.asm",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "asm_irvine",
+        "asm_masm"
+      ]
+    },
+    {
+      "id": "asm.subroutine",
+      "label": "子程序",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.sub_prog",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Subroutine"
+      ],
+      "source_refs": [
+        "asm_irvine",
+        "asm_masm"
+      ]
+    },
+    {
+      "id": "asm.call_stack",
+      "label": "汇编调用栈",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.sub_prog",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "asm_irvine",
+        "asm_masm"
+      ]
+    },
+    {
+      "id": "asm.call_stack_detail",
+      "label": "子程序调用过程",
+      "kind": "detail",
+      "course": "asm",
+      "parent": "asm.call_stack",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "入栈/返回"
+      ],
+      "source_refs": [
+        "asm_irvine",
+        "asm_masm"
+      ]
+    },
+    {
+      "id": "asm.parameter_passing",
+      "label": "汇编参数传递",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.sub_prog",
+      "origin": "refined",
+      "original_labels": [
+        "参数与结果的传递"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "asm_irvine",
+        "asm_masm"
+      ]
+    },
+    {
+      "id": "asm.recursion",
+      "label": "递归",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.sub_prog",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Recursion"
+      ],
+      "source_refs": [
+        "asm_irvine",
+        "asm_masm"
+      ]
+    },
+    {
+      "id": "asm.macro",
+      "label": "宏",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.sub_prog",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Macro"
+      ],
+      "source_refs": [
+        "asm_irvine",
+        "asm_masm"
+      ]
+    },
+    {
+      "id": "asm.module_link",
+      "label": "模块连接",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.sub_prog",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Module"
+      ],
+      "source_refs": [
+        "asm_irvine",
+        "asm_masm"
+      ]
+    },
+    {
+      "id": "asm.library",
+      "label": "库文件",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.sub_prog",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Library"
+      ],
+      "source_refs": [
+        "asm_irvine",
+        "asm_masm"
+      ]
+    },
+    {
+      "id": "asm.local_label",
+      "label": "局部标号",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.sub_prog",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Local Label"
+      ],
+      "source_refs": [
+        "asm_irvine",
+        "asm_masm"
+      ]
+    },
+    {
+      "id": "asm.stack_frame",
+      "label": "汇编栈帧",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.sub_prog",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "asm_irvine",
+        "asm_masm"
+      ]
+    },
+    {
+      "id": "asm.interrupt",
+      "label": "中断与 DOS/BIOS 调用",
+      "kind": "module",
+      "course": "asm",
+      "parent": "course.asm",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "asm_irvine",
+        "asm_int21"
+      ]
+    },
+    {
+      "id": "asm.interrupt_program",
+      "label": "中断程序",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.interrupt",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "asm_irvine",
+        "asm_int21"
+      ]
+    },
+    {
+      "id": "asm.interrupt_vector",
+      "label": "中断向量",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.interrupt",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Vector"
+      ],
+      "source_refs": [
+        "asm_irvine",
+        "asm_int21"
+      ]
+    },
+    {
+      "id": "asm.int21",
+      "label": "INT 21H",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.interrupt",
+      "origin": "refined",
+      "original_labels": [
+        "int 21H"
+      ],
+      "aliases": [
+        "DOS 调用"
+      ],
+      "source_refs": [
+        "asm_irvine",
+        "asm_int21"
+      ]
+    },
+    {
+      "id": "asm.dos_call",
+      "label": "DOS 功能调用",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.interrupt",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "DOS"
+      ],
+      "source_refs": [
+        "asm_irvine",
+        "asm_int21"
+      ]
+    },
+    {
+      "id": "asm.bios_call",
+      "label": "BIOS 功能调用",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.interrupt",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "BIOS"
+      ],
+      "source_refs": [
+        "asm_irvine",
+        "asm_int21"
+      ]
+    },
+    {
+      "id": "asm.keyboard_int",
+      "label": "键盘中断",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.interrupt",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "INT 9"
+      ],
+      "source_refs": [
+        "asm_irvine",
+        "asm_int21"
+      ]
+    },
+    {
+      "id": "asm.timer_int",
+      "label": "定时中断",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.interrupt",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "INT 8"
+      ],
+      "source_refs": [
+        "asm_irvine",
+        "asm_int21"
+      ]
+    },
+    {
+      "id": "asm.interrupt_install",
+      "label": "中断程序安装",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.interrupt",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Install"
+      ],
+      "source_refs": [
+        "asm_irvine",
+        "asm_int21"
+      ]
+    },
+    {
+      "id": "asm.iret",
+      "label": "IRET",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.interrupt",
+      "origin": "refined",
+      "original_labels": [
+        "iret指令"
+      ],
+      "aliases": [
+        "IRET"
+      ],
+      "source_refs": [
+        "asm_irvine",
+        "asm_int21"
+      ]
+    },
+    {
+      "id": "asm.single_step",
+      "label": "单步中断",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.interrupt",
+      "origin": "refined",
+      "original_labels": [
+        "单步中断"
+      ],
+      "aliases": [
+        "TF"
+      ],
+      "source_refs": [
+        "asm_irvine",
+        "asm_int21"
+      ]
+    },
+    {
+      "id": "asm.ports",
+      "label": "端口与综合应用",
+      "kind": "module",
+      "course": "asm",
+      "parent": "course.asm",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.port_program",
+      "label": "端口编程",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.ports",
+      "origin": "refined",
+      "original_labels": [
+        "端口"
+      ],
+      "aliases": [
+        "Port"
+      ],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.in_out",
+      "label": "IN/OUT 指令",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.ports",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "IN/OUT"
+      ],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.ppi_program",
+      "label": "8255 编程",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.ports",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "8255"
+      ],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.timer_program",
+      "label": "8253 编程",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.ports",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "8253"
+      ],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.adc_program",
+      "label": "ADC 编程",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.ports",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.dac_program",
+      "label": "DAC 编程",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.ports",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.keyboard_program",
+      "label": "键盘程序",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.ports",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Keyboard"
+      ],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.display_program",
+      "label": "显示程序",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.ports",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Display"
+      ],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    },
+    {
+      "id": "asm.comprehensive",
+      "label": "综合应用",
+      "kind": "concept",
+      "course": "asm",
+      "parent": "asm.ports",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "asm_irvine"
+      ]
+    }
+  ],
+  "summary": {
+    "modules": 9,
+    "knowledge_points": 90,
+    "details": 2,
+    "from_svg": 35,
+    "added": 55,
+    "per_module": [
+      {
+        "module": "asm.intro",
+        "label": "汇编语言概述与开发环境",
+        "points": 8
+      },
+      {
+        "module": "asm.registers",
+        "label": "寄存器与内存模型",
+        "points": 11
+      },
+      {
+        "module": "asm.addressing",
+        "label": "寻址方式",
+        "points": 9
+      },
+      {
+        "module": "asm.instructions",
+        "label": "指令系统",
+        "points": 14
+      },
+      {
+        "module": "asm.pseudo_prog",
+        "label": "伪指令与程序结构",
+        "points": 10
+      },
+      {
+        "module": "asm.structures",
+        "label": "顺序、分支与循环",
+        "points": 9
+      },
+      {
+        "module": "asm.sub_prog",
+        "label": "子程序与宏",
+        "points": 10
+      },
+      {
+        "module": "asm.interrupt",
+        "label": "中断与 DOS/BIOS 调用",
+        "points": 10
+      },
+      {
+        "module": "asm.ports",
+        "label": "端口与综合应用",
+        "points": 9
+      }
+    ],
+    "errors": []
+  }
+}

@@ -1,0 +1,120 @@
+sec.information_security	refined	信息安全基础	网络与信息安全 | 信息安全技术
+sec.cia	refined	CIA 三要素	机密性 | 完整性
+sec.threat_vulnerability	refined	威胁与脆弱性	风险和隐患
+sec.attack_surface	refined	攻击面	攻击技术 | 网络攻击技术
+sec.kill_chain	refined	攻击链	攻击技术
+sec.security_service	retained	安全服务	安全服务
+sec.security_mechanism	retained	安全机制	安全机制
+sec.security_arch	refined	安全体系结构	信息安全体系框架
+sec.defense_in_depth	added	纵深防御	
+sec.security_model	added	安全模型	
+sec.cryptography	refined	密码学	密码学概述
+sec.classical_cipher	refined	古典密码	古典密码 | 移位密码 | 代替密码
+sec.symmetric_crypto	refined	对称密码	对称式加密 | 对称密码算法
+sec.block_cipher	refined	分组密码	分组密码 | DES
+sec.stream_cipher	retained	流密码	流密码
+sec.asymmetric_crypto	refined	非对称密码	非对称密钥 | RSA算法
+sec.hash_function	refined	密码哈希函数	散列算法
+sec.mac	refined	消息认证码	消息认证 | 认证性
+sec.digital_signature	refined	数字签名	数字签名 | 数字签名机制
+sec.key_exchange	refined	密钥交换	密钥交换 | 密钥分配
+sec.key_management	refined	密钥生命周期管理	密钥管理技术
+sec.cryptanalysis	refined	密码分析	密码算法的安全性
+sec.identity_auth	refined	身份鉴别	身份认证 | 身份认证概念
+sec.password_auth	refined	口令认证	静态密码方式
+sec.mfa	refined	多因素认证	动态口令认证
+sec.biometric_auth	refined	生物认证	声音识别技术 | 认证技术的种类
+sec.kerberos	added	Kerberos	
+sec.sso	added	单点登录 SSO	
+sec.pki	refined	公钥基础设施 PKI	PKI的组成 | 公钥体系
+sec.digital_certificate	refined	数字证书	数字证书 | 证书查询
+sec.access_control	refined	访问控制	访问控制 | 访问控制技术
+sec.dac_mac	refined	自主与强制访问控制	访问控制的模式
+sec.rbac_abac	refined	RBAC 与 ABAC	基于角色的策略 | 基于身份的策略
+sec.zero_trust	added	零信任安全	
+sec.zero_trust_arch	added	零信任架构	
+sec.network_attack	refined	网络攻击	网络攻击技术 | 攻击技术
+sec.scan_sniff	refined	扫描与嗅探	扫描技术 | 嗅探技术
+sec.arp_spoof	refined	ARP 欺骗攻击	ARP欺骗
+sec.dns_spoof	retained	DNS 欺骗	DNS欺骗
+sec.mitm	added	中间人劫持	
+sec.ddos	refined	分布式拒绝服务攻击	拒绝服务（Dos）
+sec.tls	refined	TLS/SSL	SSL
+sec.tls_handshake	added	TLS 握手	
+sec.ipsec	refined	IPsec 协议	IP SEC
+sec.vpn	refined	VPN	虚拟专用网（VPN） | VPN技术原理
+sec.firewall	refined	防火墙技术	防火墙技术
+sec.ids_ips	refined	IDS/IPS	入侵检测系统 | 入侵检测技术
+sec.wireless_security	refined	无线网络安全	无线网络安全 | WPA用户认证
+sec.web_security	refined	Web 安全	Web攻击技术 | 攻击Web服务器
+sec.sql_injection	refined	SQL 注入	数据库：SQL注入
+sec.xss	added	XSS	
+sec.csrf	added	CSRF	
+sec.ssrf	added	SSRF	
+sec.session_hijack	retained	会话劫持	会话劫持
+sec.file_upload	added	文件上传漏洞	
+sec.command_injection	added	命令注入	
+sec.deserialization	added	反序列化漏洞	
+sec.clickjacking	added	点击劫持	
+sec.owasp_top10	added	OWASP Top 10	
+sec.secure_session	added	安全会话与 Cookie	
+sec.host_security	added	主机安全	
+sec.os_access_control	refined	操作系统访问控制	访问控制
+sec.buffer_overflow	retained	缓冲区溢出	缓冲区溢出
+sec.buffer_overflow_exploit	added	缓冲区溢出利用	
+sec.privilege_escalation	added	提权	
+sec.malware	added	恶意代码	
+sec.virus	refined	计算机病毒	计算机病毒 | 病毒防护技术
+sec.worm_trojan	added	蠕虫与木马	
+sec.rootkit	added	Rootkit	
+sec.sandbox	added	沙箱	
+sec.host_hardening	refined	主机加固与补丁	主机加固技术（打补丁）
+sec.edr	added	EDR	
+sec.data_security	refined	数据安全	数据保密性 | 数据完整性
+sec.data_encryption	refined	数据加密存储	数据加密算法
+sec.transit_encryption	refined	传输加密保护	链路加密 | 网络数据加密
+sec.data_masking	added	数据脱敏	
+sec.data_classification	refined	数据分类分级	按保护对象分类
+sec.dlp	added	数据防泄漏 DLP	
+sec.secure_deletion	added	安全删除	
+sec.backup_recovery	added	备份与恢复	
+sec.privacy	added	隐私保护	
+sec.privacy_law	added	隐私法规	
+sec.sdl	added	安全开发生命周期 SDL	
+sec.threat_modeling	added	威胁建模	
+sec.secure_coding	added	安全编码	
+sec.code_audit	added	代码审计	
+sec.dependency_vuln	added	依赖漏洞	
+sec.supply_chain_security	added	软件供应链安全	
+sec.sbom	added	SBOM	
+sec.devsecops	added	DevSecOps	
+sec.security_testing	added	安全测试	
+sec.security_operations	added	安全运营	
+sec.soc	added	SOC	
+sec.siem	added	SIEM	
+sec.log_audit	refined	日志与审计	安全审计 | 系统级审计
+sec.vuln_management	refined	漏洞管理	漏洞扫描
+sec.incident_response	added	事件响应	
+sec.ir_process	added	事件响应流程	
+sec.digital_forensics	added	数字取证	
+sec.threat_intel	added	威胁情报	
+sec.bcp_dr	added	业务连续与灾备	
+sec.management_system	refined	安全管理体系	管理体系
+sec.risk_assessment	refined	风险评估	风险和隐患
+sec.risk_treatment	added	风险处置	
+sec.security_policy	refined	安全策略	控制策略
+sec.iso27001	added	ISO 27001	
+sec.mlps	added	网络安全等级保护	
+sec.security_audit	refined	信息安全审计	安全审计 | 审计的目标
+sec.awareness_training	added	安全意识培训	
+sec.physical_security	refined	物理安全	物理安全的内容
+sec.environment_security	refined	环境与供电安全	供电系统安全 | 电源系统安全
+sec.cloud_security	added	云平台安全	
+sec.cloud_iam	refined	云身份管理	访问控制
+sec.cloud_kms	added	云密钥管理	
+sec.tenant_isolation	added	多租户隔离	
+sec.container_security	added	容器与 K8s 安全	
+sec.ai_security	added	AI 安全	
+sec.iot_security	added	物联网安全	
+sec.edge_security	added	边缘安全	
+sec.privacy_computing	refined	隐私计算	同态密码

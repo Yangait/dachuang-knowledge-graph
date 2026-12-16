@@ -1,0 +1,2324 @@
+{
+  "note": "计算机网络课程知识点草案：只含课程、模块与知识点节点，不含关系；确认后再合并进 data/knowledge-graph.json。",
+  "course": {
+    "id": "net",
+    "label": "计算机网络",
+    "domain": "software",
+    "color_dark": "#e2a1e0",
+    "color_light": "#93378f"
+  },
+  "sources": [
+    {
+      "id": "net_kurose",
+      "title": "Kurose、Ross《Computer Networking: A Top-Down Approach》",
+      "url": "https://gaia.cs.umass.edu/kurose_ross/index.php",
+      "note": "自顶向下教材；分层、应用层、传输层、网络层、链路层与无线部分的主要结构依据。"
+    },
+    {
+      "id": "net_stevens",
+      "title": "Stevens《TCP/IP Illustrated, Volume 1》",
+      "url": "https://www.oreilly.com/library/view/tcpip-illustrated-volume/9780132808200/",
+      "note": "IP、TCP、UDP、路由与协议报文字段的经典参考。"
+    },
+    {
+      "id": "net_cs144",
+      "title": "Stanford CS144: Introduction to Computer Networking",
+      "url": "https://cs144.github.io/",
+      "note": "可靠传输、TCP、套接字与网络编程的实验课程材料。"
+    },
+    {
+      "id": "net_rfc_ip",
+      "title": "RFC 791 / 8200 / 826 / 792（IPv4、IPv6、ARP、ICMP）",
+      "url": "https://www.rfc-editor.org/rfc/rfc791.html",
+      "note": "网络层协议字段与行为的规范来源；IPv6、ARP、ICMP 分别见 RFC 8200、826、792。"
+    },
+    {
+      "id": "net_rfc_tcp",
+      "title": "RFC 9293 / 768（TCP、UDP）",
+      "url": "https://www.rfc-editor.org/rfc/rfc9293.html",
+      "note": "TCP 状态机、连接管理、重传与 UDP 数据报格式的规范来源；UDP 见 RFC 768。"
+    },
+    {
+      "id": "net_rfc_app",
+      "title": "RFC 1035 / 9110 / 2131（DNS、HTTP、DHCP）",
+      "url": "https://www.rfc-editor.org/rfc/rfc1035.html",
+      "note": "应用层协议报文与解析流程的规范来源；HTTP 见 RFC 9110/9112，DHCP 见 RFC 2131。"
+    },
+    {
+      "id": "net_rfc_tls",
+      "title": "RFC 8446（TLS 1.3）",
+      "url": "https://www.rfc-editor.org/rfc/rfc8446.html",
+      "note": "TLS 握手、记录层与证书认证的规范来源。"
+    },
+    {
+      "id": "net_ieee80211",
+      "title": "IEEE 802.11-2020 无线局域网标准",
+      "url": "https://standards.ieee.org/ieee/802.11/7028/",
+      "note": "802.11 帧、CSMA/CA、漫游与无线安全的规范来源。"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "net.arch",
+      "label": "网络体系结构与性能",
+      "kind": "module",
+      "course": "net",
+      "parent": "course.net",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "net_kurose",
+        "net_stevens"
+      ]
+    },
+    {
+      "id": "net.internet",
+      "label": "计算机网络",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.arch",
+      "origin": "retained",
+      "original_labels": [
+        "计算机网络",
+        "Internet"
+      ],
+      "aliases": [
+        "互联网",
+        "网络"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.protocol",
+      "label": "网络协议",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.arch",
+      "origin": "retained",
+      "original_labels": [
+        "网络协议",
+        "协议的三要素"
+      ],
+      "aliases": [
+        "协议",
+        "协议三要素"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.layering",
+      "label": "分层结构",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.arch",
+      "origin": "retained",
+      "original_labels": [
+        "分层结构",
+        "两级分层"
+      ],
+      "aliases": [
+        "分层",
+        "体系结构"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.osi",
+      "label": "OSI 参考模型",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.arch",
+      "origin": "retained",
+      "original_labels": [
+        "OSI参考模型"
+      ],
+      "aliases": [
+        "OSI",
+        "七层模型"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.tcpip",
+      "label": "TCP/IP 参考模型",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.arch",
+      "origin": "retained",
+      "original_labels": [
+        "TCP/IP参考模型"
+      ],
+      "aliases": [
+        "TCP/IP",
+        "四层模型"
+      ],
+      "source_refs": [
+        "net_kurose",
+        "net_stevens"
+      ]
+    },
+    {
+      "id": "net.encapsulation",
+      "label": "封装与解封装",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.arch",
+      "origin": "refined",
+      "original_labels": [
+        "封装数据报构成数据帧，加首部和尾部"
+      ],
+      "aliases": [
+        "封装",
+        "解封装"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.pdu",
+      "label": "协议数据单元",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.arch",
+      "origin": "retained",
+      "original_labels": [
+        "分组",
+        "报文"
+      ],
+      "aliases": [
+        "PDU",
+        "报文",
+        "分组",
+        "帧"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.switching",
+      "label": "电路交换与分组交换",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.arch",
+      "origin": "retained",
+      "original_labels": [
+        "分组交换",
+        "报文交换",
+        "电路交换"
+      ],
+      "aliases": [
+        "电路交换",
+        "报文交换",
+        "分组交换"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.delay",
+      "label": "时延",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.arch",
+      "origin": "retained",
+      "original_labels": [
+        "时延",
+        "总时延"
+      ],
+      "aliases": [
+        "发送时延",
+        "传播时延",
+        "处理时延",
+        "排队时延",
+        "总时延"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.performance",
+      "label": "带宽、吞吐量与丢包",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.arch",
+      "origin": "retained",
+      "original_labels": [
+        "带宽",
+        "吞吐量",
+        "时延带宽积"
+      ],
+      "aliases": [
+        "带宽",
+        "吞吐量",
+        "丢包",
+        "时延带宽积"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.physical",
+      "label": "物理层与编码调制",
+      "kind": "module",
+      "course": "net",
+      "parent": "course.net",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.phys_layer",
+      "label": "物理层",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.physical",
+      "origin": "retained",
+      "original_labels": [
+        "物理层"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.media",
+      "label": "传输介质",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.physical",
+      "origin": "retained",
+      "original_labels": [
+        "光纤",
+        "双绞线",
+        "同轴电缆"
+      ],
+      "aliases": [
+        "双绞线",
+        "光纤",
+        "同轴电缆",
+        "无线介质"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.signal",
+      "label": "信号与信道",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.physical",
+      "origin": "retained",
+      "original_labels": [
+        "信道",
+        "数字信号",
+        "模拟信号"
+      ],
+      "aliases": [
+        "模拟信号",
+        "数字信号",
+        "信道"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.encoding",
+      "label": "编码",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.physical",
+      "origin": "retained",
+      "original_labels": [
+        "编码",
+        "信源编码"
+      ],
+      "aliases": [
+        "曼彻斯特编码",
+        "NRZ",
+        "信源编码"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.modulation",
+      "label": "调制",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.physical",
+      "origin": "retained",
+      "original_labels": [
+        "调制"
+      ],
+      "aliases": [
+        "ASK",
+        "FSK",
+        "PSK",
+        "QAM"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.multiplexing",
+      "label": "多路复用",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.physical",
+      "origin": "retained",
+      "original_labels": [
+        "多路复用"
+      ],
+      "aliases": [
+        "FDM",
+        "TDM",
+        "WDM",
+        "CDM"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.capacity",
+      "label": "信道容量",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.physical",
+      "origin": "retained",
+      "original_labels": [
+        "信道容量"
+      ],
+      "aliases": [
+        "奈奎斯特准则",
+        "香农定理"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.attenuation",
+      "label": "噪声与衰减",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.physical",
+      "origin": "refined",
+      "original_labels": [
+        "噪声",
+        "信号衰减和噪声会引起差错"
+      ],
+      "aliases": [
+        "衰减",
+        "噪声",
+        "信噪比"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.duplex",
+      "label": "单工、半双工与全双工",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.physical",
+      "origin": "refined",
+      "original_labels": [
+        "单工、半双工、全双工",
+        "全双工和半双工通信控制"
+      ],
+      "aliases": [
+        "单工",
+        "半双工",
+        "全双工"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.link",
+      "label": "数据链路层",
+      "kind": "module",
+      "course": "net",
+      "parent": "course.net",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "net_kurose",
+        "net_cs144"
+      ]
+    },
+    {
+      "id": "net.link_layer",
+      "label": "链路层基本概念",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.link",
+      "origin": "refined",
+      "original_labels": [
+        "数据链路层服务",
+        "需要网络层和数据链路层共同协作"
+      ],
+      "aliases": [
+        "数据链路层"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.framing",
+      "label": "组帧",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.link",
+      "origin": "retained",
+      "original_labels": [
+        "组帧",
+        "帧同步"
+      ],
+      "aliases": [
+        "帧同步",
+        "字节填充",
+        "比特填充"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.error_detect",
+      "label": "差错检测",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.link",
+      "origin": "retained",
+      "original_labels": [
+        "差错检测"
+      ],
+      "aliases": [
+        "奇偶校验",
+        "CRC",
+        "校验和"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.error_control",
+      "label": "差错控制",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.link",
+      "origin": "retained",
+      "original_labels": [
+        "差错控制"
+      ],
+      "aliases": [
+        "ARQ",
+        "自动重传请求"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.stop_wait",
+      "label": "停止等待协议",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.link",
+      "origin": "refined",
+      "original_labels": [
+        "简单的停止等待协议"
+      ],
+      "aliases": [
+        "停等协议"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.gbn",
+      "label": "回退 N 步",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.link",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Go-Back-N",
+        "GBN"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.sr",
+      "label": "选择重传",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.link",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Selective Repeat",
+        "SR"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.flow_control",
+      "label": "流量控制",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.link",
+      "origin": "retained",
+      "original_labels": [
+        "流量控制"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.reliable",
+      "label": "可靠传输",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.link",
+      "origin": "refined",
+      "original_labels": [
+        "相邻结点间可靠交付",
+        "TCP可靠传输的实现",
+        "理想条件下的可靠传输"
+      ],
+      "aliases": [
+        "可靠交付"
+      ],
+      "source_refs": [
+        "net_kurose",
+        "net_cs144"
+      ]
+    },
+    {
+      "id": "net.sliding_window",
+      "label": "滑动窗口",
+      "kind": "detail",
+      "course": "net",
+      "parent": "net.reliable",
+      "origin": "refined",
+      "original_labels": [
+        "滑动窗口的概念",
+        "滑动窗口的运行机制",
+        "滑动窗口的关键"
+      ],
+      "aliases": [
+        "窗口"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.ppp",
+      "label": "点对点协议",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.link",
+      "origin": "refined",
+      "original_labels": [
+        "点对点协议（PPP）"
+      ],
+      "aliases": [
+        "PPP"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.mac_address",
+      "label": "MAC 地址",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.link",
+      "origin": "retained",
+      "original_labels": [
+        "MAC地址"
+      ],
+      "aliases": [
+        "硬件地址",
+        "局域网地址"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.lan",
+      "label": "介质访问控制与局域网",
+      "kind": "module",
+      "course": "net",
+      "parent": "course.net",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "net_kurose",
+        "net_ieee80211"
+      ]
+    },
+    {
+      "id": "net.mac",
+      "label": "介质访问控制",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.lan",
+      "origin": "refined",
+      "original_labels": [
+        "MAC协议分类",
+        "理想MAC协议",
+        "信道划分MAC协议"
+      ],
+      "aliases": [
+        "MAC 协议"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.channel_partition",
+      "label": "信道划分",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.lan",
+      "origin": "refined",
+      "original_labels": [
+        "信道划分MAC协议",
+        "TDMA、FDMA、CDMA、WDMA等"
+      ],
+      "aliases": [
+        "FDMA",
+        "TDMA",
+        "CDMA"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.aloha",
+      "label": "ALOHA",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.lan",
+      "origin": "retained",
+      "original_labels": [
+        "ALOHA"
+      ],
+      "aliases": [
+        "时隙 ALOHA"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.csma",
+      "label": "CSMA",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.lan",
+      "origin": "retained",
+      "original_labels": [
+        "CSMA",
+        "非坚持CSMA",
+        "1-坚持CSMA"
+      ],
+      "aliases": [
+        "载波监听多路访问",
+        "1-坚持 CSMA",
+        "非坚持 CSMA"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.csma_cd",
+      "label": "CSMA/CD",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.lan",
+      "origin": "refined",
+      "original_labels": [
+        "CSMA/CD协议",
+        "CSMA/CD算法"
+      ],
+      "aliases": [
+        "载波监听多路访问/冲突检测"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.csma_ca",
+      "label": "CSMA/CA",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.lan",
+      "origin": "refined",
+      "original_labels": [
+        "CSMA/CA协议"
+      ],
+      "aliases": [
+        "载波监听多路访问/冲突避免"
+      ],
+      "source_refs": [
+        "net_kurose",
+        "net_ieee80211"
+      ]
+    },
+    {
+      "id": "net.ethernet",
+      "label": "以太网",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.lan",
+      "origin": "retained",
+      "original_labels": [
+        "以太网"
+      ],
+      "aliases": [
+        "Ethernet",
+        "以太网帧"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.switch",
+      "label": "以太网交换机",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.lan",
+      "origin": "retained",
+      "original_labels": [
+        "交换机",
+        "交换表"
+      ],
+      "aliases": [
+        "交换机",
+        "交换表"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.vlan",
+      "label": "虚拟局域网",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.lan",
+      "origin": "refined",
+      "original_labels": [
+        "基于端口的VLAN",
+        "802.1Q协议"
+      ],
+      "aliases": [
+        "VLAN",
+        "802.1Q"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.collision_domain",
+      "label": "冲突域与广播域",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.lan",
+      "origin": "refined",
+      "original_labels": [
+        "每个结点一个单独冲突域",
+        "可以使单一广播域划分成多个广播域"
+      ],
+      "aliases": [
+        "冲突域",
+        "广播域"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.ip",
+      "label": "网络层与 IP",
+      "kind": "module",
+      "course": "net",
+      "parent": "course.net",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "net_kurose",
+        "net_rfc_ip",
+        "net_stevens"
+      ]
+    },
+    {
+      "id": "net.network_layer",
+      "label": "网络层",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.ip",
+      "origin": "retained",
+      "original_labels": [
+        "网络层"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.ipv4",
+      "label": "IPv4 数据报",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.ip",
+      "origin": "retained",
+      "original_labels": [
+        "IP数据报",
+        "IPv4协议"
+      ],
+      "aliases": [
+        "IP 数据报",
+        "IPv4 协议"
+      ],
+      "source_refs": [
+        "net_rfc_ip",
+        "net_stevens"
+      ]
+    },
+    {
+      "id": "net.ip_address",
+      "label": "IP 地址",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.ip",
+      "origin": "retained",
+      "original_labels": [
+        "IP地址"
+      ],
+      "aliases": [
+        "IP 地址",
+        "IPv4 地址"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.classful",
+      "label": "分类 IP 地址",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.ip",
+      "origin": "retained",
+      "original_labels": [
+        "A类地址",
+        "B类地址",
+        "C类地址"
+      ],
+      "aliases": [
+        "有类地址",
+        "A 类地址",
+        "B 类地址",
+        "C 类地址"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.subnet",
+      "label": "子网划分与子网掩码",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.ip",
+      "origin": "retained",
+      "original_labels": [
+        "子网划分",
+        "子网掩码"
+      ],
+      "aliases": [
+        "子网",
+        "子网掩码"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.cidr",
+      "label": "CIDR 与路由聚合",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.ip",
+      "origin": "retained",
+      "original_labels": [
+        "路由聚合",
+        "CIDR与路由聚合"
+      ],
+      "aliases": [
+        "无类域间路由",
+        "路由聚合"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.nat",
+      "label": "网络地址转换",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.ip",
+      "origin": "refined",
+      "original_labels": [
+        "网络地址转换（NAT）",
+        "私有IP地址"
+      ],
+      "aliases": [
+        "NAT",
+        "私有地址"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.arp",
+      "label": "地址解析协议",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.ip",
+      "origin": "refined",
+      "original_labels": [
+        "地址解析协议（ARP）",
+        "ARP表"
+      ],
+      "aliases": [
+        "ARP",
+        "ARP 表"
+      ],
+      "source_refs": [
+        "net_rfc_ip"
+      ]
+    },
+    {
+      "id": "net.icmp",
+      "label": "互联网控制报文协议",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.ip",
+      "origin": "refined",
+      "original_labels": [
+        "ICMP协议",
+        "ICMP报文的格式",
+        "两类ICMP 报文"
+      ],
+      "aliases": [
+        "ICMP",
+        "ICMPv6"
+      ],
+      "source_refs": [
+        "net_rfc_ip"
+      ]
+    },
+    {
+      "id": "net.dhcp",
+      "label": "动态主机配置协议",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.ip",
+      "origin": "refined",
+      "original_labels": [
+        "DHCP协议",
+        "动态主机配置协议（DHCP）"
+      ],
+      "aliases": [
+        "DHCP"
+      ],
+      "source_refs": [
+        "net_rfc_app"
+      ]
+    },
+    {
+      "id": "net.ipv6",
+      "label": "IPv6",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.ip",
+      "origin": "retained",
+      "original_labels": [
+        "IPv6"
+      ],
+      "aliases": [
+        "IPv6 地址",
+        "IPv6 数据报"
+      ],
+      "source_refs": [
+        "net_rfc_ip"
+      ]
+    },
+    {
+      "id": "net.fragment",
+      "label": "IP 分片与重组",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.ip",
+      "origin": "retained",
+      "original_labels": [
+        "IP分片",
+        "分段与重组"
+      ],
+      "aliases": [
+        "分片",
+        "重组",
+        "MTU"
+      ],
+      "source_refs": [
+        "net_rfc_ip"
+      ]
+    },
+    {
+      "id": "net.routing_table",
+      "label": "路由表与最长前缀匹配",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.ip",
+      "origin": "refined",
+      "original_labels": [
+        "转发表",
+        "分组转发"
+      ],
+      "aliases": [
+        "转发表",
+        "最长前缀匹配"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.routing",
+      "label": "路由与路由协议",
+      "kind": "module",
+      "course": "net",
+      "parent": "course.net",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "net_kurose",
+        "net_stevens"
+      ]
+    },
+    {
+      "id": "net.route_select",
+      "label": "路由选择",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.routing",
+      "origin": "retained",
+      "original_labels": [
+        "路由",
+        "转发"
+      ],
+      "aliases": [
+        "路由",
+        "转发"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.static_dynamic",
+      "label": "静态路由与动态路由",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.routing",
+      "origin": "retained",
+      "original_labels": [
+        "动态路由",
+        "静态路由"
+      ],
+      "aliases": [
+        "静态路由",
+        "动态路由"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.distance_vector",
+      "label": "距离向量算法",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.routing",
+      "origin": "refined",
+      "original_labels": [
+        "距离向量路由算法",
+        "eg: 距离向量(DV)路由算法"
+      ],
+      "aliases": [
+        "Bellman-Ford",
+        "DV 算法"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.link_state",
+      "label": "链路状态算法",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.routing",
+      "origin": "retained",
+      "original_labels": [
+        "链路状态路由算法"
+      ],
+      "aliases": [
+        "LS 算法"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.rip",
+      "label": "RIP",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.routing",
+      "origin": "refined",
+      "original_labels": [
+        "路由信息协议（RIP）"
+      ],
+      "aliases": [
+        "路由信息协议"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.ospf",
+      "label": "OSPF",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.routing",
+      "origin": "refined",
+      "original_labels": [
+        "分层的OSPF",
+        "OSPF支持对大规模AS分层"
+      ],
+      "aliases": [
+        "开放最短路径优先"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.bgp",
+      "label": "BGP",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.routing",
+      "origin": "refined",
+      "original_labels": [
+        "eBGP",
+        "iBGP",
+        "BGP会话"
+      ],
+      "aliases": [
+        "边界网关协议"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.as",
+      "label": "自治系统",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.routing",
+      "origin": "refined",
+      "original_labels": [
+        "AS间路由协议",
+        "在多AS间选择",
+        "自治系统间路由任务"
+      ],
+      "aliases": [
+        "AS",
+        "域内路由",
+        "域间路由"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.route_loop",
+      "label": "路由环路与毒性逆转",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.routing",
+      "origin": "refined",
+      "original_labels": [
+        "毒性逆转(poisoned reverse)"
+      ],
+      "aliases": [
+        "毒性逆转",
+        "水平分割"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.hierarchical",
+      "label": "层次路由",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.routing",
+      "origin": "retained",
+      "original_labels": [
+        "层次路由",
+        "层次化路由"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.transport",
+      "label": "传输层",
+      "kind": "module",
+      "course": "net",
+      "parent": "course.net",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "net_kurose",
+        "net_rfc_tcp",
+        "net_cs144"
+      ]
+    },
+    {
+      "id": "net.transport_layer",
+      "label": "传输层基本概念",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.transport",
+      "origin": "retained",
+      "original_labels": [
+        "传输层"
+      ],
+      "aliases": [
+        "传输层"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.port",
+      "label": "端口",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.transport",
+      "origin": "retained",
+      "original_labels": [
+        "端口",
+        "三类端口",
+        "动态端口"
+      ],
+      "aliases": [
+        "端口号"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.udp",
+      "label": "UDP",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.transport",
+      "origin": "retained",
+      "original_labels": [
+        "UDP",
+        "UDP的特点"
+      ],
+      "aliases": [
+        "用户数据报协议"
+      ],
+      "source_refs": [
+        "net_rfc_tcp"
+      ]
+    },
+    {
+      "id": "net.tcp",
+      "label": "TCP",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.transport",
+      "origin": "retained",
+      "original_labels": [
+        "TCP的主要特点",
+        "TCP协议概述"
+      ],
+      "aliases": [
+        "传输控制协议"
+      ],
+      "source_refs": [
+        "net_rfc_tcp"
+      ]
+    },
+    {
+      "id": "net.tcp_segment",
+      "label": "TCP 报文段",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.transport",
+      "origin": "refined",
+      "original_labels": [
+        "TCP报文段的格式",
+        "MSS是 TCP 报文段中的数据字段的最大长度"
+      ],
+      "aliases": [
+        "报文段",
+        "TCP 首部"
+      ],
+      "source_refs": [
+        "net_rfc_tcp"
+      ]
+    },
+    {
+      "id": "net.tcp_connection",
+      "label": "TCP 连接管理",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.transport",
+      "origin": "retained",
+      "original_labels": [
+        "连接建立",
+        "TCP连接",
+        "TCP连接的建立"
+      ],
+      "aliases": [
+        "连接建立",
+        "连接释放"
+      ],
+      "source_refs": [
+        "net_rfc_tcp"
+      ]
+    },
+    {
+      "id": "net.handshake",
+      "label": "三次握手与四次挥手",
+      "kind": "detail",
+      "course": "net",
+      "parent": "net.tcp_connection",
+      "origin": "refined",
+      "original_labels": [
+        "四次握手释放连接",
+        "TCP连接的建立与释放",
+        "用三次握手建立 TCP 连接的各状态"
+      ],
+      "aliases": [
+        "三次握手",
+        "四次挥手",
+        "四次握手"
+      ],
+      "source_refs": [
+        "net_rfc_tcp"
+      ]
+    },
+    {
+      "id": "net.seq_ack",
+      "label": "序号与确认号",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.transport",
+      "origin": "refined",
+      "original_labels": [
+        "序号字段",
+        "确认号字段"
+      ],
+      "aliases": [
+        "序号",
+        "确认号",
+        "ACK"
+      ],
+      "source_refs": [
+        "net_rfc_tcp"
+      ]
+    },
+    {
+      "id": "net.retransmission",
+      "label": "超时重传与 RTT 估计",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.transport",
+      "origin": "refined",
+      "original_labels": [
+        "超时重传时间的选择",
+        "往返时间RTT"
+      ],
+      "aliases": [
+        "超时重传",
+        "RTT",
+        "往返时延"
+      ],
+      "source_refs": [
+        "net_rfc_tcp"
+      ]
+    },
+    {
+      "id": "net.tcp_flow",
+      "label": "TCP 流量控制",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.transport",
+      "origin": "refined",
+      "original_labels": [
+        "TCP流量控制的实现",
+        "流量控制(flow control)"
+      ],
+      "aliases": [
+        "接收窗口",
+        "rwnd"
+      ],
+      "source_refs": [
+        "net_rfc_tcp"
+      ]
+    },
+    {
+      "id": "net.congestion",
+      "label": "拥塞控制",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.transport",
+      "origin": "refined",
+      "original_labels": [
+        "拥塞控制的概念",
+        "TCP拥塞控制的实现"
+      ],
+      "aliases": [
+        "拥塞",
+        "cwnd"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.cc_algo",
+      "label": "慢启动、拥塞避免、快重传与快恢复",
+      "kind": "detail",
+      "course": "net",
+      "parent": "net.congestion",
+      "origin": "retained",
+      "original_labels": [
+        "慢开始和拥塞避免",
+        "快重传和快恢复"
+      ],
+      "aliases": [
+        "慢开始",
+        "快重传",
+        "快恢复"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.tcp_state",
+      "label": "TCP 状态机",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.transport",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "状态转换",
+        "TIME_WAIT"
+      ],
+      "source_refs": [
+        "net_rfc_tcp"
+      ]
+    },
+    {
+      "id": "net.app",
+      "label": "应用层",
+      "kind": "module",
+      "course": "net",
+      "parent": "course.net",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "net_kurose",
+        "net_rfc_app"
+      ]
+    },
+    {
+      "id": "net.app_layer",
+      "label": "应用层基本概念",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.app",
+      "origin": "retained",
+      "original_labels": [
+        "应用层"
+      ],
+      "aliases": [
+        "应用层"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.cs",
+      "label": "客户端-服务器模型",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.app",
+      "origin": "refined",
+      "original_labels": [
+        "C/S结构",
+        "邮件客户端"
+      ],
+      "aliases": [
+        "C/S",
+        "客户端服务器"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.p2p",
+      "label": "P2P",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.app",
+      "origin": "retained",
+      "original_labels": [
+        "P2P",
+        "对等(peer-peer, P2P)应用模型"
+      ],
+      "aliases": [
+        "对等网络"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.dns",
+      "label": "域名系统",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.app",
+      "origin": "retained",
+      "original_labels": [
+        "域名服务器",
+        "域名和域名系统"
+      ],
+      "aliases": [
+        "DNS",
+        "域名服务器"
+      ],
+      "source_refs": [
+        "net_rfc_app"
+      ]
+    },
+    {
+      "id": "net.dns_resolution",
+      "label": "域名解析过程",
+      "kind": "detail",
+      "course": "net",
+      "parent": "net.dns",
+      "origin": "retained",
+      "original_labels": [
+        "域名解析"
+      ],
+      "aliases": [
+        "递归查询",
+        "迭代查询"
+      ],
+      "source_refs": [
+        "net_rfc_app"
+      ]
+    },
+    {
+      "id": "net.http",
+      "label": "超文本传输协议",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.app",
+      "origin": "refined",
+      "original_labels": [
+        "超文本传输协议HTTP",
+        "HTTP协议有两类消息"
+      ],
+      "aliases": [
+        "HTTP"
+      ],
+      "source_refs": [
+        "net_rfc_app"
+      ]
+    },
+    {
+      "id": "net.http_message",
+      "label": "HTTP 报文",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.app",
+      "origin": "retained",
+      "original_labels": [
+        "HTTP消息"
+      ],
+      "aliases": [
+        "请求报文",
+        "响应报文",
+        "Cookie"
+      ],
+      "source_refs": [
+        "net_rfc_app"
+      ]
+    },
+    {
+      "id": "net.ftp",
+      "label": "文件传输协议",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.app",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "FTP"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.email",
+      "label": "电子邮件协议",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.app",
+      "origin": "refined",
+      "original_labels": [
+        "SMTP协议",
+        "IMAP协议",
+        "邮件服务器"
+      ],
+      "aliases": [
+        "SMTP",
+        "POP3",
+        "IMAP"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.web_cache",
+      "label": "Web 缓存与代理",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.app",
+      "origin": "refined",
+      "original_labels": [
+        "Web缓存/代理服务器技术"
+      ],
+      "aliases": [
+        "代理服务器"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.cdn",
+      "label": "内容分发网络",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.app",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "CDN"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.socket",
+      "label": "网络编程与套接字",
+      "kind": "module",
+      "course": "net",
+      "parent": "course.net",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "net_kurose",
+        "net_cs144"
+      ]
+    },
+    {
+      "id": "net.socket_api",
+      "label": "套接字 API",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.socket",
+      "origin": "retained",
+      "original_labels": [
+        "套接字是一种API",
+        "TCP 连接的端点叫做套接字(socket)或插口"
+      ],
+      "aliases": [
+        "Socket",
+        "套接字接口"
+      ],
+      "source_refs": [
+        "net_cs144"
+      ]
+    },
+    {
+      "id": "net.tcp_socket",
+      "label": "TCP 套接字流程",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.socket",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "bind",
+        "listen",
+        "accept",
+        "connect"
+      ],
+      "source_refs": [
+        "net_cs144"
+      ]
+    },
+    {
+      "id": "net.udp_socket",
+      "label": "UDP 套接字",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.socket",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "sendto",
+        "recvfrom"
+      ],
+      "source_refs": [
+        "net_cs144"
+      ]
+    },
+    {
+      "id": "net.blocking",
+      "label": "阻塞与非阻塞",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.socket",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "阻塞 IO",
+        "非阻塞 IO"
+      ],
+      "source_refs": [
+        "net_cs144"
+      ]
+    },
+    {
+      "id": "net.io_multiplexing",
+      "label": "I/O 多路复用",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.socket",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "select",
+        "poll",
+        "epoll"
+      ],
+      "source_refs": [
+        "net_cs144"
+      ]
+    },
+    {
+      "id": "net.byte_order",
+      "label": "字节序与字节流",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.socket",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "网络字节序",
+        "大端",
+        "小端"
+      ],
+      "source_refs": [
+        "net_cs144"
+      ]
+    },
+    {
+      "id": "net.message_boundary",
+      "label": "消息边界与粘包",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.socket",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "粘包",
+        "拆包"
+      ],
+      "source_refs": [
+        "net_cs144"
+      ]
+    },
+    {
+      "id": "net.security",
+      "label": "网络安全",
+      "kind": "module",
+      "course": "net",
+      "parent": "course.net",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "net_kurose",
+        "net_rfc_tls"
+      ]
+    },
+    {
+      "id": "net.security_base",
+      "label": "网络安全基本概念",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.security",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "网络安全",
+        "信息安全"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.symmetric",
+      "label": "对称加密",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.security",
+      "origin": "refined",
+      "original_labels": [
+        "加密/解密"
+      ],
+      "aliases": [
+        "AES",
+        "DES"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.asymmetric",
+      "label": "非对称加密",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.security",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "RSA",
+        "ECC",
+        "公钥",
+        "私钥"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.hash_auth",
+      "label": "哈希与消息认证",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.security",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "HMAC",
+        "消息摘要"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.signature",
+      "label": "数字签名与证书",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.security",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "CA",
+        "证书"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.tls",
+      "label": "TLS/HTTPS",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.security",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "SSL",
+        "HTTPS"
+      ],
+      "source_refs": [
+        "net_rfc_tls"
+      ]
+    },
+    {
+      "id": "net.firewall",
+      "label": "防火墙",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.security",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "包过滤",
+        "应用网关"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.vpn",
+      "label": "VPN 与 IPsec",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.security",
+      "origin": "refined",
+      "original_labels": [
+        "隧道(tunneling)"
+      ],
+      "aliases": [
+        "IPsec",
+        "隧道"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.attack",
+      "label": "常见网络攻击",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.security",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "DDoS",
+        "中间人攻击",
+        "ARP 欺骗"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.wireless",
+      "label": "无线与移动网络",
+      "kind": "module",
+      "course": "net",
+      "parent": "course.net",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "net_kurose",
+        "net_ieee80211"
+      ]
+    },
+    {
+      "id": "net.wireless_net",
+      "label": "无线网络",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.wireless",
+      "origin": "refined",
+      "original_labels": [
+        "无线主机",
+        "无线接入网络",
+        "广域无线接入"
+      ],
+      "aliases": [
+        "无线"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.wireless_link",
+      "label": "无线链路特征",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.wireless",
+      "origin": "refined",
+      "original_labels": [
+        "无线链路：误码率高，需要可靠交付",
+        "信号衰减和噪声会引起差错"
+      ],
+      "aliases": [
+        "误码率",
+        "衰减",
+        "干扰"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.wlan",
+      "label": "802.11 无线局域网",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.wireless",
+      "origin": "retained",
+      "original_labels": [
+        "WiFi",
+        "无线局域网",
+        "802.11无线局域网"
+      ],
+      "aliases": [
+        "WiFi",
+        "WLAN"
+      ],
+      "source_refs": [
+        "net_ieee80211"
+      ]
+    },
+    {
+      "id": "net.wireless_security",
+      "label": "无线安全",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.wireless",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "WPA",
+        "WEP",
+        "802.1X"
+      ],
+      "source_refs": [
+        "net_ieee80211"
+      ]
+    },
+    {
+      "id": "net.mobile_ip",
+      "label": "移动 IP",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.wireless",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "归属代理",
+        "外地代理"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    },
+    {
+      "id": "net.cellular",
+      "label": "蜂窝网络",
+      "kind": "concept",
+      "course": "net",
+      "parent": "net.wireless",
+      "origin": "refined",
+      "original_labels": [
+        "3G、 4G"
+      ],
+      "aliases": [
+        "4G",
+        "5G",
+        "LTE"
+      ],
+      "source_refs": [
+        "net_kurose"
+      ]
+    }
+  ],
+  "summary": {
+    "course": {
+      "id": "net",
+      "label": "计算机网络",
+      "domain": "software",
+      "color_dark": "#e2a1e0",
+      "color_light": "#93378f"
+    },
+    "modules": 11,
+    "knowledge_points": 110,
+    "details": 4,
+    "from_svg": 90,
+    "added": 20,
+    "per_module": [
+      {
+        "module": "net.arch",
+        "label": "网络体系结构与性能",
+        "points": 10
+      },
+      {
+        "module": "net.physical",
+        "label": "物理层与编码调制",
+        "points": 9
+      },
+      {
+        "module": "net.link",
+        "label": "数据链路层",
+        "points": 12
+      },
+      {
+        "module": "net.lan",
+        "label": "介质访问控制与局域网",
+        "points": 10
+      },
+      {
+        "module": "net.ip",
+        "label": "网络层与 IP",
+        "points": 13
+      },
+      {
+        "module": "net.routing",
+        "label": "路由与路由协议",
+        "points": 10
+      },
+      {
+        "module": "net.transport",
+        "label": "传输层",
+        "points": 13
+      },
+      {
+        "module": "net.app",
+        "label": "应用层",
+        "points": 11
+      },
+      {
+        "module": "net.socket",
+        "label": "网络编程与套接字",
+        "points": 7
+      },
+      {
+        "module": "net.security",
+        "label": "网络安全",
+        "points": 9
+      },
+      {
+        "module": "net.wireless",
+        "label": "无线与移动网络",
+        "points": 6
+      }
+    ],
+    "errors": []
+  },
+  "stats_delta": {
+    "courses": "+1 (7→8)",
+    "modules": "+11 (68→79)",
+    "knowledge_points": "+110 (687→797)",
+    "hierarchy_links": "+121 (755→876)",
+    "graph_nodes": "+122 (762→884)",
+    "relations": "本阶段不新增（756 保持不变）"
+  }
+}

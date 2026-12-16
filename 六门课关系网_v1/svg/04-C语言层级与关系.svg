@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="3848" viewBox="0 0 1560 3848" role="img"><title>C语言知识层级与跨课程关系摘选</title><rect width="100%" height="100%" fill="#fff"/><g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif"><text x="48" y="63" font-size="32" fill="#2868b2" font-weight="700">C语言 · 知识层级</text>
+<text x="48" y="104" font-size="17" fill="#24364b" font-weight="400">模块 → 知识点；底部列出部分跨课连接。完整关系与适用条件见阅读入口。</text>
+<rect x="36" y="145" width="1488" height="175" rx="9" fill="#f3f6fa"/>
+<text x="55" y="180" font-size="21" fill="#2868b2" font-weight="700">程序结构与预处理</text>
+<text x="60" y="217" font-size="18" fill="#24364b" font-weight="400">• 翻译单元</text>
+<text x="550" y="217" font-size="18" fill="#24364b" font-weight="400">• 声明与定义</text>
+<text x="1040" y="217" font-size="18" fill="#24364b" font-weight="400">• 预处理</text>
+<text x="60" y="254" font-size="18" fill="#24364b" font-weight="400">• 宏替换</text>
+<text x="550" y="254" font-size="18" fill="#24364b" font-weight="400">• 头文件包含</text>
+<text x="1040" y="254" font-size="18" fill="#24364b" font-weight="400">• 条件编译</text>
+<text x="60" y="291" font-size="18" fill="#24364b" font-weight="400">• main 与程序启动</text>
+<text x="550" y="291" font-size="18" fill="#24364b" font-weight="400">• 宿主环境与独立环境</text>
+<text x="1040" y="291" font-size="18" fill="#24364b" font-weight="400">• 标识符</text>
+<rect x="36" y="338" width="1488" height="249" rx="9" fill="#f3f6fa"/>
+<text x="55" y="373" font-size="21" fill="#2868b2" font-weight="700">类型与数据表示</text>
+<text x="60" y="410" font-size="18" fill="#24364b" font-weight="400">• 整数类型</text>
+<text x="550" y="410" font-size="18" fill="#24364b" font-weight="400">• 无符号整数类型</text>
+<text x="1040" y="410" font-size="18" fill="#24364b" font-weight="400">• 有符号整数类型</text>
+<text x="60" y="447" font-size="18" fill="#24364b" font-weight="400">• 字符类型</text>
+<text x="550" y="447" font-size="18" fill="#24364b" font-weight="400">• 浮点数类型</text>
+<text x="1040" y="447" font-size="18" fill="#24364b" font-weight="400">• 布尔类型</text>
+<text x="60" y="484" font-size="18" fill="#24364b" font-weight="400">• 枚举类型</text>
+<text x="550" y="484" font-size="18" fill="#24364b" font-weight="400">• void 类型</text>
+<text x="1040" y="484" font-size="18" fill="#24364b" font-weight="400">• sizeof 与对象大小</text>
+<text x="60" y="521" font-size="18" fill="#24364b" font-weight="400">• 类型范围与实现定义大小</text>
+<text x="550" y="521" font-size="18" fill="#24364b" font-weight="400">• 类型转换</text>
+<text x="1040" y="521" font-size="18" fill="#24364b" font-weight="400">• typedef 类型别名</text>
+<text x="60" y="558" font-size="18" fill="#24364b" font-weight="400">• const 限定</text>
+<text x="550" y="558" font-size="18" fill="#24364b" font-weight="400">• volatile 限定</text>
+<rect x="36" y="605" width="1488" height="249" rx="9" fill="#f3f6fa"/>
+<text x="55" y="640" font-size="21" fill="#2868b2" font-weight="700">表达式与求值</text>
+<text x="60" y="677" font-size="18" fill="#24364b" font-weight="400">• 算术运算</text>
+<text x="550" y="677" font-size="18" fill="#24364b" font-weight="400">• 关系与相等比较</text>
+<text x="1040" y="677" font-size="18" fill="#24364b" font-weight="400">• 逻辑运算</text>
+<text x="60" y="714" font-size="18" fill="#24364b" font-weight="400">• 短路求值</text>
+<text x="550" y="714" font-size="18" fill="#24364b" font-weight="400">• 位逻辑运算</text>
+<text x="1040" y="714" font-size="18" fill="#24364b" font-weight="400">• 移位运算</text>
+<text x="60" y="751" font-size="18" fill="#24364b" font-weight="400">• 赋值运算</text>
+<text x="550" y="751" font-size="18" fill="#24364b" font-weight="400">• 自增与自减</text>
+<text x="1040" y="751" font-size="18" fill="#24364b" font-weight="400">• 条件表达式</text>
+<text x="60" y="788" font-size="18" fill="#24364b" font-weight="400">• 逗号运算符</text>
+<text x="550" y="788" font-size="18" fill="#24364b" font-weight="400">• 整数提升与通常算术转换</text>
+<text x="1040" y="788" font-size="18" fill="#24364b" font-weight="400">• 优先级与结合性</text>
+<text x="60" y="825" font-size="18" fill="#24364b" font-weight="400">• 求值顺序与先后约束</text>
+<text x="550" y="825" font-size="18" fill="#24364b" font-weight="400">• 未定义行为</text>
+<rect x="36" y="872" width="1488" height="212" rx="9" fill="#f3f6fa"/>
+<text x="55" y="907" font-size="21" fill="#2868b2" font-weight="700">控制流与语句</text>
+<text x="60" y="944" font-size="18" fill="#24364b" font-weight="400">• 复合语句与块</text>
+<text x="550" y="944" font-size="18" fill="#24364b" font-weight="400">• if 条件分支</text>
+<text x="1040" y="944" font-size="18" fill="#24364b" font-weight="400">• switch 多路分支</text>
+<text x="60" y="981" font-size="18" fill="#24364b" font-weight="400">• for 循环</text>
+<text x="550" y="981" font-size="18" fill="#24364b" font-weight="400">• while 循环</text>
+<text x="1040" y="981" font-size="18" fill="#24364b" font-weight="400">• do-while 循环</text>
+<text x="60" y="1018" font-size="18" fill="#24364b" font-weight="400">• break 语句</text>
+<text x="550" y="1018" font-size="18" fill="#24364b" font-weight="400">• continue 语句</text>
+<text x="1040" y="1018" font-size="18" fill="#24364b" font-weight="400">• return 语句</text>
+<text x="60" y="1055" font-size="18" fill="#24364b" font-weight="400">• goto 与标签</text>
+<rect x="36" y="1102" width="1488" height="212" rx="9" fill="#f3f6fa"/>
+<text x="55" y="1137" font-size="21" fill="#2868b2" font-weight="700">对象、作用域与存储期</text>
+<text x="60" y="1174" font-size="18" fill="#24364b" font-weight="400">• 对象与对象表示</text>
+<text x="550" y="1174" font-size="18" fill="#24364b" font-weight="400">• 作用域</text>
+<text x="1040" y="1174" font-size="18" fill="#24364b" font-weight="400">• 标识符链接属性</text>
+<text x="60" y="1211" font-size="18" fill="#24364b" font-weight="400">• 块作用域</text>
+<text x="550" y="1211" font-size="18" fill="#24364b" font-weight="400">• 文件作用域</text>
+<text x="1040" y="1211" font-size="18" fill="#24364b" font-weight="400">• 自动存储期</text>
+<text x="60" y="1248" font-size="18" fill="#24364b" font-weight="400">• 静态存储期</text>
+<text x="550" y="1248" font-size="18" fill="#24364b" font-weight="400">• 分配存储期</text>
+<text x="1040" y="1248" font-size="18" fill="#24364b" font-weight="400">• 对象生存期</text>
+<text x="60" y="1285" font-size="18" fill="#24364b" font-weight="400">• extern 声明</text>
+<text x="550" y="1285" font-size="18" fill="#24364b" font-weight="400">• register 存储类说明符</text>
+<rect x="36" y="1332" width="1488" height="249" rx="9" fill="#f3f6fa"/>
+<text x="55" y="1367" font-size="21" fill="#2868b2" font-weight="700">数组、指针与字符串</text>
+<text x="60" y="1404" font-size="18" fill="#24364b" font-weight="400">• 数组类型</text>
+<text x="550" y="1404" font-size="18" fill="#24364b" font-weight="400">• 数组表达式到指针的转换</text>
+<text x="1040" y="1404" font-size="18" fill="#24364b" font-weight="400">• 数组下标访问</text>
+<text x="60" y="1441" font-size="18" fill="#24364b" font-weight="400">• 多维数组的行优先布局</text>
+<text x="550" y="1441" font-size="18" fill="#24364b" font-weight="400">• 对象指针</text>
+<text x="1040" y="1441" font-size="18" fill="#24364b" font-weight="400">• 取地址运算</text>
+<text x="60" y="1478" font-size="18" fill="#24364b" font-weight="400">• 间接访问</text>
+<text x="550" y="1478" font-size="18" fill="#24364b" font-weight="400">• 指针算术</text>
+<text x="1040" y="1478" font-size="18" fill="#24364b" font-weight="400">• 空指针</text>
+<text x="60" y="1515" font-size="18" fill="#24364b" font-weight="400">• void 对象指针</text>
+<text x="550" y="1515" font-size="18" fill="#24364b" font-weight="400">• 数组指针</text>
+<text x="1040" y="1515" font-size="18" fill="#24364b" font-weight="400">• 指针数组</text>
+<text x="60" y="1552" font-size="18" fill="#24364b" font-weight="400">• 字符串与空字符终止</text>
+<text x="550" y="1552" font-size="18" fill="#24364b" font-weight="400">• 字符串字面量</text>
+<rect x="36" y="1599" width="1488" height="175" rx="9" fill="#f3f6fa"/>
+<text x="55" y="1634" font-size="21" fill="#2868b2" font-weight="700">函数与调用语义</text>
+<text x="60" y="1671" font-size="18" fill="#24364b" font-weight="400">• 函数原型</text>
+<text x="550" y="1671" font-size="18" fill="#24364b" font-weight="400">• 函数定义</text>
+<text x="1040" y="1671" font-size="18" fill="#24364b" font-weight="400">• 形参与实参</text>
+<text x="60" y="1708" font-size="18" fill="#24364b" font-weight="400">• 按值传递</text>
+<text x="550" y="1708" font-size="18" fill="#24364b" font-weight="400">• 函数调用</text>
+<text x="1040" y="1708" font-size="18" fill="#24364b" font-weight="400">• 递归调用</text>
+<text x="60" y="1745" font-size="18" fill="#24364b" font-weight="400">• 函数指针</text>
+<text x="550" y="1745" font-size="18" fill="#24364b" font-weight="400">• 函数返回值</text>
+<rect x="36" y="1792" width="1488" height="138" rx="9" fill="#f3f6fa"/>
+<text x="55" y="1827" font-size="21" fill="#2868b2" font-weight="700">聚合类型与对象布局</text>
+<text x="60" y="1864" font-size="18" fill="#24364b" font-weight="400">• 结构体类型</text>
+<text x="550" y="1864" font-size="18" fill="#24364b" font-weight="400">• 联合类型</text>
+<text x="1040" y="1864" font-size="18" fill="#24364b" font-weight="400">• 成员访问</text>
+<text x="60" y="1901" font-size="18" fill="#24364b" font-weight="400">• 对象对齐与填充</text>
+<text x="550" y="1901" font-size="18" fill="#24364b" font-weight="400">• 位域</text>
+<rect x="36" y="1948" width="1488" height="212" rx="9" fill="#f3f6fa"/>
+<text x="55" y="1983" font-size="21" fill="#2868b2" font-weight="700">标准库与资源使用</text>
+<text x="60" y="2020" font-size="18" fill="#24364b" font-weight="400">• malloc</text>
+<text x="550" y="2020" font-size="18" fill="#24364b" font-weight="400">• calloc</text>
+<text x="1040" y="2020" font-size="18" fill="#24364b" font-weight="400">• realloc</text>
+<text x="60" y="2057" font-size="18" fill="#24364b" font-weight="400">• free</text>
+<text x="550" y="2057" font-size="18" fill="#24364b" font-weight="400">• FILE 文件流</text>
+<text x="1040" y="2057" font-size="18" fill="#24364b" font-weight="400">• fopen</text>
+<text x="60" y="2094" font-size="18" fill="#24364b" font-weight="400">• fclose</text>
+<text x="550" y="2094" font-size="18" fill="#24364b" font-weight="400">• 格式化输入输出</text>
+<text x="1040" y="2094" font-size="18" fill="#24364b" font-weight="400">• 字符串处理函数</text>
+<text x="60" y="2131" font-size="18" fill="#24364b" font-weight="400">• 内存块复制</text>
+<text x="48" y="2216" font-size="25" fill="#2868b2" font-weight="700">跨课程关系摘选</text>
+<text x="48" y="2253" font-size="17" fill="#24364b" font-weight="400">该课程共有 42 条跨课程关系；以下按目标课程分散选取，全部可在阅读入口筛选。</text>
+<text x="52" y="2293" font-size="18" fill="#24364b" font-weight="400">计算机组成原理 / 应用二进制接口（ABI）</text>
+<text x="80" y="2322" font-size="18" fill="#2868b2" font-weight="400">→ 确定具体目标平台的类型大小与对齐 → C语言 / 类型范围与实现定义大小</text>
+<text x="80" y="2351" font-size="15" fill="#586575" font-weight="400">满足C标准要求的实现中；不能将某ABI的位宽当作C统一规定</text>
+<text x="52" y="2388" font-size="18" fill="#24364b" font-weight="400">编译原理 / 目标数据布局</text>
+<text x="80" y="2417" font-size="18" fill="#2868b2" font-weight="400">→ 目标布局须满足结构体成员顺序、对齐及填充要求 → C语言 / 结构体类型</text>
+<text x="80" y="2446" font-size="15" fill="#586575" font-weight="400">以目标 ABI 与 C 语言约束为准</text>
+<text x="52" y="2483" font-size="18" fill="#24364b" font-weight="400">C语言 / 位逻辑运算</text>
+<text x="80" y="2512" font-size="18" fill="#2868b2" font-weight="400">→ 逐位与在每一位上对应二值与逻辑 → 数字电子技术 / 与逻辑</text>
+<text x="80" y="2541" font-size="15" fill="#586575" font-weight="400">仅指 &amp;，不等同于 &amp;&amp; 的真假转换和短路行为</text>
+<text x="52" y="2578" font-size="18" fill="#24364b" font-weight="400">离散数学 / 逻辑等价</text>
+<text x="80" y="2607" font-size="18" fill="#2868b2" font-weight="400">→ 可用于分析无副作用条件表达式 → C语言 / 逻辑运算</text>
+<text x="80" y="2636" font-size="15" fill="#586575" font-weight="400">不能忽略C的短路求值、副作用、求值顺序与未定义行为</text>
+<text x="52" y="2673" font-size="18" fill="#24364b" font-weight="400">C语言 / FILE 文件流</text>
+<text x="80" y="2702" font-size="18" fill="#2868b2" font-weight="400">→ 区分C库流抽象与操作系统打开文件接口 → 操作系统 / 文件描述符</text>
+<text x="80" y="2731" font-size="15" fill="#586575" font-weight="400">FILE不等同文件描述符；文件描述符属于特定OS接口而非ISO C要求</text>
+<text x="52" y="2768" font-size="18" fill="#24364b" font-weight="400">计算机组成原理 / 应用二进制接口（ABI）</text>
+<text x="80" y="2797" font-size="18" fill="#2868b2" font-weight="400">→ 约定编译后调用的参数、返回值及保存责任 → C语言 / 函数调用</text>
+<text x="80" y="2826" font-size="15" fill="#586575" font-weight="400">面向该ABI生成并需要互操作的机器代码；优化可消除部分调用</text>
+<text x="52" y="2863" font-size="18" fill="#24364b" font-weight="400">C语言 / 预处理</text>
+<text x="80" y="2892" font-size="18" fill="#2868b2" font-weight="400">↔ 在 C 编译流程中指同一预处理阶段 ↔ 编译原理 / 预处理</text>
+<text x="80" y="2921" font-size="15" fill="#586575" font-weight="400">以 C 翻译过程为范围；其他语言的前端不必含同样的预处理器</text>
+<text x="52" y="2958" font-size="18" fill="#24364b" font-weight="400">C语言 / 位逻辑运算</text>
+<text x="80" y="2987" font-size="18" fill="#2868b2" font-weight="400">→ 逐位或在每一位上对应二值或逻辑 → 数字电子技术 / 或逻辑</text>
+<text x="80" y="3016" font-size="15" fill="#586575" font-weight="400">仅指 |，不等同于 || 的真假转换和短路行为</text>
+<text x="52" y="3053" font-size="18" fill="#24364b" font-weight="400">离散数学 / 命题逻辑</text>
+<text x="80" y="3082" font-size="18" fill="#2868b2" font-weight="400">→ 提供真假组合的逻辑基础 → C语言 / 逻辑运算</text>
+<text x="80" y="3111" font-size="15" fill="#586575" font-weight="400">C 运算还受短路求值和副作用约束；命题蕴涵不对应 C 的某个直接运算符</text>
+<text x="52" y="3148" font-size="18" fill="#24364b" font-weight="400">C语言 / malloc</text>
+<text x="80" y="3177" font-size="18" fill="#2868b2" font-weight="400">→ 通常从分配器管理的进程虚拟内存取得空间 → 操作系统 / 进程地址空间</text>
+<text x="80" y="3206" font-size="15" fill="#586575" font-weight="400">每次malloc不必调用内核；ISO C不规定堆和系统调用实现</text>
+<text x="52" y="3243" font-size="18" fill="#24364b" font-weight="400">C语言 / 函数调用</text>
+<text x="80" y="3272" font-size="18" fill="#2868b2" font-weight="400">→ 可经带返回位置保存的控制转移实现 → 计算机组成原理 / 跳转、链接与返回</text>
+<text x="80" y="3301" font-size="15" fill="#586575" font-weight="400">普通编译调用示例；内联、尾调用等可能产生不同代码</text>
+<text x="52" y="3338" font-size="18" fill="#24364b" font-weight="400">编译原理 / 分别编译</text>
+<text x="80" y="3367" font-size="18" fill="#2868b2" font-weight="400">→ 以各翻译单元为独立编译输入 → C语言 / 翻译单元</text>
+<text x="80" y="3396" font-size="15" fill="#586575" font-weight="400">一个程序可包含多个翻译单元</text>
+<text x="52" y="3433" font-size="18" fill="#24364b" font-weight="400">C语言 / 位逻辑运算</text>
+<text x="80" y="3462" font-size="18" fill="#2868b2" font-weight="400">→ 逐位异或在每一位上对应异或逻辑 → 数字电子技术 / 异或逻辑</text>
+<text x="80" y="3491" font-size="15" fill="#586575" font-weight="400">仅指 ^；C 不以此运算符表示乘方</text>
+<text x="52" y="3528" font-size="18" fill="#24364b" font-weight="400">C语言 / malloc</text>
+<text x="80" y="3557" font-size="18" fill="#2868b2" font-weight="400">→ 典型实现从分配器管理的堆区域取得存储 → 操作系统 / 进程堆区</text>
+<text x="80" y="3586" font-size="15" fill="#586575" font-weight="400">本机 C 运行库的常见实现；大块分配也可能使用独立映射，free 不保证立即归还物理内存</text>
+<text x="52" y="3623" font-size="18" fill="#24364b" font-weight="400">计算机组成原理 / 调用栈与栈帧</text>
+<text x="80" y="3652" font-size="18" fill="#2868b2" font-weight="400">→ 可为各层递归调用保存独立的调用现场 → C语言 / 递归调用</text>
+<text x="80" y="3681" font-size="15" fill="#586575" font-weight="400">常见本机 ABI；尾调用、内联等可能消除或复用物理栈帧</text>
+<text x="52" y="3718" font-size="18" fill="#24364b" font-weight="400">C语言 / 作用域</text>
+<text x="80" y="3747" font-size="18" fill="#2868b2" font-weight="400">→ 作用域规则约束名称绑定与查找 → 编译原理 / 符号表</text>
+<text x="80" y="3776" font-size="15" fill="#586575" font-weight="400">符号表是常见编译器实现结构</text></g></svg>

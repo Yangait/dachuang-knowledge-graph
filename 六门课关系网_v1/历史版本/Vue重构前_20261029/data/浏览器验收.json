@@ -1,0 +1,58 @@
+{
+  "date": "2026-10-27",
+  "checks": [
+    {
+      "name": "粗层原始关系完整",
+      "passed": true,
+      "actual": 604
+    },
+    {
+      "name": "课程配对聚合为13条无方向线",
+      "passed": true
+    },
+    {
+      "name": "点击汇总线可见原始关系",
+      "passed": true
+    },
+    {
+      "name": "模块层68节点",
+      "passed": true
+    },
+    {
+      "name": "全网650节点与604关系",
+      "passed": true
+    },
+    {
+      "name": "同端点不同关系完整保留",
+      "passed": true
+    },
+    {
+      "name": "专题不混入未选原始端点",
+      "passed": true
+    },
+    {
+      "name": "聚焦保留完整祖先",
+      "passed": true
+    },
+    {
+      "name": "键盘缩放",
+      "passed": true
+    }
+  ],
+  "structure": "data/validation.json",
+  "desktop_viewport": [
+    1600,
+    1000
+  ],
+  "mobile_viewport": [
+    390,
+    844
+  ],
+  "mobile_document_width": 390,
+  "console_errors": 0,
+  "original_svgs_unchanged": true,
+  "standalone_svg_xml_valid": true,
+  "embedded_graph_matches_data_file": true,
+  "offline_design": "HTML内嵌图数据、SVG引擎与样式，不依赖外部运行库或CDN。",
+  "offline_file_protocol_test": "Playwright工具禁止file协议，未进行实际file://浏览器打开测试；浏览器交互验收通过本机HTTP预览完成。"
+}

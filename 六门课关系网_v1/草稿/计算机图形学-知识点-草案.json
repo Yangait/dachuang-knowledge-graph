@@ -1,0 +1,2047 @@
+{
+  "note": "计算机图形学知识点草案：只含课程、模块与知识点节点，不含关系；确认后再合并进 data/knowledge-graph.json。",
+  "course": {
+    "id": "gfx",
+    "label": "计算机图形学",
+    "domain": "software",
+    "color_dark": "#8fc7b5",
+    "color_light": "#3f6f60"
+  },
+  "sources": [
+    {
+      "id": "gfx_mit",
+      "title": "MIT 6.837：Computer Graphics",
+      "url": "https://ocw.mit.edu/courses/6-837-computer-graphics-fall-2012/",
+      "note": "光栅化、变换、曲线、光照与光线追踪。"
+    },
+    {
+      "id": "gfx_fcg",
+      "title": "Fundamentals of Computer Graphics",
+      "url": "https://www.cs.cornell.edu/~srm/fcg5/",
+      "note": "图形管线、几何建模与渲染的教材主线。"
+    },
+    {
+      "id": "gfx_pbr",
+      "title": "Physically Based Rendering",
+      "url": "https://pbr-book.org/",
+      "note": "光线追踪、全局光照与物理渲染。"
+    },
+    {
+      "id": "gfx_opengl",
+      "title": "OpenGL / Khronos",
+      "url": "https://www.khronos.org/opengl/",
+      "note": "GPU 渲染管线与图形 API。"
+    },
+    {
+      "id": "gfx_games101",
+      "title": "GAMES101：现代计算机图形学",
+      "url": "https://sites.cs.ucsb.edu/~lingqi/teaching/games101.html",
+      "note": "变换、光栅化、几何、光线追踪与动画。"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "gfx.intro",
+      "label": "图形学概述与图形系统",
+      "kind": "module",
+      "course": "gfx",
+      "parent": "course.gfx",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_fcg"
+      ]
+    },
+    {
+      "id": "gfx.graphics",
+      "label": "计算机图形学",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.intro",
+      "origin": "refined",
+      "original_labels": [
+        "计算机图形学"
+      ],
+      "aliases": [
+        "Computer Graphics"
+      ],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_fcg"
+      ]
+    },
+    {
+      "id": "gfx.graphics_vs_image",
+      "label": "图形与图像",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.intro",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "图形图像"
+      ],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_fcg"
+      ]
+    },
+    {
+      "id": "gfx.graphics_system",
+      "label": "图形系统组成",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.intro",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "图形系统"
+      ],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_fcg"
+      ]
+    },
+    {
+      "id": "gfx.raster_display",
+      "label": "光栅扫描显示器",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.intro",
+      "origin": "refined",
+      "original_labels": [
+        "光栅扫描"
+      ],
+      "aliases": [
+        "光栅显示器"
+      ],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_fcg"
+      ]
+    },
+    {
+      "id": "gfx.frame_buffer",
+      "label": "帧缓冲器",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.intro",
+      "origin": "refined",
+      "original_labels": [
+        "帧缓冲器"
+      ],
+      "aliases": [
+        "Frame Buffer"
+      ],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_fcg"
+      ]
+    },
+    {
+      "id": "gfx.resolution_pixel",
+      "label": "分辨率与像素",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.intro",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_fcg"
+      ]
+    },
+    {
+      "id": "gfx.input_devices",
+      "label": "图形输入设备",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.intro",
+      "origin": "retained",
+      "original_labels": [
+        "图形输入设备"
+      ],
+      "aliases": [
+        "输入设备"
+      ],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_fcg"
+      ]
+    },
+    {
+      "id": "gfx.output_devices",
+      "label": "图形输出设备",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.intro",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "显示设备"
+      ],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_fcg"
+      ]
+    },
+    {
+      "id": "gfx.graphics_api",
+      "label": "图形 API",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.intro",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "OpenGL",
+        "DirectX"
+      ],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_fcg"
+      ]
+    },
+    {
+      "id": "gfx.applications",
+      "label": "图形学应用",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.intro",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "应用领域"
+      ],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_fcg"
+      ]
+    },
+    {
+      "id": "gfx.raster",
+      "label": "二维图元与光栅化",
+      "kind": "module",
+      "course": "gfx",
+      "parent": "course.gfx",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_games101"
+      ]
+    },
+    {
+      "id": "gfx.line_raster",
+      "label": "直线扫描转换",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.raster",
+      "origin": "refined",
+      "original_labels": [
+        "直线段的扫描算法"
+      ],
+      "aliases": [
+        "直线生成"
+      ],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_games101"
+      ]
+    },
+    {
+      "id": "gfx.dda",
+      "label": "DDA 算法",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.raster",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "数值微分法"
+      ],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_games101"
+      ]
+    },
+    {
+      "id": "gfx.bresenham",
+      "label": "Bresenham 算法",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.raster",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Bresenham"
+      ],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_games101"
+      ]
+    },
+    {
+      "id": "gfx.bresenham_detail",
+      "label": "Bresenham 误差项",
+      "kind": "detail",
+      "course": "gfx",
+      "parent": "gfx.bresenham",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "整数增量"
+      ],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_games101"
+      ]
+    },
+    {
+      "id": "gfx.midpoint_circle",
+      "label": "中点画圆",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.raster",
+      "origin": "refined",
+      "original_labels": [
+        "圆的扫描转换"
+      ],
+      "aliases": [
+        "圆的扫描转换"
+      ],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_games101"
+      ]
+    },
+    {
+      "id": "gfx.polygon_scan",
+      "label": "多边形扫描转换",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.raster",
+      "origin": "retained",
+      "original_labels": [
+        "多边形扫描转换"
+      ],
+      "aliases": [
+        "多边形填充"
+      ],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_games101"
+      ]
+    },
+    {
+      "id": "gfx.scanline_fill",
+      "label": "扫描线填充",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.raster",
+      "origin": "refined",
+      "original_labels": [
+        "X扫描线算法"
+      ],
+      "aliases": [
+        "X 扫描线算法"
+      ],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_games101"
+      ]
+    },
+    {
+      "id": "gfx.seed_fill",
+      "label": "种子填充",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.raster",
+      "origin": "refined",
+      "original_labels": [
+        "种子填充法"
+      ],
+      "aliases": [
+        "区域填充"
+      ],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_games101"
+      ]
+    },
+    {
+      "id": "gfx.antialiasing",
+      "label": "反走样",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.raster",
+      "origin": "retained",
+      "original_labels": [
+        "反走样"
+      ],
+      "aliases": [
+        "抗锯齿"
+      ],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_games101"
+      ]
+    },
+    {
+      "id": "gfx.area_sampling",
+      "label": "区域采样",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.raster",
+      "origin": "refined",
+      "original_labels": [
+        "加权区域采样"
+      ],
+      "aliases": [
+        "加权区域采样"
+      ],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_games101"
+      ]
+    },
+    {
+      "id": "gfx.line_attributes",
+      "label": "线宽与线型",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.raster",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "图元属性"
+      ],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_games101"
+      ]
+    },
+    {
+      "id": "gfx.character_raster",
+      "label": "字符与矢量字体",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.raster",
+      "origin": "refined",
+      "original_labels": [
+        "点阵字符"
+      ],
+      "aliases": [
+        "点阵字符"
+      ],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_games101"
+      ]
+    },
+    {
+      "id": "gfx.transform2d",
+      "label": "二维变换与观察",
+      "kind": "module",
+      "course": "gfx",
+      "parent": "course.gfx",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_fcg"
+      ]
+    },
+    {
+      "id": "gfx.transform_2d",
+      "label": "二维几何变换",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.transform2d",
+      "origin": "refined",
+      "original_labels": [
+        "二维变换",
+        "二维几何变换"
+      ],
+      "aliases": [
+        "二维变换"
+      ],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_fcg"
+      ]
+    },
+    {
+      "id": "gfx.translation",
+      "label": "平移变换",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.transform2d",
+      "origin": "retained",
+      "original_labels": [
+        "平移变换"
+      ],
+      "aliases": [
+        "Translation"
+      ],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_fcg"
+      ]
+    },
+    {
+      "id": "gfx.rotation",
+      "label": "旋转变换",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.transform2d",
+      "origin": "refined",
+      "original_labels": [
+        "连续旋转"
+      ],
+      "aliases": [
+        "Rotation"
+      ],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_fcg"
+      ]
+    },
+    {
+      "id": "gfx.scaling",
+      "label": "缩放变换",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.transform2d",
+      "origin": "refined",
+      "original_labels": [
+        "连续缩放"
+      ],
+      "aliases": [
+        "Scaling"
+      ],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_fcg"
+      ]
+    },
+    {
+      "id": "gfx.shear_reflection",
+      "label": "错切与对称",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.transform2d",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Shear"
+      ],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_fcg"
+      ]
+    },
+    {
+      "id": "gfx.homogeneous",
+      "label": "齐次坐标变换",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.transform2d",
+      "origin": "refined",
+      "original_labels": [
+        "齐次坐标表示法"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_fcg"
+      ]
+    },
+    {
+      "id": "gfx.composite_transform",
+      "label": "复合变换",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.transform2d",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Composite Transform"
+      ],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_fcg"
+      ]
+    },
+    {
+      "id": "gfx.window_viewport",
+      "label": "窗口与视区",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.transform2d",
+      "origin": "refined",
+      "original_labels": [
+        "窗口向视区变换"
+      ],
+      "aliases": [
+        "窗口视区变换"
+      ],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_fcg"
+      ]
+    },
+    {
+      "id": "gfx.clipping_2d",
+      "label": "二维裁剪",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.transform2d",
+      "origin": "refined",
+      "original_labels": [
+        "直线裁剪"
+      ],
+      "aliases": [
+        "Cohen-Sutherland"
+      ],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_fcg"
+      ]
+    },
+    {
+      "id": "gfx.cohen_sutherland",
+      "label": "Cohen-Sutherland 编码",
+      "kind": "detail",
+      "course": "gfx",
+      "parent": "gfx.clipping_2d",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "编码裁剪"
+      ],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_fcg"
+      ]
+    },
+    {
+      "id": "gfx.transform3d",
+      "label": "三维变换与投影",
+      "kind": "module",
+      "course": "gfx",
+      "parent": "course.gfx",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_fcg"
+      ]
+    },
+    {
+      "id": "gfx.transform_3d",
+      "label": "三维几何变换",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.transform3d",
+      "origin": "refined",
+      "original_labels": [
+        "三维变换",
+        "三维几何变换"
+      ],
+      "aliases": [
+        "三维变换"
+      ],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_fcg"
+      ]
+    },
+    {
+      "id": "gfx.translation_3d",
+      "label": "三维平移",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.transform3d",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Translation 3D"
+      ],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_fcg"
+      ]
+    },
+    {
+      "id": "gfx.rotation_3d",
+      "label": "三维旋转",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.transform3d",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Rotation 3D"
+      ],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_fcg"
+      ]
+    },
+    {
+      "id": "gfx.scaling_3d",
+      "label": "三维缩放",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.transform3d",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Scaling 3D"
+      ],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_fcg"
+      ]
+    },
+    {
+      "id": "gfx.composite_3d",
+      "label": "三维复合变换",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.transform3d",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Composite Transform"
+      ],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_fcg"
+      ]
+    },
+    {
+      "id": "gfx.coordinate_systems",
+      "label": "建模/世界/观察坐标系",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.transform3d",
+      "origin": "refined",
+      "original_labels": [
+        "坐标系"
+      ],
+      "aliases": [
+        "坐标系"
+      ],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_fcg"
+      ]
+    },
+    {
+      "id": "gfx.projection",
+      "label": "投影",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.transform3d",
+      "origin": "refined",
+      "original_labels": [
+        "投影变换"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_fcg"
+      ]
+    },
+    {
+      "id": "gfx.parallel_projection",
+      "label": "平行投影",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.transform3d",
+      "origin": "refined",
+      "original_labels": [
+        "平行投影法"
+      ],
+      "aliases": [
+        "正投影",
+        "斜投影"
+      ],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_fcg"
+      ]
+    },
+    {
+      "id": "gfx.perspective_projection",
+      "label": "透视投影",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.transform3d",
+      "origin": "refined",
+      "original_labels": [
+        "透视投影法"
+      ],
+      "aliases": [
+        "Perspective"
+      ],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_fcg"
+      ]
+    },
+    {
+      "id": "gfx.vanishing_point",
+      "label": "灭点",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.transform3d",
+      "origin": "retained",
+      "original_labels": [
+        "灭点"
+      ],
+      "aliases": [
+        "Vanishing Point"
+      ],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_fcg"
+      ]
+    },
+    {
+      "id": "gfx.view_volume",
+      "label": "视锥体",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.transform3d",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "View Volume"
+      ],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_fcg"
+      ]
+    },
+    {
+      "id": "gfx.curves",
+      "label": "曲线与曲面建模",
+      "kind": "module",
+      "course": "gfx",
+      "parent": "course.gfx",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "gfx_fcg",
+        "gfx_mit"
+      ]
+    },
+    {
+      "id": "gfx.parametric_curve",
+      "label": "参数曲线",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.curves",
+      "origin": "refined",
+      "original_labels": [
+        "参数方程",
+        "参数曲线"
+      ],
+      "aliases": [
+        "参数方程"
+      ],
+      "source_refs": [
+        "gfx_fcg",
+        "gfx_mit"
+      ]
+    },
+    {
+      "id": "gfx.bezier",
+      "label": "Bezier 曲线",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.curves",
+      "origin": "refined",
+      "original_labels": [
+        "Bezier曲线"
+      ],
+      "aliases": [
+        "Bezier"
+      ],
+      "source_refs": [
+        "gfx_fcg",
+        "gfx_mit"
+      ]
+    },
+    {
+      "id": "gfx.bezier_surface",
+      "label": "Bezier 曲面",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.curves",
+      "origin": "refined",
+      "original_labels": [
+        "Bezier曲面"
+      ],
+      "aliases": [
+        "Bezier Surface"
+      ],
+      "source_refs": [
+        "gfx_fcg",
+        "gfx_mit"
+      ]
+    },
+    {
+      "id": "gfx.bspline",
+      "label": "B 样条曲线",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.curves",
+      "origin": "refined",
+      "original_labels": [
+        "B样条曲线"
+      ],
+      "aliases": [
+        "B-spline"
+      ],
+      "source_refs": [
+        "gfx_fcg",
+        "gfx_mit"
+      ]
+    },
+    {
+      "id": "gfx.bspline_surface",
+      "label": "B 样条曲面",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.curves",
+      "origin": "refined",
+      "original_labels": [
+        "B样条曲面"
+      ],
+      "aliases": [
+        "B-spline Surface"
+      ],
+      "source_refs": [
+        "gfx_fcg",
+        "gfx_mit"
+      ]
+    },
+    {
+      "id": "gfx.nurbs",
+      "label": "NURBS",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.curves",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "NURBS"
+      ],
+      "source_refs": [
+        "gfx_fcg",
+        "gfx_mit"
+      ]
+    },
+    {
+      "id": "gfx.continuity",
+      "label": "曲线连续性",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.curves",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "几何连续",
+        "参数连续"
+      ],
+      "source_refs": [
+        "gfx_fcg",
+        "gfx_mit"
+      ]
+    },
+    {
+      "id": "gfx.interpolation_approx",
+      "label": "插值与逼近",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.curves",
+      "origin": "refined",
+      "original_labels": [
+        "拟合"
+      ],
+      "aliases": [
+        "拟合"
+      ],
+      "source_refs": [
+        "gfx_fcg",
+        "gfx_mit"
+      ]
+    },
+    {
+      "id": "gfx.quadric_surface",
+      "label": "二次曲面",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.curves",
+      "origin": "retained",
+      "original_labels": [
+        "二次曲面"
+      ],
+      "aliases": [
+        "Quadric"
+      ],
+      "source_refs": [
+        "gfx_fcg",
+        "gfx_mit"
+      ]
+    },
+    {
+      "id": "gfx.fractal",
+      "label": "分形几何",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.curves",
+      "origin": "retained",
+      "original_labels": [
+        "分形几何"
+      ],
+      "aliases": [
+        "Fractal"
+      ],
+      "source_refs": [
+        "gfx_fcg",
+        "gfx_mit"
+      ]
+    },
+    {
+      "id": "gfx.subdivision_surface",
+      "label": "细分曲面",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.curves",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Subdivision"
+      ],
+      "source_refs": [
+        "gfx_fcg",
+        "gfx_mit"
+      ]
+    },
+    {
+      "id": "gfx.implicit_surface",
+      "label": "隐式曲面",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.curves",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Implicit Surface"
+      ],
+      "source_refs": [
+        "gfx_fcg",
+        "gfx_mit"
+      ]
+    },
+    {
+      "id": "gfx.surface_intersection",
+      "label": "曲面求交",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.curves",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Surface Intersection"
+      ],
+      "source_refs": [
+        "gfx_fcg",
+        "gfx_mit"
+      ]
+    },
+    {
+      "id": "gfx.modeling",
+      "label": "实体建模与场景组织",
+      "kind": "module",
+      "course": "gfx",
+      "parent": "course.gfx",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "gfx_fcg",
+        "gfx_mit"
+      ]
+    },
+    {
+      "id": "gfx.solid_modeling",
+      "label": "实体建模",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.modeling",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Solid Modeling"
+      ],
+      "source_refs": [
+        "gfx_fcg",
+        "gfx_mit"
+      ]
+    },
+    {
+      "id": "gfx.polygon_mesh",
+      "label": "多边形网格",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.modeling",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Mesh"
+      ],
+      "source_refs": [
+        "gfx_fcg",
+        "gfx_mit"
+      ]
+    },
+    {
+      "id": "gfx.csg",
+      "label": "CSG 树",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.modeling",
+      "origin": "refined",
+      "original_labels": [
+        "CSG树"
+      ],
+      "aliases": [
+        "构造实体几何"
+      ],
+      "source_refs": [
+        "gfx_fcg",
+        "gfx_mit"
+      ]
+    },
+    {
+      "id": "gfx.bsp_tree",
+      "label": "BSP 树",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.modeling",
+      "origin": "refined",
+      "original_labels": [
+        "BSP树"
+      ],
+      "aliases": [
+        "Binary Space Partition"
+      ],
+      "source_refs": [
+        "gfx_fcg",
+        "gfx_mit"
+      ]
+    },
+    {
+      "id": "gfx.octree",
+      "label": "八叉树",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.modeling",
+      "origin": "retained",
+      "original_labels": [
+        "八叉树"
+      ],
+      "aliases": [
+        "Octree"
+      ],
+      "source_refs": [
+        "gfx_fcg",
+        "gfx_mit"
+      ]
+    },
+    {
+      "id": "gfx.scene_graph",
+      "label": "场景图",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.modeling",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Scene Graph"
+      ],
+      "source_refs": [
+        "gfx_fcg",
+        "gfx_mit"
+      ]
+    },
+    {
+      "id": "gfx.transform_hierarchy",
+      "label": "变换层级",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.modeling",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "层级变换"
+      ],
+      "source_refs": [
+        "gfx_fcg",
+        "gfx_mit"
+      ]
+    },
+    {
+      "id": "gfx.lod",
+      "label": "LOD",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.modeling",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "细节层次"
+      ],
+      "source_refs": [
+        "gfx_fcg",
+        "gfx_mit"
+      ]
+    },
+    {
+      "id": "gfx.visibility_alg",
+      "label": "消隐与可见性",
+      "kind": "module",
+      "course": "gfx",
+      "parent": "course.gfx",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_fcg"
+      ]
+    },
+    {
+      "id": "gfx.hidden_surface",
+      "label": "消隐",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.visibility_alg",
+      "origin": "refined",
+      "original_labels": [
+        "消隐算法"
+      ],
+      "aliases": [
+        "Hidden Surface"
+      ],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_fcg"
+      ]
+    },
+    {
+      "id": "gfx.painter",
+      "label": "画家算法",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.visibility_alg",
+      "origin": "retained",
+      "original_labels": [
+        "画家算法"
+      ],
+      "aliases": [
+        "Painter's Algorithm"
+      ],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_fcg"
+      ]
+    },
+    {
+      "id": "gfx.z_buffer",
+      "label": "Z 缓冲",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.visibility_alg",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "深度缓冲"
+      ],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_fcg"
+      ]
+    },
+    {
+      "id": "gfx.scanline_visibility",
+      "label": "扫描线消隐",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.visibility_alg",
+      "origin": "refined",
+      "original_labels": [
+        "扫描线算法"
+      ],
+      "aliases": [
+        "Scanline"
+      ],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_fcg"
+      ]
+    },
+    {
+      "id": "gfx.backface_culling",
+      "label": "背面剔除",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.visibility_alg",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Backface Culling"
+      ],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_fcg"
+      ]
+    },
+    {
+      "id": "gfx.depth_sort",
+      "label": "深度排序",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.visibility_alg",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Depth Sort"
+      ],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_fcg"
+      ]
+    },
+    {
+      "id": "gfx.interval_scanline",
+      "label": "区间扫描线",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.visibility_alg",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Interval"
+      ],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_fcg"
+      ]
+    },
+    {
+      "id": "gfx.visibility",
+      "label": "可见性判断",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.visibility_alg",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Visibility"
+      ],
+      "source_refs": [
+        "gfx_mit",
+        "gfx_fcg"
+      ]
+    },
+    {
+      "id": "gfx.lighting",
+      "label": "光照、着色与纹理",
+      "kind": "module",
+      "course": "gfx",
+      "parent": "course.gfx",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "gfx_pbr",
+        "gfx_games101"
+      ]
+    },
+    {
+      "id": "gfx.rgb",
+      "label": "RGB 色彩模型",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.lighting",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "gfx_pbr",
+        "gfx_games101"
+      ]
+    },
+    {
+      "id": "gfx.hsi",
+      "label": "HSI/HSV 色彩模型",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.lighting",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "gfx_pbr",
+        "gfx_games101"
+      ]
+    },
+    {
+      "id": "gfx.lighting_model",
+      "label": "光照模型",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.lighting",
+      "origin": "retained",
+      "original_labels": [
+        "光照模型"
+      ],
+      "aliases": [
+        "Illumination Model"
+      ],
+      "source_refs": [
+        "gfx_pbr",
+        "gfx_games101"
+      ]
+    },
+    {
+      "id": "gfx.ambient",
+      "label": "环境光",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.lighting",
+      "origin": "retained",
+      "original_labels": [
+        "环境光"
+      ],
+      "aliases": [
+        "Ambient"
+      ],
+      "source_refs": [
+        "gfx_pbr",
+        "gfx_games101"
+      ]
+    },
+    {
+      "id": "gfx.diffuse",
+      "label": "漫反射",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.lighting",
+      "origin": "refined",
+      "original_labels": [
+        "漫反射光"
+      ],
+      "aliases": [
+        "Diffuse"
+      ],
+      "source_refs": [
+        "gfx_pbr",
+        "gfx_games101"
+      ]
+    },
+    {
+      "id": "gfx.specular",
+      "label": "镜面反射",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.lighting",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Specular"
+      ],
+      "source_refs": [
+        "gfx_pbr",
+        "gfx_games101"
+      ]
+    },
+    {
+      "id": "gfx.phong",
+      "label": "Phong 光照",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.lighting",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Phong"
+      ],
+      "source_refs": [
+        "gfx_pbr",
+        "gfx_games101"
+      ]
+    },
+    {
+      "id": "gfx.blinn_phong",
+      "label": "Blinn-Phong",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.lighting",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Blinn-Phong"
+      ],
+      "source_refs": [
+        "gfx_pbr",
+        "gfx_games101"
+      ]
+    },
+    {
+      "id": "gfx.shading_modes",
+      "label": "着色方式",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.lighting",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Gouraud",
+        "Flat"
+      ],
+      "source_refs": [
+        "gfx_pbr",
+        "gfx_games101"
+      ]
+    },
+    {
+      "id": "gfx.texture_mapping",
+      "label": "纹理映射",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.lighting",
+      "origin": "retained",
+      "original_labels": [
+        "纹理映射"
+      ],
+      "aliases": [
+        "Texture Mapping"
+      ],
+      "source_refs": [
+        "gfx_pbr",
+        "gfx_games101"
+      ]
+    },
+    {
+      "id": "gfx.texture_filtering",
+      "label": "纹理过滤",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.lighting",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Mipmap"
+      ],
+      "source_refs": [
+        "gfx_pbr",
+        "gfx_games101"
+      ]
+    },
+    {
+      "id": "gfx.shadows",
+      "label": "阴影",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.lighting",
+      "origin": "refined",
+      "original_labels": [
+        "阴影处理"
+      ],
+      "aliases": [
+        "Shadow"
+      ],
+      "source_refs": [
+        "gfx_pbr",
+        "gfx_games101"
+      ]
+    },
+    {
+      "id": "gfx.transparency",
+      "label": "透明度与混合",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.lighting",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Alpha Blending"
+      ],
+      "source_refs": [
+        "gfx_pbr",
+        "gfx_games101"
+      ]
+    },
+    {
+      "id": "gfx.pipeline",
+      "label": "渲染管线与真实感渲染",
+      "kind": "module",
+      "course": "gfx",
+      "parent": "course.gfx",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "gfx_opengl",
+        "gfx_pbr"
+      ]
+    },
+    {
+      "id": "gfx.render_pipeline",
+      "label": "渲染管线",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.pipeline",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Graphics Pipeline"
+      ],
+      "source_refs": [
+        "gfx_opengl",
+        "gfx_pbr"
+      ]
+    },
+    {
+      "id": "gfx.vertex_processing",
+      "label": "顶点处理",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.pipeline",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Vertex Shader"
+      ],
+      "source_refs": [
+        "gfx_opengl",
+        "gfx_pbr"
+      ]
+    },
+    {
+      "id": "gfx.primitive_assembly",
+      "label": "图元装配",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.pipeline",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Primitive Assembly"
+      ],
+      "source_refs": [
+        "gfx_opengl",
+        "gfx_pbr"
+      ]
+    },
+    {
+      "id": "gfx.rasterization_stage",
+      "label": "光栅化阶段",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.pipeline",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Rasterization"
+      ],
+      "source_refs": [
+        "gfx_opengl",
+        "gfx_pbr"
+      ]
+    },
+    {
+      "id": "gfx.fragment_processing",
+      "label": "片元处理",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.pipeline",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Fragment Shader"
+      ],
+      "source_refs": [
+        "gfx_opengl",
+        "gfx_pbr"
+      ]
+    },
+    {
+      "id": "gfx.depth_test",
+      "label": "深度测试",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.pipeline",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Depth Test"
+      ],
+      "source_refs": [
+        "gfx_opengl",
+        "gfx_pbr"
+      ]
+    },
+    {
+      "id": "gfx.gpu_shader",
+      "label": "GPU 与着色器",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.pipeline",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Shader"
+      ],
+      "source_refs": [
+        "gfx_opengl",
+        "gfx_pbr"
+      ]
+    },
+    {
+      "id": "gfx.ray_tracing",
+      "label": "光线追踪",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.pipeline",
+      "origin": "refined",
+      "original_labels": [
+        "光线追踪算法"
+      ],
+      "aliases": [
+        "Ray Tracing"
+      ],
+      "source_refs": [
+        "gfx_opengl",
+        "gfx_pbr"
+      ]
+    },
+    {
+      "id": "gfx.ray_intersection",
+      "label": "光线与物体求交",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.pipeline",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Ray Intersection"
+      ],
+      "source_refs": [
+        "gfx_opengl",
+        "gfx_pbr"
+      ]
+    },
+    {
+      "id": "gfx.ray_intersection_detail",
+      "label": "光线求交计算",
+      "kind": "detail",
+      "course": "gfx",
+      "parent": "gfx.ray_intersection",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Ray Intersection"
+      ],
+      "source_refs": [
+        "gfx_opengl",
+        "gfx_pbr"
+      ]
+    },
+    {
+      "id": "gfx.recursive_ray",
+      "label": "递归光线追踪",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.pipeline",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Whitted"
+      ],
+      "source_refs": [
+        "gfx_opengl",
+        "gfx_pbr"
+      ]
+    },
+    {
+      "id": "gfx.global_illumination",
+      "label": "全局光照",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.pipeline",
+      "origin": "refined",
+      "original_labels": [
+        "整体光照模型与光线追踪"
+      ],
+      "aliases": [
+        "Global Illumination"
+      ],
+      "source_refs": [
+        "gfx_opengl",
+        "gfx_pbr"
+      ]
+    },
+    {
+      "id": "gfx.pbr",
+      "label": "物理渲染 PBR",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.pipeline",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "PBR"
+      ],
+      "source_refs": [
+        "gfx_opengl",
+        "gfx_pbr"
+      ]
+    },
+    {
+      "id": "gfx.pbr_detail",
+      "label": "PBR 材质模型",
+      "kind": "detail",
+      "course": "gfx",
+      "parent": "gfx.pbr",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "BRDF"
+      ],
+      "source_refs": [
+        "gfx_opengl",
+        "gfx_pbr"
+      ]
+    },
+    {
+      "id": "gfx.animation",
+      "label": "动画、交互与应用",
+      "kind": "module",
+      "course": "gfx",
+      "parent": "course.gfx",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "gfx_games101",
+        "gfx_fcg"
+      ]
+    },
+    {
+      "id": "gfx.keyframe",
+      "label": "关键帧动画",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.animation",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Keyframe"
+      ],
+      "source_refs": [
+        "gfx_games101",
+        "gfx_fcg"
+      ]
+    },
+    {
+      "id": "gfx.interpolation_anim",
+      "label": "插值动画",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.animation",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Interpolation"
+      ],
+      "source_refs": [
+        "gfx_games101",
+        "gfx_fcg"
+      ]
+    },
+    {
+      "id": "gfx.skeletal",
+      "label": "骨骼动画",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.animation",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Skeletal Animation"
+      ],
+      "source_refs": [
+        "gfx_games101",
+        "gfx_fcg"
+      ]
+    },
+    {
+      "id": "gfx.particles",
+      "label": "粒子系统",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.animation",
+      "origin": "retained",
+      "original_labels": [
+        "粒子系统"
+      ],
+      "aliases": [
+        "Particle System"
+      ],
+      "source_refs": [
+        "gfx_games101",
+        "gfx_fcg"
+      ]
+    },
+    {
+      "id": "gfx.physics_sim",
+      "label": "物理仿真",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.animation",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Physics Simulation"
+      ],
+      "source_refs": [
+        "gfx_games101",
+        "gfx_fcg"
+      ]
+    },
+    {
+      "id": "gfx.game_engine",
+      "label": "游戏引擎",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.animation",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Game Engine"
+      ],
+      "source_refs": [
+        "gfx_games101",
+        "gfx_fcg"
+      ]
+    },
+    {
+      "id": "gfx.vr_ar",
+      "label": "VR/AR",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.animation",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Virtual Reality"
+      ],
+      "source_refs": [
+        "gfx_games101",
+        "gfx_fcg"
+      ]
+    },
+    {
+      "id": "gfx.visualization",
+      "label": "科学可视化",
+      "kind": "concept",
+      "course": "gfx",
+      "parent": "gfx.animation",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Visualization"
+      ],
+      "source_refs": [
+        "gfx_games101",
+        "gfx_fcg"
+      ]
+    }
+  ],
+  "summary": {
+    "modules": 10,
+    "knowledge_points": 107,
+    "details": 4,
+    "from_svg": 47,
+    "added": 60,
+    "per_module": [
+      {
+        "module": "gfx.intro",
+        "label": "图形学概述与图形系统",
+        "points": 10
+      },
+      {
+        "module": "gfx.raster",
+        "label": "二维图元与光栅化",
+        "points": 12
+      },
+      {
+        "module": "gfx.transform2d",
+        "label": "二维变换与观察",
+        "points": 10
+      },
+      {
+        "module": "gfx.transform3d",
+        "label": "三维变换与投影",
+        "points": 11
+      },
+      {
+        "module": "gfx.curves",
+        "label": "曲线与曲面建模",
+        "points": 13
+      },
+      {
+        "module": "gfx.modeling",
+        "label": "实体建模与场景组织",
+        "points": 8
+      },
+      {
+        "module": "gfx.visibility_alg",
+        "label": "消隐与可见性",
+        "points": 8
+      },
+      {
+        "module": "gfx.lighting",
+        "label": "光照、着色与纹理",
+        "points": 13
+      },
+      {
+        "module": "gfx.pipeline",
+        "label": "渲染管线与真实感渲染",
+        "points": 14
+      },
+      {
+        "module": "gfx.animation",
+        "label": "动画、交互与应用",
+        "points": 8
+      }
+    ],
+    "errors": []
+  }
+}

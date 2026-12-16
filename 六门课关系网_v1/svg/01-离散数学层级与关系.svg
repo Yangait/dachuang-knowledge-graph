@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="3811" viewBox="0 0 1560 3811" role="img"><title>离散数学知识层级与跨课程关系摘选</title><rect width="100%" height="100%" fill="#fff"/><g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif"><text x="48" y="63" font-size="32" fill="#7150a8" font-weight="700">离散数学 · 知识层级</text>
+<text x="48" y="104" font-size="17" fill="#24364b" font-weight="400">模块 → 知识点；底部列出部分跨课连接。完整关系与适用条件见阅读入口。</text>
+<rect x="36" y="145" width="1488" height="249" rx="9" fill="#f3f6fa"/>
+<text x="55" y="180" font-size="21" fill="#7150a8" font-weight="700">命题逻辑</text>
+<text x="60" y="217" font-size="18" fill="#24364b" font-weight="400">• 命题</text>
+<text x="550" y="217" font-size="18" fill="#24364b" font-weight="400">• 原子命题</text>
+<text x="1040" y="217" font-size="18" fill="#24364b" font-weight="400">• 命题公式</text>
+<text x="60" y="254" font-size="18" fill="#24364b" font-weight="400">• 命题赋值</text>
+<text x="550" y="254" font-size="18" fill="#24364b" font-weight="400">• 否定联结词</text>
+<text x="1040" y="254" font-size="18" fill="#24364b" font-weight="400">• 合取联结词</text>
+<text x="60" y="291" font-size="18" fill="#24364b" font-weight="400">• 析取联结词</text>
+<text x="550" y="291" font-size="18" fill="#24364b" font-weight="400">• 蕴涵联结词</text>
+<text x="1040" y="291" font-size="18" fill="#24364b" font-weight="400">• 等价联结词</text>
+<text x="60" y="328" font-size="18" fill="#24364b" font-weight="400">• 真值表</text>
+<text x="550" y="328" font-size="18" fill="#24364b" font-weight="400">• 重言式</text>
+<text x="1040" y="328" font-size="18" fill="#24364b" font-weight="400">• 矛盾式</text>
+<text x="60" y="365" font-size="18" fill="#24364b" font-weight="400">• 可满足式</text>
+<text x="550" y="365" font-size="18" fill="#24364b" font-weight="400">• 逻辑等价</text>
+<text x="1040" y="365" font-size="18" fill="#24364b" font-weight="400">• 逻辑蕴涵</text>
+<rect x="36" y="412" width="1488" height="212" rx="9" fill="#f3f6fa"/>
+<text x="55" y="447" font-size="21" fill="#7150a8" font-weight="700">逻辑等价与范式</text>
+<text x="60" y="484" font-size="18" fill="#24364b" font-weight="400">• 德摩根律</text>
+<text x="550" y="484" font-size="18" fill="#24364b" font-weight="400">• 等值演算</text>
+<text x="1040" y="484" font-size="18" fill="#24364b" font-weight="400">• 析取范式</text>
+<text x="60" y="521" font-size="18" fill="#24364b" font-weight="400">• 合取范式</text>
+<text x="550" y="521" font-size="18" fill="#24364b" font-weight="400">• 极小项</text>
+<text x="1040" y="521" font-size="18" fill="#24364b" font-weight="400">• 极大项</text>
+<text x="60" y="558" font-size="18" fill="#24364b" font-weight="400">• 主析取范式</text>
+<text x="550" y="558" font-size="18" fill="#24364b" font-weight="400">• 主合取范式</text>
+<text x="1040" y="558" font-size="18" fill="#24364b" font-weight="400">• 功能完备联结词集</text>
+<text x="60" y="595" font-size="18" fill="#24364b" font-weight="400">• 与非联结词</text>
+<text x="550" y="595" font-size="18" fill="#24364b" font-weight="400">• 或非联结词</text>
+<rect x="36" y="642" width="1488" height="212" rx="9" fill="#f3f6fa"/>
+<text x="55" y="677" font-size="21" fill="#7150a8" font-weight="700">一阶逻辑</text>
+<text x="60" y="714" font-size="18" fill="#24364b" font-weight="400">• 个体域</text>
+<text x="550" y="714" font-size="18" fill="#24364b" font-weight="400">• 谓词</text>
+<text x="1040" y="714" font-size="18" fill="#24364b" font-weight="400">• 项</text>
+<text x="60" y="751" font-size="18" fill="#24364b" font-weight="400">• 原子公式</text>
+<text x="550" y="751" font-size="18" fill="#24364b" font-weight="400">• 全称量词</text>
+<text x="1040" y="751" font-size="18" fill="#24364b" font-weight="400">• 存在量词</text>
+<text x="60" y="788" font-size="18" fill="#24364b" font-weight="400">• 自由变量</text>
+<text x="550" y="788" font-size="18" fill="#24364b" font-weight="400">• 约束变量</text>
+<text x="1040" y="788" font-size="18" fill="#24364b" font-weight="400">• 量词辖域</text>
+<text x="60" y="825" font-size="18" fill="#24364b" font-weight="400">• 前束范式</text>
+<text x="550" y="825" font-size="18" fill="#24364b" font-weight="400">• 量词否定律</text>
+<rect x="36" y="872" width="1488" height="212" rx="9" fill="#f3f6fa"/>
+<text x="55" y="907" font-size="21" fill="#7150a8" font-weight="700">集合与集合运算</text>
+<text x="60" y="944" font-size="18" fill="#24364b" font-weight="400">• 集合</text>
+<text x="550" y="944" font-size="18" fill="#24364b" font-weight="400">• 子集</text>
+<text x="1040" y="944" font-size="18" fill="#24364b" font-weight="400">• 幂集</text>
+<text x="60" y="981" font-size="18" fill="#24364b" font-weight="400">• 并运算</text>
+<text x="550" y="981" font-size="18" fill="#24364b" font-weight="400">• 交运算</text>
+<text x="1040" y="981" font-size="18" fill="#24364b" font-weight="400">• 补集运算</text>
+<text x="60" y="1018" font-size="18" fill="#24364b" font-weight="400">• 差集运算</text>
+<text x="550" y="1018" font-size="18" fill="#24364b" font-weight="400">• 对称差</text>
+<text x="1040" y="1018" font-size="18" fill="#24364b" font-weight="400">• 笛卡尔积</text>
+<text x="60" y="1055" font-size="18" fill="#24364b" font-weight="400">• 容斥原理</text>
+<rect x="36" y="1102" width="1488" height="249" rx="9" fill="#f3f6fa"/>
+<text x="55" y="1137" font-size="21" fill="#7150a8" font-weight="700">二元关系与闭包</text>
+<text x="60" y="1174" font-size="18" fill="#24364b" font-weight="400">• 二元关系</text>
+<text x="550" y="1174" font-size="18" fill="#24364b" font-weight="400">• 关系矩阵</text>
+<text x="1040" y="1174" font-size="18" fill="#24364b" font-weight="400">• 关系图</text>
+<text x="60" y="1211" font-size="18" fill="#24364b" font-weight="400">• 关系合成</text>
+<text x="550" y="1211" font-size="18" fill="#24364b" font-weight="400">• 自反性</text>
+<text x="1040" y="1211" font-size="18" fill="#24364b" font-weight="400">• 对称性</text>
+<text x="60" y="1248" font-size="18" fill="#24364b" font-weight="400">• 反对称性</text>
+<text x="550" y="1248" font-size="18" fill="#24364b" font-weight="400">• 传递性</text>
+<text x="1040" y="1248" font-size="18" fill="#24364b" font-weight="400">• 传递闭包</text>
+<text x="60" y="1285" font-size="18" fill="#24364b" font-weight="400">• 等价关系</text>
+<text x="550" y="1285" font-size="18" fill="#24364b" font-weight="400">• 等价类</text>
+<text x="1040" y="1285" font-size="18" fill="#24364b" font-weight="400">• 偏序关系</text>
+<text x="60" y="1322" font-size="18" fill="#24364b" font-weight="400">• 哈斯图</text>
+<text x="550" y="1322" font-size="18" fill="#24364b" font-weight="400">• 不动点</text>
+<text x="1040" y="1322" font-size="18" fill="#24364b" font-weight="400">• 格与半格</text>
+<rect x="36" y="1369" width="1488" height="212" rx="9" fill="#f3f6fa"/>
+<text x="55" y="1404" font-size="21" fill="#7150a8" font-weight="700">图与图的表示</text>
+<text x="60" y="1441" font-size="18" fill="#24364b" font-weight="400">• 顶点</text>
+<text x="550" y="1441" font-size="18" fill="#24364b" font-weight="400">• 边</text>
+<text x="1040" y="1441" font-size="18" fill="#24364b" font-weight="400">• 有向图</text>
+<text x="60" y="1478" font-size="18" fill="#24364b" font-weight="400">• 无向图</text>
+<text x="550" y="1478" font-size="18" fill="#24364b" font-weight="400">• 邻接矩阵</text>
+<text x="1040" y="1478" font-size="18" fill="#24364b" font-weight="400">• 游走</text>
+<text x="60" y="1515" font-size="18" fill="#24364b" font-weight="400">• 回路</text>
+<text x="550" y="1515" font-size="18" fill="#24364b" font-weight="400">• 可达性</text>
+<text x="1040" y="1515" font-size="18" fill="#24364b" font-weight="400">• 连通性</text>
+<text x="60" y="1552" font-size="18" fill="#24364b" font-weight="400">• 强连通分量</text>
+<text x="550" y="1552" font-size="18" fill="#24364b" font-weight="400">• 有向无环图</text>
+<text x="1040" y="1552" font-size="18" fill="#24364b" font-weight="400">• 顶点着色</text>
+<rect x="36" y="1599" width="1488" height="175" rx="9" fill="#f3f6fa"/>
+<text x="55" y="1634" font-size="21" fill="#7150a8" font-weight="700">树与层次结构</text>
+<text x="60" y="1671" font-size="18" fill="#24364b" font-weight="400">• 无向树</text>
+<text x="550" y="1671" font-size="18" fill="#24364b" font-weight="400">• 根树</text>
+<text x="1040" y="1671" font-size="18" fill="#24364b" font-weight="400">• 父子关系</text>
+<text x="60" y="1708" font-size="18" fill="#24364b" font-weight="400">• 子树</text>
+<text x="550" y="1708" font-size="18" fill="#24364b" font-weight="400">• 叶节点</text>
+<text x="1040" y="1708" font-size="18" fill="#24364b" font-weight="400">• 有序树</text>
+<text x="60" y="1745" font-size="18" fill="#24364b" font-weight="400">• 生成树</text>
+<rect x="36" y="1792" width="1488" height="138" rx="9" fill="#f3f6fa"/>
+<text x="55" y="1827" font-size="21" fill="#7150a8" font-weight="700">证明方法与布尔结构</text>
+<text x="60" y="1864" font-size="18" fill="#24364b" font-weight="400">• 推理规则</text>
+<text x="550" y="1864" font-size="18" fill="#24364b" font-weight="400">• 数学归纳法</text>
+<text x="1040" y="1864" font-size="18" fill="#24364b" font-weight="400">• 布尔代数</text>
+<text x="60" y="1901" font-size="18" fill="#24364b" font-weight="400">• 布尔运算</text>
+<text x="550" y="1901" font-size="18" fill="#24364b" font-weight="400">• 集合特征函数</text>
+<text x="1040" y="1901" font-size="18" fill="#24364b" font-weight="400">• 递归定义</text>
+<rect x="36" y="1948" width="1488" height="175" rx="9" fill="#f3f6fa"/>
+<text x="55" y="1983" font-size="21" fill="#7150a8" font-weight="700">特殊图与树的应用</text>
+<text x="60" y="2020" font-size="18" fill="#24364b" font-weight="400">• 二部图</text>
+<text x="550" y="2020" font-size="18" fill="#24364b" font-weight="400">• 匹配</text>
+<text x="1040" y="2020" font-size="18" fill="#24364b" font-weight="400">• 欧拉回路</text>
+<text x="60" y="2057" font-size="18" fill="#24364b" font-weight="400">• 哈密顿回路</text>
+<text x="550" y="2057" font-size="18" fill="#24364b" font-weight="400">• 平面图</text>
+<text x="1040" y="2057" font-size="18" fill="#24364b" font-weight="400">• 最小生成树</text>
+<text x="60" y="2094" font-size="18" fill="#24364b" font-weight="400">• 前缀码</text>
+<text x="550" y="2094" font-size="18" fill="#24364b" font-weight="400">• 哈夫曼树</text>
+<text x="48" y="2179" font-size="25" fill="#7150a8" font-weight="700">跨课程关系摘选</text>
+<text x="48" y="2216" font-size="17" fill="#24364b" font-weight="400">该课程共有 22 条跨课程关系；以下按目标课程分散选取，全部可在阅读入口筛选。</text>
+<text x="52" y="2256" font-size="18" fill="#24364b" font-weight="400">离散数学 / 布尔代数</text>
+<text x="80" y="2285" font-size="18" fill="#7150a8" font-weight="400">→ 提供代数描述与变换规则 → 数字电子技术 / 逻辑函数</text>
+<text x="80" y="2314" font-size="15" fill="#586575" font-weight="400">详见关系来源</text>
+<text x="52" y="2351" font-size="18" fill="#24364b" font-weight="400">离散数学 / 有向图</text>
+<text x="80" y="2380" font-size="18" fill="#7150a8" font-weight="400">→ 提供控制转移关系的图模型 → 编译原理 / 控制流图</text>
+<text x="80" y="2409" font-size="15" fill="#586575" font-weight="400">控制流图中的回路不等同于执行必然无限循环</text>
+<text x="52" y="2446" font-size="18" fill="#24364b" font-weight="400">离散数学 / 有向图</text>
+<text x="80" y="2475" font-size="18" fill="#7150a8" font-weight="400">→ 表示进程与资源的请求及分配关系 → 操作系统 / 资源分配图</text>
+<text x="80" y="2504" font-size="15" fill="#586575" font-weight="400">节点与边含义必须按资源分配模型区分</text>
+<text x="52" y="2541" font-size="18" fill="#24364b" font-weight="400">离散数学 / 逻辑等价</text>
+<text x="80" y="2570" font-size="18" fill="#7150a8" font-weight="400">→ 可用于分析无副作用条件表达式 → C语言 / 逻辑运算</text>
+<text x="80" y="2599" font-size="15" fill="#586575" font-weight="400">不能忽略C的短路求值、副作用、求值顺序与未定义行为</text>
+<text x="52" y="2636" font-size="18" fill="#24364b" font-weight="400">离散数学 / 德摩根律</text>
+<text x="80" y="2665" font-size="18" fill="#7150a8" font-weight="400">→ 支持等价变换与反演 → 数字电子技术 / 逻辑函数化简</text>
+<text x="80" y="2694" font-size="15" fill="#586575" font-weight="400">详见关系来源</text>
+<text x="52" y="2731" font-size="18" fill="#24364b" font-weight="400">离散数学 / 有序树</text>
+<text x="80" y="2760" font-size="18" fill="#7150a8" font-weight="400">→ 提供有序层次结构 → 编译原理 / 语法树</text>
+<text x="80" y="2789" font-size="15" fill="#586575" font-weight="400">具体树节点类型由语法及树表示定义</text>
+<text x="52" y="2826" font-size="18" fill="#24364b" font-weight="400">离散数学 / 回路</text>
+<text x="80" y="2855" font-size="18" fill="#7150a8" font-weight="400">→ 等待关系中的环可作为判定条件的一部分 → 操作系统 / 死锁</text>
+<text x="80" y="2884" font-size="15" fill="#586575" font-weight="400">标准资源分配图中，每种资源仅一实例时有环与死锁等价；多实例时有环只是必要条件</text>
+<text x="52" y="2921" font-size="18" fill="#24364b" font-weight="400">离散数学 / 命题逻辑</text>
+<text x="80" y="2950" font-size="18" fill="#7150a8" font-weight="400">→ 提供真假组合的逻辑基础 → C语言 / 逻辑运算</text>
+<text x="80" y="2979" font-size="15" fill="#586575" font-weight="400">C 运算还受短路求值和副作用约束；命题蕴涵不对应 C 的某个直接运算符</text>
+<text x="52" y="3016" font-size="18" fill="#24364b" font-weight="400">离散数学 / 真值表</text>
+<text x="80" y="3045" font-size="18" fill="#7150a8" font-weight="400">↔ 共享二值输入输出枚举概念 ↔ 数字电子技术 / 逻辑真值表</text>
+<text x="80" y="3074" font-size="15" fill="#586575" font-weight="400">数学真值与电路电平之间需选定逻辑编码</text>
+<text x="52" y="3111" font-size="18" fill="#24364b" font-weight="400">离散数学 / 等价关系</text>
+<text x="80" y="3140" font-size="18" fill="#7150a8" font-weight="400">→ 不可区分状态的等价类可用于合并 → 编译原理 / DFA 最小化</text>
+<text x="80" y="3169" font-size="15" fill="#586575" font-weight="400">需要可达状态及可区分性条件；不是任意状态合并</text>
+<text x="52" y="3206" font-size="18" fill="#24364b" font-weight="400">离散数学 / 集合特征函数</text>
+<text x="80" y="3235" font-size="18" fill="#7150a8" font-weight="400">→ 为块号集合的位图表示提供数学模型 → 操作系统 / 空闲空间位图</text>
+<text x="80" y="3264" font-size="15" fill="#586575" font-weight="400">一个位对应一个块；占用或空闲的编码约定依实现</text>
+<text x="52" y="3301" font-size="18" fill="#24364b" font-weight="400">离散数学 / 合取联结词</text>
+<text x="80" y="3330" font-size="18" fill="#7150a8" font-weight="400">→ 对应二值与运算 → 数字电子技术 / 与逻辑</text>
+<text x="80" y="3359" font-size="15" fill="#586575" font-weight="400">详见关系来源</text>
+<text x="52" y="3396" font-size="18" fill="#24364b" font-weight="400">离散数学 / 幂集</text>
+<text x="80" y="3425" font-size="18" fill="#7150a8" font-weight="400">→ 为NFA状态集合到DFA状态提供基础 → 编译原理 / 子集构造</text>
+<text x="80" y="3454" font-size="15" fill="#586575" font-weight="400">实际构造常只生成可达子集</text>
+<text x="52" y="3491" font-size="18" fill="#24364b" font-weight="400">离散数学 / 析取联结词</text>
+<text x="80" y="3520" font-size="18" fill="#7150a8" font-weight="400">→ 对应二值或运算 → 数字电子技术 / 或逻辑</text>
+<text x="80" y="3549" font-size="15" fill="#586575" font-weight="400">详见关系来源</text>
+<text x="52" y="3586" font-size="18" fill="#24364b" font-weight="400">离散数学 / 有向无环图</text>
+<text x="80" y="3615" font-size="18" fill="#7150a8" font-weight="400">→ 可表示共享子表达式的依赖结构 → 编译原理 / 基本块 DAG</text>
+<text x="80" y="3644" font-size="15" fill="#586575" font-weight="400">仅适用于对应的表达式/基本块建模约定</text>
+<text x="52" y="3681" font-size="18" fill="#24364b" font-weight="400">离散数学 / 否定联结词</text>
+<text x="80" y="3710" font-size="18" fill="#7150a8" font-weight="400">→ 对应二值取反运算 → 数字电子技术 / 非逻辑</text>
+<text x="80" y="3739" font-size="15" fill="#586575" font-weight="400">详见关系来源</text></g></svg>

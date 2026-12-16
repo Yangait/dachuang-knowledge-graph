@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="4078" viewBox="0 0 1560 4078" role="img"><title>操作系统知识层级与跨课程关系摘选</title><rect width="100%" height="100%" fill="#fff"/><g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif"><text x="48" y="63" font-size="32" fill="#667126" font-weight="700">操作系统 · 知识层级</text>
+<text x="48" y="104" font-size="17" fill="#24364b" font-weight="400">模块 → 知识点；底部列出部分跨课连接。完整关系与适用条件见阅读入口。</text>
+<rect x="36" y="145" width="1488" height="212" rx="9" fill="#f3f6fa"/>
+<text x="55" y="180" font-size="21" fill="#667126" font-weight="700">进程、线程与执行状态</text>
+<text x="60" y="217" font-size="18" fill="#24364b" font-weight="400">• 进程</text>
+<text x="550" y="217" font-size="18" fill="#24364b" font-weight="400">• 线程</text>
+<text x="1040" y="217" font-size="18" fill="#24364b" font-weight="400">• 进程控制块</text>
+<text x="60" y="254" font-size="18" fill="#24364b" font-weight="400">• 执行上下文</text>
+<text x="550" y="254" font-size="18" fill="#24364b" font-weight="400">• 就绪态</text>
+<text x="1040" y="254" font-size="18" fill="#24364b" font-weight="400">• 运行态</text>
+<text x="60" y="291" font-size="18" fill="#24364b" font-weight="400">• 阻塞态</text>
+<text x="550" y="291" font-size="18" fill="#24364b" font-weight="400">• 上下文切换</text>
+<text x="1040" y="291" font-size="18" fill="#24364b" font-weight="400">• fork 创建进程</text>
+<text x="60" y="328" font-size="18" fill="#24364b" font-weight="400">• exec 替换程序映像</text>
+<rect x="36" y="375" width="1488" height="212" rx="9" fill="#f3f6fa"/>
+<text x="55" y="410" font-size="21" fill="#667126" font-weight="700">特权与控制权转移</text>
+<text x="60" y="447" font-size="18" fill="#24364b" font-weight="400">• 用户态</text>
+<text x="550" y="447" font-size="18" fill="#24364b" font-weight="400">• 内核态</text>
+<text x="1040" y="447" font-size="18" fill="#24364b" font-weight="400">• 系统调用</text>
+<text x="60" y="484" font-size="18" fill="#24364b" font-weight="400">• 系统调用陷入</text>
+<text x="550" y="484" font-size="18" fill="#24364b" font-weight="400">• 同步异常</text>
+<text x="1040" y="484" font-size="18" fill="#24364b" font-weight="400">• 外部中断</text>
+<text x="60" y="521" font-size="18" fill="#24364b" font-weight="400">• 时钟中断</text>
+<text x="550" y="521" font-size="18" fill="#24364b" font-weight="400">• 特权操作</text>
+<text x="1040" y="521" font-size="18" fill="#24364b" font-weight="400">• 异常处理入口</text>
+<text x="60" y="558" font-size="18" fill="#24364b" font-weight="400">• 中断处理入口</text>
+<rect x="36" y="605" width="1488" height="212" rx="9" fill="#f3f6fa"/>
+<text x="55" y="640" font-size="21" fill="#667126" font-weight="700">处理机调度</text>
+<text x="60" y="677" font-size="18" fill="#24364b" font-weight="400">• 就绪队列</text>
+<text x="550" y="677" font-size="18" fill="#24364b" font-weight="400">• 抢占式调度</text>
+<text x="1040" y="677" font-size="18" fill="#24364b" font-weight="400">• 先来先服务</text>
+<text x="60" y="714" font-size="18" fill="#24364b" font-weight="400">• 短作业优先</text>
+<text x="550" y="714" font-size="18" fill="#24364b" font-weight="400">• 时间片轮转</text>
+<text x="1040" y="714" font-size="18" fill="#24364b" font-weight="400">• 优先级调度</text>
+<text x="60" y="751" font-size="18" fill="#24364b" font-weight="400">• 多级反馈队列</text>
+<text x="550" y="751" font-size="18" fill="#24364b" font-weight="400">• 系统吞吐量</text>
+<text x="1040" y="751" font-size="18" fill="#24364b" font-weight="400">• 响应时间</text>
+<text x="60" y="788" font-size="18" fill="#24364b" font-weight="400">• 周转时间</text>
+<rect x="36" y="835" width="1488" height="212" rx="9" fill="#f3f6fa"/>
+<text x="55" y="870" font-size="21" fill="#667126" font-weight="700">通信与同步</text>
+<text x="60" y="907" font-size="18" fill="#24364b" font-weight="400">• 共享内存</text>
+<text x="550" y="907" font-size="18" fill="#24364b" font-weight="400">• 消息传递</text>
+<text x="1040" y="907" font-size="18" fill="#24364b" font-weight="400">• 管道通信</text>
+<text x="60" y="944" font-size="18" fill="#24364b" font-weight="400">• 临界区</text>
+<text x="550" y="944" font-size="18" fill="#24364b" font-weight="400">• 竞态条件</text>
+<text x="1040" y="944" font-size="18" fill="#24364b" font-weight="400">• 互斥锁</text>
+<text x="60" y="981" font-size="18" fill="#24364b" font-weight="400">• 自旋锁</text>
+<text x="550" y="981" font-size="18" fill="#24364b" font-weight="400">• 信号量</text>
+<text x="1040" y="981" font-size="18" fill="#24364b" font-weight="400">• 条件变量</text>
+<text x="60" y="1018" font-size="18" fill="#24364b" font-weight="400">• 原子读改写</text>
+<text x="550" y="1018" font-size="18" fill="#24364b" font-weight="400">• 生产者消费者同步</text>
+<rect x="36" y="1065" width="1488" height="212" rx="9" fill="#f3f6fa"/>
+<text x="55" y="1100" font-size="21" fill="#667126" font-weight="700">死锁与资源分配</text>
+<text x="60" y="1137" font-size="18" fill="#24364b" font-weight="400">• 死锁</text>
+<text x="550" y="1137" font-size="18" fill="#24364b" font-weight="400">• 资源互斥条件</text>
+<text x="1040" y="1137" font-size="18" fill="#24364b" font-weight="400">• 请求并保持条件</text>
+<text x="60" y="1174" font-size="18" fill="#24364b" font-weight="400">• 资源不可剥夺条件</text>
+<text x="550" y="1174" font-size="18" fill="#24364b" font-weight="400">• 循环等待条件</text>
+<text x="1040" y="1174" font-size="18" fill="#24364b" font-weight="400">• 资源分配图</text>
+<text x="60" y="1211" font-size="18" fill="#24364b" font-weight="400">• 死锁预防</text>
+<text x="550" y="1211" font-size="18" fill="#24364b" font-weight="400">• 银行家算法</text>
+<text x="1040" y="1211" font-size="18" fill="#24364b" font-weight="400">• 安全状态</text>
+<text x="60" y="1248" font-size="18" fill="#24364b" font-weight="400">• 死锁检测与解除</text>
+<rect x="36" y="1295" width="1488" height="175" rx="9" fill="#f3f6fa"/>
+<text x="55" y="1330" font-size="21" fill="#667126" font-weight="700">地址空间与装载</text>
+<text x="60" y="1367" font-size="18" fill="#24364b" font-weight="400">• 进程地址空间</text>
+<text x="550" y="1367" font-size="18" fill="#24364b" font-weight="400">• 代码映射区</text>
+<text x="1040" y="1367" font-size="18" fill="#24364b" font-weight="400">• 数据映射区</text>
+<text x="60" y="1404" font-size="18" fill="#24364b" font-weight="400">• 进程堆区</text>
+<text x="550" y="1404" font-size="18" fill="#24364b" font-weight="400">• 用户栈</text>
+<text x="1040" y="1404" font-size="18" fill="#24364b" font-weight="400">• 程序装载</text>
+<text x="60" y="1441" font-size="18" fill="#24364b" font-weight="400">• 内存映射</text>
+<text x="550" y="1441" font-size="18" fill="#24364b" font-weight="400">• 写时复制</text>
+<text x="1040" y="1441" font-size="18" fill="#24364b" font-weight="400">• 地址空间隔离</text>
+<rect x="36" y="1488" width="1488" height="286" rx="9" fill="#f3f6fa"/>
+<text x="55" y="1523" font-size="21" fill="#667126" font-weight="700">分页与虚拟内存</text>
+<text x="60" y="1560" font-size="18" fill="#24364b" font-weight="400">• 分页存储管理</text>
+<text x="550" y="1560" font-size="18" fill="#24364b" font-weight="400">• 虚拟页</text>
+<text x="1040" y="1560" font-size="18" fill="#24364b" font-weight="400">• 物理页框</text>
+<text x="60" y="1597" font-size="18" fill="#24364b" font-weight="400">• 页内偏移</text>
+<text x="550" y="1597" font-size="18" fill="#24364b" font-weight="400">• 页表</text>
+<text x="1040" y="1597" font-size="18" fill="#24364b" font-weight="400">• 页表项</text>
+<text x="60" y="1634" font-size="18" fill="#24364b" font-weight="400">• ↳ 有效或驻留标志</text>
+<text x="550" y="1634" font-size="18" fill="#24364b" font-weight="400">• ↳ 页访问权限位</text>
+<text x="1040" y="1634" font-size="18" fill="#24364b" font-weight="400">• ↳ 访问位与修改位</text>
+<text x="60" y="1671" font-size="18" fill="#24364b" font-weight="400">• 多级页表</text>
+<text x="550" y="1671" font-size="18" fill="#24364b" font-weight="400">• 地址转换缓存</text>
+<text x="1040" y="1671" font-size="18" fill="#24364b" font-weight="400">• 缺页异常</text>
+<text x="60" y="1708" font-size="18" fill="#24364b" font-weight="400">• 请求分页</text>
+<text x="550" y="1708" font-size="18" fill="#24364b" font-weight="400">• 最近最久未使用置换</text>
+<text x="1040" y="1708" font-size="18" fill="#24364b" font-weight="400">• 时钟置换</text>
+<text x="60" y="1745" font-size="18" fill="#24364b" font-weight="400">• 工作集</text>
+<text x="550" y="1745" font-size="18" fill="#24364b" font-weight="400">• 页表更新与转换缓存同步</text>
+<rect x="36" y="1792" width="1488" height="138" rx="9" fill="#f3f6fa"/>
+<text x="55" y="1827" font-size="21" fill="#667126" font-weight="700">内存分配与碎片</text>
+<text x="60" y="1864" font-size="18" fill="#24364b" font-weight="400">• 连续内存分配</text>
+<text x="550" y="1864" font-size="18" fill="#24364b" font-weight="400">• 内部碎片</text>
+<text x="1040" y="1864" font-size="18" fill="#24364b" font-weight="400">• 外部碎片</text>
+<text x="60" y="1901" font-size="18" fill="#24364b" font-weight="400">• 首次适应</text>
+<text x="550" y="1901" font-size="18" fill="#24364b" font-weight="400">• 最佳适应</text>
+<text x="1040" y="1901" font-size="18" fill="#24364b" font-weight="400">• 分段存储管理</text>
+<rect x="36" y="1948" width="1488" height="212" rx="9" fill="#f3f6fa"/>
+<text x="55" y="1983" font-size="21" fill="#667126" font-weight="700">文件接口与命名</text>
+<text x="60" y="2020" font-size="18" fill="#24364b" font-weight="400">• 文件</text>
+<text x="550" y="2020" font-size="18" fill="#24364b" font-weight="400">• 目录</text>
+<text x="1040" y="2020" font-size="18" fill="#24364b" font-weight="400">• 路径名</text>
+<text x="60" y="2057" font-size="18" fill="#24364b" font-weight="400">• 文件描述符</text>
+<text x="550" y="2057" font-size="18" fill="#24364b" font-weight="400">• 打开文件描述</text>
+<text x="1040" y="2057" font-size="18" fill="#24364b" font-weight="400">• read 与 write 系统调用</text>
+<text x="60" y="2094" font-size="18" fill="#24364b" font-weight="400">• 索引结点</text>
+<text x="550" y="2094" font-size="18" fill="#24364b" font-weight="400">• 硬链接</text>
+<text x="1040" y="2094" font-size="18" fill="#24364b" font-weight="400">• 符号链接</text>
+<text x="60" y="2131" font-size="18" fill="#24364b" font-weight="400">• Unix 权限位</text>
+<text x="550" y="2131" font-size="18" fill="#24364b" font-weight="400">• 访问控制列表</text>
+<rect x="36" y="2178" width="1488" height="212" rx="9" fill="#f3f6fa"/>
+<text x="55" y="2213" font-size="21" fill="#667126" font-weight="700">文件系统与设备 I/O</text>
+<text x="60" y="2250" font-size="18" fill="#24364b" font-weight="400">• 文件块分配</text>
+<text x="550" y="2250" font-size="18" fill="#24364b" font-weight="400">• 空闲空间位图</text>
+<text x="1040" y="2250" font-size="18" fill="#24364b" font-weight="400">• 文件页缓存</text>
+<text x="60" y="2287" font-size="18" fill="#24364b" font-weight="400">• 脏页回写</text>
+<text x="550" y="2287" font-size="18" fill="#24364b" font-weight="400">• 文件系统日志</text>
+<text x="1040" y="2287" font-size="18" fill="#24364b" font-weight="400">• 设备驱动程序</text>
+<text x="60" y="2324" font-size="18" fill="#24364b" font-weight="400">• 中断驱动 I/O</text>
+<text x="550" y="2324" font-size="18" fill="#24364b" font-weight="400">• DMA 数据传输</text>
+<text x="1040" y="2324" font-size="18" fill="#24364b" font-weight="400">• I/O 缓冲区</text>
+<text x="60" y="2361" font-size="18" fill="#24364b" font-weight="400">• 假脱机</text>
+<text x="550" y="2361" font-size="18" fill="#24364b" font-weight="400">• 磁盘请求调度</text>
+<text x="48" y="2446" font-size="25" fill="#667126" font-weight="700">跨课程关系摘选</text>
+<text x="48" y="2483" font-size="17" fill="#24364b" font-weight="400">该课程共有 31 条跨课程关系；以下按目标课程分散选取，全部可在阅读入口筛选。</text>
+<text x="52" y="2523" font-size="18" fill="#24364b" font-weight="400">操作系统 / 程序装载</text>
+<text x="80" y="2552" font-size="18" fill="#667126" font-weight="400">→ 读取可执行映像以建立程序运行地址空间 → 编译原理 / 可执行文件</text>
+<text x="80" y="2581" font-size="15" fill="#586575" font-weight="400">目标 ISA、ABI 和文件格式受运行环境支持</text>
+<text x="52" y="2618" font-size="18" fill="#24364b" font-weight="400">操作系统 / 程序装载</text>
+<text x="80" y="2647" font-size="18" fill="#667126" font-weight="400">→ 建立代码与数据所需的虚拟地址映射 → 计算机组成原理 / 虚拟地址</text>
+<text x="80" y="2676" font-size="15" fill="#586575" font-weight="400">采用虚拟内存的本机系统；实际页可按需调入</text>
+<text x="52" y="2713" font-size="18" fill="#24364b" font-weight="400">离散数学 / 有向图</text>
+<text x="80" y="2742" font-size="18" fill="#667126" font-weight="400">→ 表示进程与资源的请求及分配关系 → 操作系统 / 资源分配图</text>
+<text x="80" y="2771" font-size="15" fill="#586575" font-weight="400">节点与边含义必须按资源分配模型区分</text>
+<text x="52" y="2808" font-size="18" fill="#24364b" font-weight="400">C语言 / FILE 文件流</text>
+<text x="80" y="2837" font-size="18" fill="#667126" font-weight="400">→ 区分C库流抽象与操作系统打开文件接口 → 操作系统 / 文件描述符</text>
+<text x="80" y="2866" font-size="15" fill="#586575" font-weight="400">FILE不等同文件描述符；文件描述符属于特定OS接口而非ISO C要求</text>
+<text x="52" y="2903" font-size="18" fill="#24364b" font-weight="400">数字电子技术 / 计数器</text>
+<text x="80" y="2932" font-size="18" fill="#667126" font-weight="400">→ 可参与定时中断源的硬件实现 → 操作系统 / 时钟中断</text>
+<text x="80" y="2961" font-size="15" fill="#586575" font-weight="400">还需时钟源、比较与中断控制逻辑；不是所有中断都由计数器产生</text>
+<text x="52" y="2998" font-size="18" fill="#24364b" font-weight="400">操作系统 / 用户栈</text>
+<text x="80" y="3027" font-size="18" fill="#667126" font-weight="400">→ 为栈式活动记录提供用户地址空间中的存储 → 编译原理 / 活动记录</text>
+<text x="80" y="3056" font-size="15" fill="#586575" font-weight="400">常见本机 C ABI；函数调用本身通常不需内核介入</text>
+<text x="52" y="3093" font-size="18" fill="#24364b" font-weight="400">操作系统 / 页访问权限位</text>
+<text x="80" y="3122" font-size="18" fill="#667126" font-weight="400">→ 向硬件检查提供页级权限配置 → 计算机组成原理 / 读写执行权限检查</text>
+<text x="80" y="3151" font-size="15" fill="#586575" font-weight="400">详见关系来源</text>
+<text x="52" y="3188" font-size="18" fill="#24364b" font-weight="400">离散数学 / 回路</text>
+<text x="80" y="3217" font-size="18" fill="#667126" font-weight="400">→ 等待关系中的环可作为判定条件的一部分 → 操作系统 / 死锁</text>
+<text x="80" y="3246" font-size="15" fill="#586575" font-weight="400">标准资源分配图中，每种资源仅一实例时有环与死锁等价；多实例时有环只是必要条件</text>
+<text x="52" y="3283" font-size="18" fill="#24364b" font-weight="400">C语言 / malloc</text>
+<text x="80" y="3312" font-size="18" fill="#667126" font-weight="400">→ 通常从分配器管理的进程虚拟内存取得空间 → 操作系统 / 进程地址空间</text>
+<text x="80" y="3341" font-size="15" fill="#586575" font-weight="400">每次malloc不必调用内核；ISO C不规定堆和系统调用实现</text>
+<text x="52" y="3378" font-size="18" fill="#24364b" font-weight="400">编译原理 / 动态链接</text>
+<text x="80" y="3407" font-size="18" fill="#667126" font-weight="400">→ 动态装载器使用文件映射安置共享对象的段 → 操作系统 / 内存映射</text>
+<text x="80" y="3436" font-size="15" fill="#586575" font-weight="400">限定 glibc 的 ELF 动态装载实现；其他运行时和平台的实现可不同</text>
+<text x="52" y="3473" font-size="18" fill="#24364b" font-weight="400">计算机组成原理 / 页表遍历</text>
+<text x="80" y="3502" font-size="18" fill="#667126" font-weight="400">→ 遍历分级页表以查找地址映射 → 操作系统 / 页表</text>
+<text x="80" y="3531" font-size="15" fill="#586575" font-weight="400">采用硬件页表遍历的分页架构</text>
+<text x="52" y="3568" font-size="18" fill="#24364b" font-weight="400">离散数学 / 集合特征函数</text>
+<text x="80" y="3597" font-size="18" fill="#667126" font-weight="400">→ 为块号集合的位图表示提供数学模型 → 操作系统 / 空闲空间位图</text>
+<text x="80" y="3626" font-size="15" fill="#586575" font-weight="400">一个位对应一个块；占用或空闲的编码约定依实现</text>
+<text x="52" y="3663" font-size="18" fill="#24364b" font-weight="400">C语言 / malloc</text>
+<text x="80" y="3692" font-size="18" fill="#667126" font-weight="400">→ 典型实现从分配器管理的堆区域取得存储 → 操作系统 / 进程堆区</text>
+<text x="80" y="3721" font-size="15" fill="#586575" font-weight="400">本机 C 运行库的常见实现；大块分配也可能使用独立映射，free 不保证立即归还物理内存</text>
+<text x="52" y="3758" font-size="18" fill="#24364b" font-weight="400">计算机组成原理 / 地址转换缓存（TLB）</text>
+<text x="80" y="3787" font-size="18" fill="#667126" font-weight="400">→ TLB 未命中不必导致缺页异常 → 操作系统 / 缺页异常</text>
+<text x="80" y="3816" font-size="15" fill="#586575" font-weight="400">可通过有效页表补充转换；访问权限失败等也可能触发页异常</text>
+<text x="52" y="3853" font-size="18" fill="#24364b" font-weight="400">C语言 / FILE 文件流</text>
+<text x="80" y="3882" font-size="18" fill="#667126" font-weight="400">→ 在常见 Unix 运行库中封装描述符接口 → 操作系统 / 文件描述符</text>
+<text x="80" y="3911" font-size="15" fill="#586575" font-weight="400">常见 Unix C 库；ISO C 不要求 POSIX 描述符</text>
+<text x="52" y="3948" font-size="18" fill="#24364b" font-weight="400">操作系统 / 设备驱动程序</text>
+<text x="80" y="3977" font-size="18" fill="#667126" font-weight="400">→ 可通过映射的设备寄存器配置和读取设备 → 计算机组成原理 / 存储器映射 I/O</text>
+<text x="80" y="4006" font-size="15" fill="#586575" font-weight="400">采用 MMIO 的设备；须遵守寄存器访问宽度与顺序要求</text></g></svg>

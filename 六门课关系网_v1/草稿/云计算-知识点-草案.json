@@ -1,0 +1,2183 @@
+{
+  "note": "云计算课程知识点草案：只含课程、模块与知识点节点，不含关系；确认后再合并进 data/knowledge-graph.json。",
+  "course": {
+    "id": "cloud",
+    "label": "云计算",
+    "domain": "software",
+    "color_dark": "#9fc3d8",
+    "color_light": "#3f6578"
+  },
+  "sources": [
+    {
+      "id": "cloud_nist",
+      "title": "NIST SP 800-145：The NIST Definition of Cloud Computing",
+      "url": "https://csrc.nist.gov/pubs/sp/800/145/final",
+      "note": "云计算定义、五个基本特征、三种服务模型与四种部署模型。"
+    },
+    {
+      "id": "cloud_aws",
+      "title": "AWS Well-Architected Framework",
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html",
+      "note": "云架构、可靠性、安全性、成本与运维的工程实践参考。"
+    },
+    {
+      "id": "cloud_k8s",
+      "title": "Kubernetes Documentation",
+      "url": "https://kubernetes.io/docs/",
+      "note": "容器编排、Pod/Service/Deployment、调度与自愈的规范来源。"
+    },
+    {
+      "id": "cloud_cncf",
+      "title": "CNCF Cloud Native Landscape",
+      "url": "https://landscape.cncf.io/",
+      "note": "云原生技术版图与容器生态的分类参考。"
+    },
+    {
+      "id": "cloud_hadoop",
+      "title": "Apache Hadoop Documentation",
+      "url": "https://hadoop.apache.org/docs/",
+      "note": "HDFS、MapReduce、YARN 与 Hadoop 生态的权威文档。"
+    },
+    {
+      "id": "cloud_openstack",
+      "title": "OpenStack Documentation",
+      "url": "https://docs.openstack.org/",
+      "note": "IaaS 平台的计算、存储、网络与镜像服务。"
+    },
+    {
+      "id": "cloud_sre",
+      "title": "Google SRE Book",
+      "url": "https://sre.google/sre-book/table-of-contents/",
+      "note": "SLO、可观测性、容灾、发布与运维的实践依据。"
+    },
+    {
+      "id": "cloud_raft",
+      "title": "Raft Consensus Algorithm",
+      "url": "https://raft.github.io/",
+      "note": "Raft 选主、日志复制与安全性。"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "cloud.intro",
+      "label": "云计算概述与体系结构",
+      "kind": "module",
+      "course": "cloud",
+      "parent": "course.cloud",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "cloud_nist",
+        "cloud_aws"
+      ]
+    },
+    {
+      "id": "cloud.cloud_computing",
+      "label": "云计算",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.intro",
+      "origin": "retained",
+      "original_labels": [
+        "云计算"
+      ],
+      "aliases": [
+        "Cloud"
+      ],
+      "source_refs": [
+        "cloud_nist"
+      ]
+    },
+    {
+      "id": "cloud.characteristics",
+      "label": "云计算特征",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.intro",
+      "origin": "refined",
+      "original_labels": [
+        "云计算特点"
+      ],
+      "aliases": [
+        "按需自服务",
+        "资源池化",
+        "快速弹性"
+      ],
+      "source_refs": [
+        "cloud_nist"
+      ]
+    },
+    {
+      "id": "cloud.iaas",
+      "label": "IaaS",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.intro",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "基础设施即服务"
+      ],
+      "source_refs": [
+        "cloud_nist"
+      ]
+    },
+    {
+      "id": "cloud.paas",
+      "label": "PaaS",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.intro",
+      "origin": "refined",
+      "original_labels": [
+        "微软云计算平台（属于PaaS模式）"
+      ],
+      "aliases": [
+        "平台即服务"
+      ],
+      "source_refs": [
+        "cloud_nist"
+      ]
+    },
+    {
+      "id": "cloud.saas",
+      "label": "SaaS",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.intro",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "软件即服务"
+      ],
+      "source_refs": [
+        "cloud_nist"
+      ]
+    },
+    {
+      "id": "cloud.public_cloud",
+      "label": "公有云",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.intro",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Public Cloud"
+      ],
+      "source_refs": [
+        "cloud_nist"
+      ]
+    },
+    {
+      "id": "cloud.private_cloud",
+      "label": "私有云",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.intro",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Private Cloud"
+      ],
+      "source_refs": [
+        "cloud_nist"
+      ]
+    },
+    {
+      "id": "cloud.hybrid_cloud",
+      "label": "混合云",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.intro",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Hybrid Cloud"
+      ],
+      "source_refs": [
+        "cloud_nist"
+      ]
+    },
+    {
+      "id": "cloud.reference_arch",
+      "label": "云参考架构",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.intro",
+      "origin": "refined",
+      "original_labels": [
+        "体系架构"
+      ],
+      "aliases": [
+        "云体系结构"
+      ],
+      "source_refs": [
+        "cloud_nist"
+      ]
+    },
+    {
+      "id": "cloud.cloud_datacenter",
+      "label": "云数据中心",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.intro",
+      "origin": "refined",
+      "original_labels": [
+        "云数据中心的特征"
+      ],
+      "aliases": [
+        "数据中心"
+      ],
+      "source_refs": [
+        "cloud_aws"
+      ]
+    },
+    {
+      "id": "cloud.multi_tenancy",
+      "label": "多租户",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.intro",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Multi-tenancy"
+      ],
+      "source_refs": [
+        "cloud_nist"
+      ]
+    },
+    {
+      "id": "cloud.virtualization",
+      "label": "虚拟化技术",
+      "kind": "module",
+      "course": "cloud",
+      "parent": "course.cloud",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "cloud_nist",
+        "cloud_openstack"
+      ]
+    },
+    {
+      "id": "cloud.virtualization_tech",
+      "label": "虚拟化",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.virtualization",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Virtualization"
+      ],
+      "source_refs": [
+        "cloud_openstack"
+      ]
+    },
+    {
+      "id": "cloud.hypervisor",
+      "label": "Hypervisor",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.virtualization",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "VMM"
+      ],
+      "source_refs": [
+        "cloud_openstack"
+      ]
+    },
+    {
+      "id": "cloud.hypervisor_types",
+      "label": "裸机虚拟化与寄居虚拟化",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.virtualization",
+      "origin": "refined",
+      "original_labels": [
+        "裸机虚拟化",
+        "寄居虚拟化"
+      ],
+      "aliases": [
+        "Type-1",
+        "Type-2"
+      ],
+      "source_refs": [
+        "cloud_openstack"
+      ]
+    },
+    {
+      "id": "cloud.full_virtualization",
+      "label": "全虚拟化",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.virtualization",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "完全虚拟化"
+      ],
+      "source_refs": [
+        "cloud_openstack"
+      ]
+    },
+    {
+      "id": "cloud.paravirtualization",
+      "label": "半虚拟化",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.virtualization",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "准虚拟化"
+      ],
+      "source_refs": [
+        "cloud_openstack"
+      ]
+    },
+    {
+      "id": "cloud.hw_assisted",
+      "label": "硬件辅助虚拟化",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.virtualization",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "VT-x",
+        "AMD-V"
+      ],
+      "source_refs": [
+        "cloud_openstack"
+      ]
+    },
+    {
+      "id": "cloud.cpu_virt",
+      "label": "CPU 虚拟化",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.virtualization",
+      "origin": "retained",
+      "original_labels": [
+        "CPU虚拟化"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "cloud_openstack"
+      ]
+    },
+    {
+      "id": "cloud.mem_virt",
+      "label": "内存虚拟化",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.virtualization",
+      "origin": "retained",
+      "original_labels": [
+        "内存虚拟化"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "cloud_openstack"
+      ]
+    },
+    {
+      "id": "cloud.io_virt",
+      "label": "I/O 虚拟化",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.virtualization",
+      "origin": "refined",
+      "original_labels": [
+        "I/O设备虚拟化"
+      ],
+      "aliases": [
+        "I/O 设备虚拟化"
+      ],
+      "source_refs": [
+        "cloud_openstack"
+      ]
+    },
+    {
+      "id": "cloud.storage_virt",
+      "label": "存储虚拟化",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.virtualization",
+      "origin": "retained",
+      "original_labels": [
+        "存储虚拟化"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "cloud_openstack"
+      ]
+    },
+    {
+      "id": "cloud.network_virt",
+      "label": "网络虚拟化",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.virtualization",
+      "origin": "retained",
+      "original_labels": [
+        "网络虚拟化"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "cloud_openstack"
+      ]
+    },
+    {
+      "id": "cloud.vm_migration",
+      "label": "虚拟机迁移",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.virtualization",
+      "origin": "retained",
+      "original_labels": [
+        "虚拟机迁移"
+      ],
+      "aliases": [
+        "热迁移"
+      ],
+      "source_refs": [
+        "cloud_openstack"
+      ]
+    },
+    {
+      "id": "cloud.resource_pool",
+      "label": "资源池",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.virtualization",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Resource Pool"
+      ],
+      "source_refs": [
+        "cloud_openstack"
+      ]
+    },
+    {
+      "id": "cloud.container",
+      "label": "容器与云原生",
+      "kind": "module",
+      "course": "cloud",
+      "parent": "course.cloud",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "cloud_k8s",
+        "cloud_cncf"
+      ]
+    },
+    {
+      "id": "cloud.container_tech",
+      "label": "容器",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.container",
+      "origin": "refined",
+      "original_labels": [
+        "容器服务"
+      ],
+      "aliases": [
+        "Container"
+      ],
+      "source_refs": [
+        "cloud_k8s"
+      ]
+    },
+    {
+      "id": "cloud.cloud_native",
+      "label": "云原生",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.container",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Cloud Native"
+      ],
+      "source_refs": [
+        "cloud_cncf"
+      ]
+    },
+    {
+      "id": "cloud.image",
+      "label": "容器镜像",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.container",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Image"
+      ],
+      "source_refs": [
+        "cloud_k8s"
+      ]
+    },
+    {
+      "id": "cloud.container_isolation",
+      "label": "容器隔离",
+      "kind": "detail",
+      "course": "cloud",
+      "parent": "cloud.container_tech",
+      "origin": "refined",
+      "original_labels": [
+        "隔离技术"
+      ],
+      "aliases": [
+        "namespace",
+        "cgroups"
+      ],
+      "source_refs": [
+        "cloud_k8s"
+      ]
+    },
+    {
+      "id": "cloud.runtime",
+      "label": "容器运行时",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.container",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "containerd",
+        "Docker"
+      ],
+      "source_refs": [
+        "cloud_k8s"
+      ]
+    },
+    {
+      "id": "cloud.kubernetes",
+      "label": "Kubernetes",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.container",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "K8s"
+      ],
+      "source_refs": [
+        "cloud_k8s"
+      ]
+    },
+    {
+      "id": "cloud.k8s_objects",
+      "label": "Kubernetes 对象模型",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.container",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Pod",
+        "Service",
+        "Deployment"
+      ],
+      "source_refs": [
+        "cloud_k8s"
+      ]
+    },
+    {
+      "id": "cloud.service_discovery",
+      "label": "服务发现",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.container",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Service Discovery"
+      ],
+      "source_refs": [
+        "cloud_k8s"
+      ]
+    },
+    {
+      "id": "cloud.microservices",
+      "label": "微服务",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.container",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Microservices"
+      ],
+      "source_refs": [
+        "cloud_cncf"
+      ]
+    },
+    {
+      "id": "cloud.serverless",
+      "label": "Serverless",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.container",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "无服务器"
+      ],
+      "source_refs": [
+        "cloud_cncf"
+      ]
+    },
+    {
+      "id": "cloud.service_mesh",
+      "label": "服务网格",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.container",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Service Mesh"
+      ],
+      "source_refs": [
+        "cloud_cncf"
+      ]
+    },
+    {
+      "id": "cloud.registry",
+      "label": "容器仓库",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.container",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "镜像仓库"
+      ],
+      "source_refs": [
+        "cloud_k8s"
+      ]
+    },
+    {
+      "id": "cloud.storage",
+      "label": "云存储",
+      "kind": "module",
+      "course": "cloud",
+      "parent": "course.cloud",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "cloud_hadoop",
+        "cloud_aws"
+      ]
+    },
+    {
+      "id": "cloud.cloud_storage",
+      "label": "云存储服务",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.storage",
+      "origin": "refined",
+      "original_labels": [
+        "云存储在容灾备份中的应用"
+      ],
+      "aliases": [
+        "Cloud Storage"
+      ],
+      "source_refs": [
+        "cloud_aws"
+      ]
+    },
+    {
+      "id": "cloud.object_storage",
+      "label": "对象存储",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.storage",
+      "origin": "refined",
+      "original_labels": [
+        "对象服务"
+      ],
+      "aliases": [
+        "Object Storage"
+      ],
+      "source_refs": [
+        "cloud_aws"
+      ]
+    },
+    {
+      "id": "cloud.block_storage",
+      "label": "块存储",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.storage",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Block Storage"
+      ],
+      "source_refs": [
+        "cloud_aws"
+      ]
+    },
+    {
+      "id": "cloud.file_storage",
+      "label": "文件存储",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.storage",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "File Storage"
+      ],
+      "source_refs": [
+        "cloud_aws"
+      ]
+    },
+    {
+      "id": "cloud.distributed_fs",
+      "label": "分布式文件系统",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.storage",
+      "origin": "refined",
+      "original_labels": [
+        "分布式存储"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "cloud_hadoop"
+      ]
+    },
+    {
+      "id": "cloud.gfs",
+      "label": "GFS",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.storage",
+      "origin": "refined",
+      "original_labels": [
+        "Google文件系统GFS"
+      ],
+      "aliases": [
+        "Google 文件系统"
+      ],
+      "source_refs": [
+        "cloud_hadoop"
+      ]
+    },
+    {
+      "id": "cloud.bigtable",
+      "label": "Bigtable",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.storage",
+      "origin": "refined",
+      "original_labels": [
+        "Bigtable基本架构",
+        "分布式结构化数据表Bigtable"
+      ],
+      "aliases": [
+        "列族存储"
+      ],
+      "source_refs": [
+        "cloud_hadoop"
+      ]
+    },
+    {
+      "id": "cloud.dynamo",
+      "label": "Dynamo",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.storage",
+      "origin": "refined",
+      "original_labels": [
+        "基础存储架构Dynamo",
+        "Dynamo的存储节点"
+      ],
+      "aliases": [
+        "键值存储"
+      ],
+      "source_refs": [
+        "cloud_hadoop"
+      ]
+    },
+    {
+      "id": "cloud.hdfs",
+      "label": "HDFS",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.storage",
+      "origin": "refined",
+      "original_labels": [
+        "HDFS体系架构"
+      ],
+      "aliases": [
+        "Hadoop 分布式文件系统"
+      ],
+      "source_refs": [
+        "cloud_hadoop"
+      ]
+    },
+    {
+      "id": "cloud.replication",
+      "label": "副本机制",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.storage",
+      "origin": "refined",
+      "original_labels": [
+        "副本存放"
+      ],
+      "aliases": [
+        "冗余"
+      ],
+      "source_refs": [
+        "cloud_hadoop"
+      ]
+    },
+    {
+      "id": "cloud.erasure_coding",
+      "label": "纠删码",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.storage",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "EC"
+      ],
+      "source_refs": [
+        "cloud_hadoop"
+      ]
+    },
+    {
+      "id": "cloud.consistency",
+      "label": "数据一致性模型",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.storage",
+      "origin": "retained",
+      "original_labels": [
+        "数据一致性模型"
+      ],
+      "aliases": [
+        "强一致性",
+        "最终一致性"
+      ],
+      "source_refs": [
+        "cloud_aws"
+      ]
+    },
+    {
+      "id": "cloud.consistent_hashing",
+      "label": "一致性哈希",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.storage",
+      "origin": "refined",
+      "original_labels": [
+        "一致性散列",
+        "DHT算法"
+      ],
+      "aliases": [
+        "DHT"
+      ],
+      "source_refs": [
+        "cloud_hadoop"
+      ]
+    },
+    {
+      "id": "cloud.storage_cache",
+      "label": "云存储缓存",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.storage",
+      "origin": "refined",
+      "original_labels": [
+        "缓存服务"
+      ],
+      "aliases": [
+        "缓存"
+      ],
+      "source_refs": [
+        "cloud_aws"
+      ]
+    },
+    {
+      "id": "cloud.tiering",
+      "label": "冷热分层",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.storage",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "生命周期"
+      ],
+      "source_refs": [
+        "cloud_aws"
+      ]
+    },
+    {
+      "id": "cloud.compute",
+      "label": "分布式计算与大数据",
+      "kind": "module",
+      "course": "cloud",
+      "parent": "course.cloud",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "cloud_hadoop",
+        "cloud_aws"
+      ]
+    },
+    {
+      "id": "cloud.distributed_computing",
+      "label": "分布式计算",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.compute",
+      "origin": "retained",
+      "original_labels": [
+        "分布式计算"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "cloud_hadoop"
+      ]
+    },
+    {
+      "id": "cloud.mapreduce",
+      "label": "MapReduce",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.compute",
+      "origin": "refined",
+      "original_labels": [
+        "分布式数据处理MapReduce"
+      ],
+      "aliases": [
+        "Map/Reduce"
+      ],
+      "source_refs": [
+        "cloud_hadoop"
+      ]
+    },
+    {
+      "id": "cloud.mapreduce_flow",
+      "label": "MapReduce 执行流程",
+      "kind": "detail",
+      "course": "cloud",
+      "parent": "cloud.mapreduce",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "split",
+        "map",
+        "shuffle",
+        "reduce"
+      ],
+      "source_refs": [
+        "cloud_hadoop"
+      ]
+    },
+    {
+      "id": "cloud.hadoop",
+      "label": "Hadoop",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.compute",
+      "origin": "refined",
+      "original_labels": [
+        "Hadoop应用"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "cloud_hadoop"
+      ]
+    },
+    {
+      "id": "cloud.yarn",
+      "label": "YARN",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.compute",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "资源调度器"
+      ],
+      "source_refs": [
+        "cloud_hadoop"
+      ]
+    },
+    {
+      "id": "cloud.spark",
+      "label": "Spark",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.compute",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "cloud_hadoop"
+      ]
+    },
+    {
+      "id": "cloud.batch",
+      "label": "批处理",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.compute",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Batch"
+      ],
+      "source_refs": [
+        "cloud_hadoop"
+      ]
+    },
+    {
+      "id": "cloud.stream",
+      "label": "流处理",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.compute",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Stream"
+      ],
+      "source_refs": [
+        "cloud_hadoop"
+      ]
+    },
+    {
+      "id": "cloud.data_warehouse",
+      "label": "数据仓库",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.compute",
+      "origin": "retained",
+      "original_labels": [
+        "数据仓库"
+      ],
+      "aliases": [
+        "DW"
+      ],
+      "source_refs": [
+        "cloud_aws"
+      ]
+    },
+    {
+      "id": "cloud.data_lake",
+      "label": "数据湖",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.compute",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Data Lake"
+      ],
+      "source_refs": [
+        "cloud_aws"
+      ]
+    },
+    {
+      "id": "cloud.etl",
+      "label": "ETL",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.compute",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "抽取转换加载"
+      ],
+      "source_refs": [
+        "cloud_aws"
+      ]
+    },
+    {
+      "id": "cloud.job_scheduling",
+      "label": "作业调度",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.compute",
+      "origin": "refined",
+      "original_labels": [
+        "调度策略"
+      ],
+      "aliases": [
+        "调度策略"
+      ],
+      "source_refs": [
+        "cloud_hadoop"
+      ]
+    },
+    {
+      "id": "cloud.data_locality",
+      "label": "数据本地性",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.compute",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "本地计算"
+      ],
+      "source_refs": [
+        "cloud_hadoop"
+      ]
+    },
+    {
+      "id": "cloud.network",
+      "label": "云网络",
+      "kind": "module",
+      "course": "cloud",
+      "parent": "course.cloud",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "cloud_aws",
+        "cloud_nist"
+      ]
+    },
+    {
+      "id": "cloud.cloud_network",
+      "label": "云网络架构",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.network",
+      "origin": "refined",
+      "original_labels": [
+        "云数据中心网络部署"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "cloud_aws"
+      ]
+    },
+    {
+      "id": "cloud.vpc",
+      "label": "VPC",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.network",
+      "origin": "refined",
+      "original_labels": [
+        "虚拟私有云VPC"
+      ],
+      "aliases": [
+        "虚拟私有云"
+      ],
+      "source_refs": [
+        "cloud_aws"
+      ]
+    },
+    {
+      "id": "cloud.sdn",
+      "label": "SDN",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.network",
+      "origin": "refined",
+      "original_labels": [
+        "软件定义网络"
+      ],
+      "aliases": [
+        "软件定义网络"
+      ],
+      "source_refs": [
+        "cloud_aws"
+      ]
+    },
+    {
+      "id": "cloud.overlay",
+      "label": "覆盖网络",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.network",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "覆盖隧道"
+      ],
+      "source_refs": [
+        "cloud_aws"
+      ]
+    },
+    {
+      "id": "cloud.load_balancer",
+      "label": "负载均衡",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.network",
+      "origin": "refined",
+      "original_labels": [
+        "弹性负载平衡"
+      ],
+      "aliases": [
+        "LB"
+      ],
+      "source_refs": [
+        "cloud_aws"
+      ]
+    },
+    {
+      "id": "cloud.nat_gateway",
+      "label": "NAT 网关",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.network",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "NAT网关"
+      ],
+      "source_refs": [
+        "cloud_aws"
+      ]
+    },
+    {
+      "id": "cloud.security_group",
+      "label": "安全组",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.network",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "cloud_aws"
+      ]
+    },
+    {
+      "id": "cloud.dc_network",
+      "label": "数据中心网络",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.network",
+      "origin": "refined",
+      "original_labels": [
+        "云数据中心网络部署"
+      ],
+      "aliases": [
+        "DCN"
+      ],
+      "source_refs": [
+        "cloud_aws"
+      ]
+    },
+    {
+      "id": "cloud.resource",
+      "label": "资源管理与调度",
+      "kind": "module",
+      "course": "cloud",
+      "parent": "course.cloud",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "cloud_aws",
+        "cloud_sre"
+      ]
+    },
+    {
+      "id": "cloud.resource_management",
+      "label": "资源管理",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.resource",
+      "origin": "retained",
+      "original_labels": [
+        "资源管理"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "cloud_aws"
+      ]
+    },
+    {
+      "id": "cloud.autoscaling",
+      "label": "弹性伸缩",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.resource",
+      "origin": "refined",
+      "original_labels": [
+        "自动缩放"
+      ],
+      "aliases": [
+        "Autoscaling"
+      ],
+      "source_refs": [
+        "cloud_aws"
+      ]
+    },
+    {
+      "id": "cloud.autoscaling_policy",
+      "label": "弹性伸缩策略",
+      "kind": "detail",
+      "course": "cloud",
+      "parent": "cloud.autoscaling",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "阈值",
+        "预测"
+      ],
+      "source_refs": [
+        "cloud_aws"
+      ]
+    },
+    {
+      "id": "cloud.scheduling",
+      "label": "调度",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.resource",
+      "origin": "refined",
+      "original_labels": [
+        "调度策略"
+      ],
+      "aliases": [
+        "调度算法"
+      ],
+      "source_refs": [
+        "cloud_aws"
+      ]
+    },
+    {
+      "id": "cloud.resource_isolation",
+      "label": "资源隔离",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.resource",
+      "origin": "refined",
+      "original_labels": [
+        "隔离技术"
+      ],
+      "aliases": [
+        "隔离"
+      ],
+      "source_refs": [
+        "cloud_aws"
+      ]
+    },
+    {
+      "id": "cloud.qos",
+      "label": "QoS",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.resource",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "服务质量"
+      ],
+      "source_refs": [
+        "cloud_aws"
+      ]
+    },
+    {
+      "id": "cloud.capacity_planning",
+      "label": "容量规划",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.resource",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Capacity Planning"
+      ],
+      "source_refs": [
+        "cloud_sre"
+      ]
+    },
+    {
+      "id": "cloud.billing",
+      "label": "计费",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.resource",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "按量付费"
+      ],
+      "source_refs": [
+        "cloud_aws"
+      ]
+    },
+    {
+      "id": "cloud.utilization",
+      "label": "高设备利用率",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.resource",
+      "origin": "retained",
+      "original_labels": [
+        "高设备利用率"
+      ],
+      "aliases": [
+        "利用率"
+      ],
+      "source_refs": [
+        "cloud_aws"
+      ]
+    },
+    {
+      "id": "cloud.overcommit",
+      "label": "资源超卖",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.resource",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Overcommit"
+      ],
+      "source_refs": [
+        "cloud_aws"
+      ]
+    },
+    {
+      "id": "cloud.consensus",
+      "label": "分布式协调与共识",
+      "kind": "module",
+      "course": "cloud",
+      "parent": "course.cloud",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "cloud_raft",
+        "cloud_sre"
+      ]
+    },
+    {
+      "id": "cloud.distributed_coordination",
+      "label": "分布式协调",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.consensus",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "cloud_raft"
+      ]
+    },
+    {
+      "id": "cloud.consistency_model",
+      "label": "分布式一致性模型",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.consensus",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "线性一致性",
+        "最终一致性"
+      ],
+      "source_refs": [
+        "cloud_raft"
+      ]
+    },
+    {
+      "id": "cloud.paxos",
+      "label": "Paxos",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.consensus",
+      "origin": "refined",
+      "original_labels": [
+        "Paxos算法"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "cloud_raft"
+      ]
+    },
+    {
+      "id": "cloud.raft",
+      "label": "Raft",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.consensus",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "cloud_raft"
+      ]
+    },
+    {
+      "id": "cloud.raft_log",
+      "label": "日志复制",
+      "kind": "detail",
+      "course": "cloud",
+      "parent": "cloud.raft",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Log Replication"
+      ],
+      "source_refs": [
+        "cloud_raft"
+      ]
+    },
+    {
+      "id": "cloud.distributed_lock",
+      "label": "分布式锁",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.consensus",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "cloud_raft"
+      ]
+    },
+    {
+      "id": "cloud.leader_election",
+      "label": "选主",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.consensus",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Leader Election"
+      ],
+      "source_refs": [
+        "cloud_raft"
+      ]
+    },
+    {
+      "id": "cloud.service_registry",
+      "label": "服务注册",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.consensus",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "注册中心"
+      ],
+      "source_refs": [
+        "cloud_sre"
+      ]
+    },
+    {
+      "id": "cloud.zookeeper",
+      "label": "ZooKeeper",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.consensus",
+      "origin": "refined",
+      "original_labels": [
+        "ZooKeeper（对应Google Chubby）"
+      ],
+      "aliases": [
+        "Chubby"
+      ],
+      "source_refs": [
+        "cloud_raft"
+      ]
+    },
+    {
+      "id": "cloud.security",
+      "label": "云安全",
+      "kind": "module",
+      "course": "cloud",
+      "parent": "course.cloud",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "cloud_nist",
+        "cloud_aws"
+      ]
+    },
+    {
+      "id": "cloud.cloud_security",
+      "label": "云安全体系",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.security",
+      "origin": "refined",
+      "original_labels": [
+        "安全管理"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "cloud_aws"
+      ]
+    },
+    {
+      "id": "cloud.iam",
+      "label": "IAM",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.security",
+      "origin": "refined",
+      "original_labels": [
+        "访问控制"
+      ],
+      "aliases": [
+        "身份与访问管理"
+      ],
+      "source_refs": [
+        "cloud_aws"
+      ]
+    },
+    {
+      "id": "cloud.auth",
+      "label": "认证与授权",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.security",
+      "origin": "refined",
+      "original_labels": [
+        "认证空间",
+        "HTTP认证"
+      ],
+      "aliases": [
+        "Authentication",
+        "Authorization"
+      ],
+      "source_refs": [
+        "cloud_aws"
+      ]
+    },
+    {
+      "id": "cloud.kms",
+      "label": "密钥管理",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.security",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "KMS"
+      ],
+      "source_refs": [
+        "cloud_aws"
+      ]
+    },
+    {
+      "id": "cloud.encryption",
+      "label": "云数据加密",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.security",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "云加密"
+      ],
+      "source_refs": [
+        "cloud_aws"
+      ]
+    },
+    {
+      "id": "cloud.privacy",
+      "label": "隐私与合规",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.security",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Compliance"
+      ],
+      "source_refs": [
+        "cloud_aws"
+      ]
+    },
+    {
+      "id": "cloud.zero_trust",
+      "label": "零信任",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.security",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Zero Trust"
+      ],
+      "source_refs": [
+        "cloud_aws"
+      ]
+    },
+    {
+      "id": "cloud.audit",
+      "label": "云安全审计",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.security",
+      "origin": "refined",
+      "original_labels": [
+        "审计服务"
+      ],
+      "aliases": [
+        "云审计"
+      ],
+      "source_refs": [
+        "cloud_aws"
+      ]
+    },
+    {
+      "id": "cloud.supply_chain",
+      "label": "供应链安全",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.security",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Supply Chain"
+      ],
+      "source_refs": [
+        "cloud_aws"
+      ]
+    },
+    {
+      "id": "cloud.reliability",
+      "label": "可靠性与运维",
+      "kind": "module",
+      "course": "cloud",
+      "parent": "course.cloud",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "cloud_sre",
+        "cloud_aws"
+      ]
+    },
+    {
+      "id": "cloud.availability",
+      "label": "服务可用性",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.reliability",
+      "origin": "refined",
+      "original_labels": [
+        "高可用性"
+      ],
+      "aliases": [
+        "高可用性"
+      ],
+      "source_refs": [
+        "cloud_sre"
+      ]
+    },
+    {
+      "id": "cloud.sla",
+      "label": "SLA/SLO",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.reliability",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "服务等级"
+      ],
+      "source_refs": [
+        "cloud_sre"
+      ]
+    },
+    {
+      "id": "cloud.disaster_recovery",
+      "label": "容灾",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.reliability",
+      "origin": "refined",
+      "original_labels": [
+        "容灾备份"
+      ],
+      "aliases": [
+        "DR"
+      ],
+      "source_refs": [
+        "cloud_sre"
+      ]
+    },
+    {
+      "id": "cloud.backup",
+      "label": "备份",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.reliability",
+      "origin": "refined",
+      "original_labels": [
+        "冗余备份",
+        "数据备份"
+      ],
+      "aliases": [
+        "Backup"
+      ],
+      "source_refs": [
+        "cloud_sre"
+      ]
+    },
+    {
+      "id": "cloud.monitoring",
+      "label": "监控",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.reliability",
+      "origin": "refined",
+      "original_labels": [
+        "监控服务"
+      ],
+      "aliases": [
+        "Monitoring"
+      ],
+      "source_refs": [
+        "cloud_sre"
+      ]
+    },
+    {
+      "id": "cloud.logging",
+      "label": "日志",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.reliability",
+      "origin": "refined",
+      "original_labels": [
+        "复制的日志"
+      ],
+      "aliases": [
+        "Log"
+      ],
+      "source_refs": [
+        "cloud_sre"
+      ]
+    },
+    {
+      "id": "cloud.tracing",
+      "label": "分布式追踪",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.reliability",
+      "origin": "refined",
+      "original_labels": [
+        "Dapper监控系统简介"
+      ],
+      "aliases": [
+        "Tracing"
+      ],
+      "source_refs": [
+        "cloud_sre"
+      ]
+    },
+    {
+      "id": "cloud.observability",
+      "label": "可观测性",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.reliability",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Observability"
+      ],
+      "source_refs": [
+        "cloud_sre"
+      ]
+    },
+    {
+      "id": "cloud.chaos_engineering",
+      "label": "混沌工程",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.reliability",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Chaos Engineering"
+      ],
+      "source_refs": [
+        "cloud_sre"
+      ]
+    },
+    {
+      "id": "cloud.release_strategy",
+      "label": "发布策略",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.reliability",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "灰度发布"
+      ],
+      "source_refs": [
+        "cloud_sre"
+      ]
+    },
+    {
+      "id": "cloud.platform",
+      "label": "云平台与边缘",
+      "kind": "module",
+      "course": "cloud",
+      "parent": "course.cloud",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "cloud_openstack",
+        "cloud_aws",
+        "cloud_hadoop"
+      ]
+    },
+    {
+      "id": "cloud.openstack",
+      "label": "OpenStack",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.platform",
+      "origin": "refined",
+      "original_labels": [
+        "OpenStack是什么"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "cloud_openstack"
+      ]
+    },
+    {
+      "id": "cloud.aws",
+      "label": "AWS",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.platform",
+      "origin": "refined",
+      "original_labels": [
+        "3.Amazon云计算AWS"
+      ],
+      "aliases": [
+        "Amazon Web Services"
+      ],
+      "source_refs": [
+        "cloud_aws"
+      ]
+    },
+    {
+      "id": "cloud.azure",
+      "label": "Azure",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.platform",
+      "origin": "refined",
+      "original_labels": [
+        "Windows Azure概述"
+      ],
+      "aliases": [
+        "Microsoft Azure"
+      ],
+      "source_refs": [
+        "cloud_aws"
+      ]
+    },
+    {
+      "id": "cloud.gcp",
+      "label": "Google Cloud",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.platform",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "GCP"
+      ],
+      "source_refs": [
+        "cloud_aws"
+      ]
+    },
+    {
+      "id": "cloud.aliyun",
+      "label": "阿里云",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.platform",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "cloud_aws"
+      ]
+    },
+    {
+      "id": "cloud.hadoop_ecosystem",
+      "label": "Hadoop 生态",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.platform",
+      "origin": "refined",
+      "original_labels": [
+        "Hive",
+        "Pig",
+        "Oozie",
+        "Flume"
+      ],
+      "aliases": [
+        "Hive",
+        "HBase",
+        "Pig",
+        "Oozie"
+      ],
+      "source_refs": [
+        "cloud_hadoop"
+      ]
+    },
+    {
+      "id": "cloud.cloud_database",
+      "label": "云数据库",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.platform",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "DBaaS"
+      ],
+      "source_refs": [
+        "cloud_aws"
+      ]
+    },
+    {
+      "id": "cloud.edge_computing",
+      "label": "边缘计算",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.platform",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Edge Computing"
+      ],
+      "source_refs": [
+        "cloud_aws"
+      ]
+    },
+    {
+      "id": "cloud.cloud_edge",
+      "label": "云边协同",
+      "kind": "concept",
+      "course": "cloud",
+      "parent": "cloud.platform",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "cloud_aws"
+      ]
+    }
+  ],
+  "summary": {
+    "course": {
+      "id": "cloud",
+      "label": "云计算",
+      "domain": "software",
+      "color_dark": "#9fc3d8",
+      "color_light": "#3f6578"
+    },
+    "modules": 11,
+    "knowledge_points": 119,
+    "details": 4,
+    "from_svg": 56,
+    "added": 63,
+    "per_module": [
+      {
+        "module": "cloud.intro",
+        "label": "云计算概述与体系结构",
+        "points": 11
+      },
+      {
+        "module": "cloud.virtualization",
+        "label": "虚拟化技术",
+        "points": 13
+      },
+      {
+        "module": "cloud.container",
+        "label": "容器与云原生",
+        "points": 12
+      },
+      {
+        "module": "cloud.storage",
+        "label": "云存储",
+        "points": 15
+      },
+      {
+        "module": "cloud.compute",
+        "label": "分布式计算与大数据",
+        "points": 13
+      },
+      {
+        "module": "cloud.network",
+        "label": "云网络",
+        "points": 8
+      },
+      {
+        "module": "cloud.resource",
+        "label": "资源管理与调度",
+        "points": 10
+      },
+      {
+        "module": "cloud.consensus",
+        "label": "分布式协调与共识",
+        "points": 9
+      },
+      {
+        "module": "cloud.security",
+        "label": "云安全",
+        "points": 9
+      },
+      {
+        "module": "cloud.reliability",
+        "label": "可靠性与运维",
+        "points": 10
+      },
+      {
+        "module": "cloud.platform",
+        "label": "云平台与边缘",
+        "points": 9
+      }
+    ],
+    "errors": []
+  },
+  "stats_delta": {
+    "courses": "+1 (10→11)",
+    "modules": "+11 (101→112)",
+    "knowledge_points": "+119 (1019→1138)",
+    "hierarchy_links": "+130 (1120→1250)",
+    "graph_nodes": "+131 (1130→1261)",
+    "relations": "本阶段不新增（1169 保持不变）"
+  }
+}

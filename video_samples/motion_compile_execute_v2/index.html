@@ -1,0 +1,1177 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>从 C 源程序到机器执行</title>
+<style>
+  @font-face{font-family:"NotoSC";src:url("fonts/NotoSansSC-VF.ttf") format("truetype");font-weight:100 900;font-display:block}
+  @font-face{font-family:"Space";src:url("fonts/SpaceGrotesk.ttf") format("truetype");font-weight:300 700;font-display:block}
+  @font-face{font-family:"Mono";src:url("fonts/JetBrainsMono.ttf") format("truetype");font-weight:100 800;font-display:block}
+  html,body{margin:0;background:#050608;overflow:hidden}
+  canvas{display:block}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script type="module" src="./preview.js"></script>
+<script type="module">
+import { DUR, SHOTS } from './timeline.js';
+import { NODES, EDGES } from './graph-data.js';
+import { clamp, lerp, seg, ease, stageSize, setupCanvas, loadFonts } from './motion.js';
+
+const { W, H } = stageSize();
+const ctx = setupCanvas(document.getElementById('c'), W, H);
+const U = Math.min(W, H) / 1080;
+
+const C = {
+  bg: '#050608', ink: '#F4F5F7', sub: '#98A2AE', mute: '#56616D',
+  accent: '#7DD3FC', accentLo: '#2D7A95', data: '#E7C27D', dataLo: '#8C6A34',
+  line: '#7DD3FC', panel: '#0A0E14',
+};
+const F = {
+  sc: (w, s) => `${w} ${s}px "NotoSC", "Microsoft YaHei", sans-serif`,
+  space: (w, s) => `${w} ${s}px "Space", "Arial", sans-serif`,
+  mono: (w, s) => `${w} ${s}px "Mono", "Consolas", monospace`,
+};
+
+function alpha(hex, a) {
+  const n = parseInt(hex.slice(1), 16);
+  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+}
+function rr(x, y, w, h, r, fill, stroke, lw = 1, a = 1) {
+  ctx.save();
+  ctx.globalAlpha *= a;
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
+  if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+  if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+  ctx.restore();
+}
+function txt(s, x, y, o = {}) {
+  const { size = 32, weight = 500, fam = 'sc', color = C.ink, align = 'left', a = 1, glow = 0, baseline = 'alphabetic' } = o;
+  ctx.save();
+  ctx.globalAlpha *= a;
+  ctx.font = F[fam](weight, size);
+  ctx.fillStyle = color;
+  ctx.textAlign = align;
+  ctx.textBaseline = baseline;
+  if (glow) { ctx.shadowColor = color; ctx.shadowBlur = glow; }
+  ctx.fillText(s, x, y);
+  ctx.restore();
+}
+function label(s, x, y, o = {}) {
+  txt(s, x, y, { size: o.size || 12, weight: 500, fam: 'mono', color: o.color || C.mute, align: o.align || 'left', a: o.a == null ? 1 : o.a, baseline: 'alphabetic' });
+}
+function line(x1, y1, x2, y2, o = {}) {
+  ctx.save();
+  ctx.globalAlpha *= o.a == null ? 1 : o.a;
+  ctx.strokeStyle = o.color || C.accent;
+  ctx.lineWidth = o.w || 1;
+  ctx.lineCap = 'round';
+  ctx.setLineDash(o.dash || []);
+  if (o.glow) { ctx.shadowColor = o.color || C.accent; ctx.shadowBlur = o.glow; }
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.restore();
+}
+function bez(p0, p1, p2, p3, o = {}) {
+  ctx.save();
+  ctx.globalAlpha *= o.a == null ? 1 : o.a;
+  ctx.strokeStyle = o.color || C.accent;
+  ctx.lineWidth = o.w || 1;
+  ctx.setLineDash(o.dash || []);
+  if (o.glow) { ctx.shadowColor = o.color || C.accent; ctx.shadowBlur = o.glow; }
+  ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.bezierCurveTo(p1[0], p1[1], p2[0], p2[1], p3[0], p3[1]); ctx.stroke();
+  ctx.restore();
+}
+function orb(x, y, r, color, a = 1, glow = 12) {
+  ctx.save();
+  ctx.globalAlpha *= a;
+  ctx.globalCompositeOperation = 'lighter';
+  const g = ctx.createRadialGradient(x, y, 0, x, y, r * 5.2);
+  g.addColorStop(0, alpha(color, .95));
+  g.addColorStop(.23, alpha(color, .48));
+  g.addColorStop(1, alpha(color, 0));
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r * 5.2, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  if (glow) { ctx.shadowColor = color; ctx.shadowBlur = glow; ctx.fill(); }
+  ctx.restore();
+}
+function dot(x, y, r, color, a = 1) {
+  ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+}
+function bg(t) {
+  ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
+  const lx = 960 + Math.sin(t * .055) * 310, ly = 380 + Math.cos(t * .041) * 110;
+  const g = ctx.createRadialGradient(lx, ly, 0, lx, ly, 900);
+  g.addColorStop(0, alpha('#173849', .32)); g.addColorStop(.45, alpha('#0B1B25', .15)); g.addColorStop(1, alpha(C.bg, 0));
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  const v = ctx.createRadialGradient(W / 2, H / 2, 280, W / 2, H / 2, 1150);
+  v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.72)');
+  ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+}
+function scrimLeft() {
+  const g = ctx.createLinearGradient(0, 0, 780, 0);
+  g.addColorStop(0, 'rgba(5,6,8,.92)'); g.addColorStop(.66, 'rgba(5,6,8,.55)'); g.addColorStop(1, 'rgba(5,6,8,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 900, H);
+}
+function scrimBottom() {
+  const g = ctx.createLinearGradient(0, 820, 0, H);
+  g.addColorStop(0, 'rgba(5,6,8,0)'); g.addColorStop(.62, 'rgba(5,6,8,.72)'); g.addColorStop(1, 'rgba(5,6,8,.96)');
+  ctx.fillStyle = g; ctx.fillRect(0, 800, W, H - 800);
+}
+
+/* ---------- knowledge graph as a continuous stage ---------- */
+const POS = NODES.map((_, i) => {
+  const a = -Math.PI * .58 + i * .47;
+  const r = 96 + i * 7.25;
+  return [960 + Math.cos(a) * r * 1.40, 500 + Math.sin(a) * r * .66];
+});
+function range(a, b) { return Array.from({ length: b - a + 1 }, (_, i) => a + i); }
+function graphSpec(t) {
+  if (t < 12.5) return { fx: 960, fy: 500, s: 1.0, active: new Set(range(0, 3)), base: .20, hot: .46 };
+  if (t < 37.5) {
+    const ids = range(0, 3);
+    return { fx: avg(ids, 0), fy: avg(ids, 1), s: 1.42, active: new Set(ids), base: .10, hot: .30 };
+  }
+  if (t < 62.5) {
+    const ids = range(4, 10);
+    return { fx: avg(ids, 0), fy: avg(ids, 1), s: 1.42, active: new Set(ids), base: .09, hot: .28 };
+  }
+  if (t < 87.5) {
+    const ids = range(11, 21);
+    return { fx: avg(ids, 0), fy: avg(ids, 1), s: 1.40, active: new Set(ids), base: .085, hot: .27 };
+  }
+  if (t < 112.5) {
+    const ids = range(20, 36);
+    return { fx: avg(ids, 0), fy: avg(ids, 1), s: 1.38, active: new Set(ids), base: .08, hot: .26 };
+  }
+  if (t < 137.5) {
+    const ids = range(35, 40);
+    return { fx: avg(ids, 0), fy: avg(ids, 1), s: 1.46, active: new Set(ids), base: .075, hot: .26 };
+  }
+  if (t < 155) {
+    const ids = range(39, 44);
+    return { fx: avg(ids, 0), fy: avg(ids, 1), s: 1.46, active: new Set(ids), base: .075, hot: .25 };
+  }
+  if (t < 172.5) {
+    const ids = range(45, 51);
+    return { fx: avg(ids, 0), fy: avg(ids, 1), s: 1.48, active: new Set(ids), base: .07, hot: .24 };
+  }
+  if (t < 202.5) {
+    const ids = range(52, 78);
+    return { fx: avg(ids, 0), fy: avg(ids, 1), s: 1.46, active: new Set(ids), base: .065, hot: .22 };
+  }
+  if (t < 240) {
+    const ids = range(52, 78);
+    return { fx: avg(ids, 0), fy: avg(ids, 1), s: 1.40, active: new Set(ids), base: .08, hot: .26 };
+  }
+  if (t < 275) {
+    const ids = range(62, 78);
+    return { fx: avg(ids, 0), fy: avg(ids, 1), s: 1.42, active: new Set(ids), base: .08, hot: .26 };
+  }
+  if (t < 290) {
+    const ids = range(75, 78);
+    return { fx: avg(ids, 0), fy: avg(ids, 1), s: 1.50, active: new Set(ids), base: .08, hot: .28 };
+  }
+  return { fx: 960, fy: 500, s: 1.0, active: new Set(range(0, 78)), base: .16, hot: .36 };
+}
+function avg(ids, dim) { return ids.reduce((s, i) => s + POS[i][dim], 0) / ids.length; }
+function project(p, spec) {
+  return [W / 2 + (p[0] - spec.fx) * spec.s, H / 2 + (p[1] - spec.fy) * spec.s];
+}
+function drawGraph(t) {
+  const spec = graphSpec(t);
+  const P = POS.map(p => project(p, spec));
+  ctx.save();
+  for (const e of EDGES) {
+    const a = P[e.s], b = P[e.t];
+    if ((a[0] < -80 && b[0] < -80) || (a[0] > W + 80 && b[0] > W + 80)) continue;
+    const hot = spec.active.has(e.s) || spec.active.has(e.t);
+    const dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy) || 1;
+    const mx = (a[0] + b[0]) / 2 - dy / len * (18 + (e.s * 7 + e.t * 11) % 34);
+    const my = (a[1] + b[1]) / 2 + dx / len * (18 + (e.s * 5 + e.t * 3) % 34);
+    ctx.globalAlpha = hot ? spec.hot * .50 : spec.base * .035;
+    ctx.strokeStyle = hot ? C.accent : C.ink;
+    ctx.lineWidth = hot ? 1.25 : .45;
+    ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.quadraticCurveTo(mx, my, b[0], b[1]); ctx.stroke();
+  }
+  for (let i = 0; i < NODES.length; i++) {
+    const [x, y] = P[i];
+    if (x < -30 || x > W + 30 || y < -30 || y > H + 30) continue;
+    const hot = spec.active.has(i);
+    dot(x, y, hot ? 3.2 : 1.55, hot ? C.accent : alpha(C.ink, .22), hot ? .9 : Math.max(.16, spec.base * 2.2));
+    if (hot) {
+      ctx.save(); ctx.globalAlpha = .24; ctx.strokeStyle = C.accent; ctx.lineWidth = .9;
+      ctx.beginPath(); ctx.arc(x, y, 9.5, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+    }
+  }
+  ctx.restore();
+}
+function centerScrim(a = .48) {
+  const g = ctx.createRadialGradient(1000, 500, 130, 1000, 500, 900);
+  g.addColorStop(0, `rgba(5,6,8,${a})`); g.addColorStop(.62, `rgba(5,6,8,${a * .55})`); g.addColorStop(1, 'rgba(5,6,8,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+}
+
+/* ---------- shared chrome ---------- */
+function chrome(t) {
+  label('COMPILE / EXECUTE  ·  01', 120, 82, { color: alpha(C.ink, .42), size: 11 });
+  label('79 MEMBERS  ·  88 RELATIONS', W - 120, 82, { align: 'right', color: alpha(C.ink, .35), size: 11 });
+  line(120, 104, W - 120, 104, { color: alpha(C.ink, .12), a: 1, w: 1 });
+}
+const SUBS = [
+  [0.8, 5.8, '一行 C，最后怎么会变成 CPU 里的一次加法？'],
+  [6.0, 11.6, '同一份意义，要穿过很多次表示。'],
+  [12.8, 19.6, '预处理先把宏展开，得到一个翻译单元。'],
+  [20.0, 27.2, '两个源文件分别编译，各自成为独立输入。'],
+  [27.6, 36.4, '它们暂时不知道彼此，链接时才相遇。'],
+  [38.0, 45.4, '词法规则可以先写成正则表达式。'],
+  [45.8, 53.2, '正则变成 NFA，子集构造再把它确定化。'],
+  [53.6, 61.6, 'DFA 逐字符扫描，词素被识别成记号。'],
+  [63.0, 70.4, '语法分析按文法把记号组织成树。'],
+  [70.8, 79.0, '树里保留结构，AST 抽掉语法细节。'],
+  [79.4, 86.8, '语义分析确认：int + int 仍是 int。'],
+  [88.0, 95.2, 'AST 降成三地址代码：t0 = x + y。'],
+  [95.6, 103.2, '这个函数没有分支，控制流图只有一个基本块。'],
+  [103.6, 111.6, '活跃变量与寄存器分配，把 x/y 放进 a0/a1。'],
+  [113.0, 120.4, 'ISA 约束下，IR 选成一条 add 指令。'],
+  [120.8, 128.8, '32 位字段拼成机器码 0x00B50533。'],
+  [129.2, 136.4, '汇编器把指令装进目标文件的节。'],
+  [138.0, 144.8, '链接器先解析符号：U add 对上 T add。'],
+  [145.2, 153.8, '重定位补上地址，可执行文件成形。'],
+  [155.6, 162.4, '装载器建立进程地址空间。'],
+  [162.8, 171.2, 'MMU 查页表：虚拟地址变成物理地址。'],
+  [172.8, 178.8, 'CPU 由控制单元和数据通路组成。'],
+  [179.2, 184.6, 'PC 取指，译码器拆出字段，寄存器堆送操作数。'],
+  [185.0, 194.6, 'a0=3，a1=4；ALU 里发生一次真正的加法。'],
+  [195.0, 201.4, '7 写回 a0；ret 用 ra 回到 main，进程退出 7。'],
+  [202.8, 210.5, '把 CPU 拆开：控制单元 + 数据通路。'],
+  [211.0, 219.0, '数据通路：PC、指令存储器、寄存器堆、ALU。'],
+  [219.5, 228.0, '控制单元读操作码，发出控制信号。'],
+  [228.5, 239.0, '时钟让所有寄存器按同一节拍工作。'],
+  [240.5, 248.0, 'ALU 不只做加法，还要做逻辑运算和选择。'],
+  [248.5, 256.0, '多个全加器串起来，完成多位加法。'],
+  [256.5, 264.5, '半加器：异或得和位，与门得进位位。'],
+  [265.0, 274.0, '布尔代数把门电路变成可推导的逻辑函数。'],
+  [275.5, 282.5, '寄存器由 D 触发器组成，在时钟边沿采样。'],
+  [283.0, 289.5, '建立时间限制时钟周期；频率不能无限提高。'],
+  [290.5, 298.0, '编译改变表示，硬件保留意义。'],
+];
+function drawSubs(t) {
+  scrimBottom();
+  for (const [a, b, s] of SUBS) {
+    const k = Math.min(ease.outCubic(seg(t, a, a + .35)), 1 - ease.inCubic(seg(t, b - .35, b)));
+    if (k <= .01) continue;
+    txt(s, W / 2, 1000, { size: 40, weight: 500, color: C.ink, align: 'center', glow: 18, a: .94 * k });
+    line(760, 1038, 1160, 1038, { color: alpha(C.data, .28), w: 1, a: .8 * k });
+  }
+}
+function sectionHead(zh, en, sub = '') {
+  label(en, 120, 174, { size: 11, color: alpha(C.accent, .68) });
+  txt(zh, 116, 238, { size: 50, weight: 800, color: C.ink, glow: 5 });
+  if (sub) txt(sub, 120, 274, { size: 17, weight: 400, color: C.sub, a: .8 });
+}
+function shotAlpha(t, t0, t1) {
+  // overlap: the old scene is still readable while the next one comes up
+  const inn = ease.outCubic(seg(t, t0 - .35, t0 + .25));
+  const out = 1 - ease.inCubic(seg(t, t1 - .25, t1 + .35));
+  return Math.min(inn, out);
+}
+function boundaryFx(t) {
+  for (let i = 1; i < SHOTS.length; i++) {
+    const d = Math.abs(t - SHOTS[i].t0);
+    if (d > .5) continue;
+    const k = 1 - d / .5;
+    const g = ctx.createRadialGradient(W / 2, H / 2, 80, W / 2, H / 2, 1050);
+    g.addColorStop(0, alpha(C.accent, .13 * k)); g.addColorStop(.55, alpha(C.accent, .045 * k)); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  }
+}
+function panel(x, y, w, h, r = 12, accent = C.accent, a = 1) {
+  const g = ctx.createLinearGradient(x, y, x, y + h);
+  g.addColorStop(0, 'rgba(13,19,27,.88)'); g.addColorStop(1, 'rgba(7,10,15,.82)');
+  rr(x, y, w, h, r, g, alpha(accent, .25), 1, a);
+  line(x + 16, y + 1, x + w - 16, y + 1, { color: alpha(accent, .38), w: 1, a: a * .85 });
+}
+
+/* ---------- frame 1 · hook ---------- */
+function hook(t) {
+  scrimLeft();
+  label('A C PROGRAM’S JOURNEY', 120, 190, { size: 12, color: alpha(C.accent, .7) });
+  txt('从一行 C', 116, 334, { size: 112, weight: 900, color: C.ink, glow: 8, a: .96 });
+  txt('到一次加法', 116, 450, { size: 112, weight: 900, color: C.data, glow: 12, a: .98 });
+  txt('同一份意义，换了很多次表示。', 120, 518, { size: 30, weight: 400, color: C.sub, a: .9 });
+  // code card
+  panel(120, 598, 650, 250, 14, C.data, .96);
+  label('main.c', 148, 634, { size: 12, color: alpha(C.data, .75) });
+  label('C  /  SOURCE', 742, 634, { size: 10, color: alpha(C.ink, .28), align: 'right' });
+  ctx.save();
+  ctx.font = F.mono(500, 43); ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+  let codeX = 148;
+  for (const [s, color, glow] of [['return add(', C.ink, 4], ['3', C.data, 14], [', ', C.ink, 0], ['4', C.accent, 14], [');', C.ink, 0]]) {
+    ctx.fillStyle = color; ctx.shadowColor = color; ctx.shadowBlur = glow;
+    ctx.fillText(s, codeX, 705);
+    codeX += ctx.measureText(s).width;
+  }
+  ctx.restore();
+  txt('两个值，最终会在 ALU 里相遇。', 148, 804, { size: 17, weight: 400, color: C.sub, a: .78 });
+  // a single light thread from code into the graph
+  bez([780, 670], [860, 560], [900, 500], [1010, 470], { color: alpha(C.data, .32), w: 1.2, a: .85, glow: 10 });
+  orb(780, 670, 2.4, C.data, .8, 8);
+}
+
+/* ---------- frame 2 · same object, next representation ---------- */
+function chip(x, y, labelText, color, a = 1, w = 0) {
+  const width = w || Math.max(56, labelText.length * 15 + 28);
+  rr(x - width / 2, y - 22, width, 44, 8, 'rgba(8,12,18,.78)', alpha(color, .38), 1, a);
+  txt(labelText, x, y + 7, { size: 19, weight: 500, fam: 'mono', color, align: 'center', a });
+}
+function morph(t, u = t - 112.5) {
+  label('编译程序  /  编译前端 + 编译后端  /  指令选择', 120, 168, { size: 11, color: alpha(C.accent, .72) });
+  txt('对象没有消失', 116, 246, { size: 58, weight: 800, color: C.ink, glow: 6 });
+  txt('只是换了一种表示', 116, 312, { size: 52, weight: 300, color: C.sub, a: .92 });
+
+  // AST
+  label('AST  /  语法树', 430, 372, { size: 11, color: alpha(C.ink, .4), align: 'center' });
+  chip(430, 414, 'return', C.accent, .95);
+  chip(430, 502, '+', C.data, .95, 52);
+  line(430, 436, 430, 480, { color: alpha(C.accent, .45), w: 1.1 });
+  line(430, 480, 430, 480, { color: alpha(C.accent, .45), w: 1.1 });
+  line(430, 524, 332, 580, { color: alpha(C.accent, .4), w: 1.1 });
+  line(430, 524, 528, 580, { color: alpha(C.accent, .4), w: 1.1 });
+  orb(332, 590, 8, C.data, .95, 16);
+  orb(528, 590, 8, C.accent, .95, 16);
+  txt('x', 332, 626, { size: 18, weight: 600, fam: 'mono', color: C.data, align: 'center' });
+  txt('y', 528, 626, { size: 18, weight: 600, fam: 'mono', color: C.accent, align: 'center' });
+
+  // IR
+  label('IR  /  三地址代码', 790, 372, { size: 11, color: alpha(C.ink, .4), align: 'center' });
+  rr(640, 404, 390, 92, 10, 'rgba(9,14,20,.48)', alpha(C.accent, .18), 1, .9);
+  txt('t0', 674, 462, { size: 38, weight: 500, fam: 'mono', color: C.ink });
+  txt('=', 742, 462, { size: 38, weight: 400, fam: 'mono', color: C.sub });
+  txt('x', 790, 462, { size: 38, weight: 500, fam: 'mono', color: C.data, align: 'center', glow: 10 });
+  txt('+', 840, 462, { size: 38, weight: 400, fam: 'mono', color: C.sub, align: 'center' });
+  txt('y', 888, 462, { size: 38, weight: 500, fam: 'mono', color: C.accent, align: 'center', glow: 10 });
+
+  // instruction
+  label('MACHINE INSTRUCTION  /  RV32I', 1270, 372, { size: 11, color: alpha(C.ink, .4), align: 'center' });
+  rr(1080, 404, 380, 92, 10, 'rgba(9,14,20,.52)', alpha(C.data, .18), 1, .9);
+  txt('add', 1114, 462, { size: 38, weight: 600, fam: 'mono', color: C.accent });
+  txt('a0, a0, a1', 1210, 462, { size: 38, weight: 500, fam: 'mono', color: C.ink });
+  // identity lines
+  bez([332, 602], [332, 650], [700, 650], [758, 495], { color: alpha(C.data, .55), w: 1.35, dash: [5, 7], a: .95 });
+  bez([528, 602], [528, 674], [812, 674], [868, 495], { color: alpha(C.accent, .55), w: 1.35, dash: [5, 7], a: .95 });
+  bez([920, 470], [990, 470], [1040, 450], [1098, 450], { color: alpha(C.accent, .45), w: 1.1, dash: [4, 6], a: .85 });
+  label('x → a0', 1114, 528, { size: 10, color: alpha(C.data, .6) });
+  label('y → a1', 1114, 550, { size: 10, color: alpha(C.accent, .6) });
+
+  // registers
+  const rx = 1512;
+  label('REGISTER FILE', rx, 410, { size: 10, color: alpha(C.ink, .3) });
+  const rows = [[ 'a0', '3', C.data ], [ 'a1', '4', C.accent ]];
+  rows.forEach((r, i) => {
+    const y = 448 + i * 58;
+    line(rx, y, rx + 230, y, { color: alpha(C.ink, .1), w: 1 });
+    txt(r[0], rx, y + 27, { size: 17, weight: 500, fam: 'mono', color: r[2], a: .95 });
+    txt(r[1], rx + 230, y + 27, { size: 17, weight: 500, fam: 'mono', color: r[2], align: 'right', a: .95 });
+    orb(rx + 246, y + 20, 3, r[2], .8, 8);
+  });
+  label('a0 ← 3   a1 ← 4', rx, 580, { size: 10, color: alpha(C.ink, .32) });
+
+  label('0x00B50533  ·  32 BIT', 1270, 724, { size: 12, color: alpha(C.data, .55), align: 'center' });
+  line(1180, 742, 1360, 742, { color: alpha(C.data, .2), w: 1 });
+  const oa = ease.outCubic(seg(u, 15, 18));
+  if (oa > 0) {
+    panel(120, 760, 520, 150, 9, C.accent, oa * .9);
+    label('add.o  /  ET_REL', 144, 794, { size: 11, color: alpha(C.accent, .68), a: oa });
+    [['.text', '机器指令', C.accent], ['.symtab', 'T add', C.data], ['.strtab', '"add"', C.sub]].forEach((r, i) => {
+      const y = 824 + i * 26;
+      label(r[0], 144, y, { size: 10, color: alpha(r[2], .58), a: oa });
+      label(r[1], 270, y, { size: 10, color: alpha(C.ink, .48), a: oa });
+    });
+    label('汇编程序输出：代码与符号已经就位', 120, 938, { size: 10, color: alpha(C.ink, .30), a: oa });
+    label('目标文件节', 120, 958, { size: 10, color: alpha(C.accent, .38), a: oa });
+  }
+}
+
+/* ---------- frame 3 · instruction becomes a value ---------- */
+function fieldStrip(x, y, w, h) {
+  const fs = [['funct7', '0000000', 7, C.accent], ['rs2', '01011', 5, C.data], ['rs1', '01010', 5, C.data], ['funct3', '000', 3, C.ink], ['rd', '01010', 5, C.data], ['opcode / 操作码', '0110011', 7, C.accent]];
+  let cx = x;
+  for (const [n, v, bits, c] of fs) {
+    const ww = w * bits / 32;
+    rr(cx + 1, y, ww - 2, h, 5, 'rgba(10,16,24,.64)', alpha(c, .28), 1, .95);
+    label(n, cx + ww / 2, y + 22, { size: 10, color: alpha(c, .7), align: 'center' });
+    txt(v, cx + ww / 2, y + 48, { size: 15, weight: 500, fam: 'mono', color: c, align: 'center', a: .9 });
+    cx += ww;
+  }
+  label('0x00B50533', x + w + 26, y + 48, { size: 16, color: C.data });
+}
+function cpu(t, u = t - 172.5) {
+  label('RV32I  /  ISA  /  机器指令  /  ONE ADD', 120, 160, { size: 11, color: alpha(C.accent, .72) });
+  label('指令周期', 120, 126, { size: 10, color: alpha(C.ink, .32) });
+  txt('取指 · 译码 · 执行 · 写回', 116, 238, { size: 56, weight: 800, color: C.ink, glow: 6 });
+  fieldStrip(460, 286, 1080, 68);
+  // PC
+  rr(120, 430, 180, 104, 9, 'rgba(10,15,21,.7)', alpha(C.accent, .24), 1, .95);
+  label('PC', 146, 464, { size: 11, color: alpha(C.accent, .7) });
+  txt('0x10010', 146, 506, { size: 19, weight: 500, fam: 'mono', color: C.ink });
+  // IMEM
+  rr(360, 388, 280, 178, 9, 'rgba(10,15,21,.72)', alpha(C.accent, .28), 1, .96);
+  label('INSTRUCTION MEMORY / 指令存储器', 384, 422, { size: 9, color: alpha(C.accent, .65) });
+  txt('add a0, a0, a1', 384, 472, { size: 18, weight: 500, fam: 'mono', color: C.ink });
+  txt('0x00B50533', 384, 504, { size: 12, weight: 400, fam: 'mono', color: C.sub });
+  // decoder + control
+  rr(704, 388, 250, 178, 9, 'rgba(10,15,21,.70)', alpha(C.accent, .24), 1, .94);
+  label('DECODER / 译码器 / 指令译码', 728, 422, { size: 9, color: alpha(C.accent, .7) });
+  txt('opcode / fields', 728, 458, { size: 14, weight: 400, fam: 'mono', color: C.sub });
+  line(728, 480, 930, 480, { color: alpha(C.ink, .14), w: 1 });
+  txt('ADD', 728, 516, { size: 18, weight: 600, fam: 'mono', color: C.accent });
+  rr(704, 598, 250, 90, 9, 'rgba(10,15,21,.64)', alpha(C.data, .18), 1, .88);
+  label('CONTROL / 控制单元', 728, 632, { size: 10, color: alpha(C.data, .68) });
+  txt('读寄存器 · ALU op', 728, 662, { size: 12, weight: 400, fam: 'mono', color: C.sub });
+  // register file
+  rr(1016, 374, 300, 230, 9, 'rgba(10,15,21,.72)', alpha(C.data, .20), 1, .96);
+  label('REGISTER FILE / 寄存器堆', 1040, 408, { size: 9, color: alpha(C.data, .65) });
+  [['a0', u > 23 ? '7' : '3', C.data], ['a1', '4', C.accent], ['ra', '0x10004', C.sub]].forEach((r, i) => {
+    const y = 438 + i * 50;
+    txt(r[0], 1044, y + 18, { size: 16, weight: 500, fam: 'mono', color: r[2], a: .9 });
+    txt(r[1], 1280, y + 18, { size: 16, weight: 500, fam: 'mono', color: r[2], align: 'right', a: .9 });
+    line(1044, y + 30, 1288, y + 30, { color: alpha(C.ink, .1), w: 1 });
+  });
+  // ALU
+  rr(1396, 470, 280, 194, 28, 'rgba(10,15,21,.70)', alpha(C.accent, .34), 1.2, .98);
+  label('ALU', 1420, 506, { size: 12, color: alpha(C.accent, .75) });
+  txt('ADD', 1420, 538, { size: 18, weight: 600, fam: 'mono', color: C.ink });
+  orb(1570, 602, 7, C.data, .9, 18);
+  txt('7', 1570, 616, { size: 58, weight: 700, fam: 'mono', color: C.data, align: 'center', glow: 24 });
+  // wires
+  line(300, 482, 360, 482, { color: alpha(C.accent, .5), w: 1.6, glow: 8 });
+  line(640, 482, 704, 482, { color: alpha(C.accent, .45), w: 1.4 });
+  line(954, 470, 1016, 470, { color: alpha(C.data, .45), w: 1.3 });
+  bez([1300, 490], [1350, 500], [1360, 550], [1396, 550], { color: alpha(C.accent, .42), w: 1.4, glow: 8 });
+  bez([1300, 540], [1350, 550], [1360, 580], [1396, 580], { color: alpha(C.data, .42), w: 1.4, glow: 8 });
+  bez([1676, 548], [1740, 490], [1350, 370], [1300, 450], { color: alpha(C.ink, .22), w: 1.1, dash: [4, 6] });
+  line(829, 566, 829, 598, { color: alpha(C.data, .36), w: 1.1, dash: [4, 5] });
+  bez([954, 640], [1150, 640], [1200, 610], [1396, 610], { color: alpha(C.data, .30), w: 1.1, dash: [4, 6] });
+  label('ctrl', 1130, 626, { size: 9, color: alpha(C.data, .48) });
+  // pulse points
+  [420, 560, 760, 1100].forEach((x, i) => orb(x, 470 + (i % 2) * 10, 2.2, i % 2 ? C.data : C.accent, .85, 8));
+  // bit-level inset
+  label('4-BIT ADD  /  3 + 4 = 7  ·  示意', 120, 704, { size: 12, color: alpha(C.ink, .38) });
+  line(120, 720, 690, 720, { color: alpha(C.ink, .11), w: 1 });
+  const aBits = '0011', bBits = '0100', sBits = '0111';
+  for (let i = 0; i < 4; i++) {
+    const x = 140 + i * 128;
+    label(['bit3', 'bit2', 'bit1', 'bit0'][i], x + 36, 742, { size: 10, color: alpha(C.ink, .25), align: 'center' });
+    txt(aBits[i], x + 36, 770, { size: 17, weight: 500, fam: 'mono', color: C.data, align: 'center', a: .78 });
+    txt(bBits[i], x + 36, 802, { size: 17, weight: 500, fam: 'mono', color: C.accent, align: 'center', a: .78 });
+    txt(sBits[i], x + 36, 834, { size: 17, weight: 600, fam: 'mono', color: C.ink, align: 'center', a: .9 });
+    if (i > 0) line(x - 24, 816, x - 4, 816, { color: alpha(C.data, .22), w: 1 });
+  }
+  label('A  = 0011', 140, 890, { size: 11, color: alpha(C.data, .55) });
+  label('B  = 0100', 300, 890, { size: 11, color: alpha(C.accent, .55) });
+  label('S  = 0111', 460, 890, { size: 11, color: alpha(C.ink, .55) });
+
+  // CPU composition layer: the unit names are already in place; this bracket
+  // makes the containment explicit without turning the datapath into a slide.
+  const ca = Math.min(ease.outCubic(seg(u, 0, .9)), 1 - ease.inCubic(seg(u, 5.8, 7.2)));
+  if (ca > 0) {
+    ctx.save(); ctx.globalAlpha *= ca;
+    // corner marks, not a box around the whole screen
+    [[90, 368, 1, 1], [1700, 368, -1, 1], [90, 720, 1, -1], [1700, 720, -1, -1]].forEach(([x, y, dx, dy]) => {
+      line(x, y, x + 22 * dx, y, { color: alpha(C.accent, .55), w: 1.2 });
+      line(x, y, x, y + 22 * dy, { color: alpha(C.accent, .55), w: 1.2 });
+    });
+    label('CPU  /  简化单周期数据通路（示意）', 96, 348, { size: 11, color: alpha(C.accent, .65) });
+    label('控制单元', 704, 692, { size: 12, color: alpha(C.data, .62) });
+    line(704, 678, 954, 678, { color: alpha(C.data, .22), w: 1 });
+    label('数据通路', 1016, 726, { size: 12, color: alpha(C.accent, .62) });
+    line(1016, 712, 1676, 712, { color: alpha(C.accent, .22), w: 1 });
+    // clock waveform: one square wave, explicitly not a decorative scanline
+    const cy = 840, cw = 300;
+    label('时钟', 1016, 806, { size: 10, color: alpha(C.data, .52) });
+    ctx.strokeStyle = alpha(C.data, .42); ctx.lineWidth = 1.3; ctx.beginPath();
+    for (let i = 0; i < 6; i++) {
+      const x = 1060 + i * 46, y = cy - (i % 2 ? 22 : 0);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      ctx.lineTo(x + 23, y); ctx.lineTo(x + 23, cy - (i % 2 ? 0 : 22));
+    }
+    ctx.stroke();
+    label('一个边沿推进一拍', 1370, 842, { size: 10, color: alpha(C.ink, .34) });
+    ctx.restore();
+  }
+
+  // phase highlight + one travelling pulse
+  const fetch = u < 6, decode = u >= 6 && u < 13, exec = u >= 13 && u < 22.5, wb = u >= 22.5;
+  const hi = .32 + .10 * Math.sin(u * 3.2);
+  if (fetch) { rr(120, 430, 180, 104, 9, null, alpha(C.accent, hi), 1.4); rr(360, 388, 280, 178, 9, null, alpha(C.accent, hi), 1.4); }
+  if (decode) { rr(704, 388, 250, 178, 9, null, alpha(C.accent, hi), 1.4); rr(1016, 374, 300, 230, 9, null, alpha(C.data, hi), 1.4); }
+  if (exec) { rr(1396, 470, 280, 194, 28, null, alpha(C.data, hi + .12), 1.5); }
+  if (wb) {
+    bez([1676, 590], [1500, 660], [1370, 620], [1306, 460], { color: alpha(C.data, .55), w: 1.6, a: 1, glow: 10 });
+    orb(1306, 460, 4, C.data, .95, 16);
+    label('a0 ← 7', 1180, 342, { size: 11, color: alpha(C.data, .7) });
+  }
+  if (u > 25.5) {
+    txt('ret', 146, 610, { size: 18, weight: 600, fam: 'mono', color: C.accent, glow: 10 });
+    label('PC ← ra 0x10004', 146, 642, { size: 10, color: alpha(C.accent, .55) });
+    line(260, 584, 360, 534, { color: alpha(C.accent, .35), w: 1, dash: [4, 6] });
+  }
+  const px = fetch ? lerp(300, 360, seg(u, 0, 5.5)) : decode ? lerp(640, 704, seg(u, 6, 8)) : null;
+  if (px != null) orb(px, 482, 3, C.accent, .95, 12);
+  if (exec) {
+    const t1 = seg(u, 15, 18);
+    orb(lerp(1300, 1396, t1), 550, 3, C.data, .95, 12);
+  }
+}
+
+/* ---------- scenes between the three anchor frames ---------- */
+function monoParts(parts, x, y, size, a = 1) {
+  ctx.save();
+  ctx.globalAlpha *= a; ctx.font = F.mono(500, size); ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+  let cx = x;
+  for (const [s, color, glow = 0] of parts) {
+    ctx.fillStyle = color; ctx.shadowColor = color; ctx.shadowBlur = glow;
+    ctx.fillText(s, cx, y); cx += ctx.measureText(s).width;
+  }
+  ctx.restore();
+}
+function stateNode(x, y, text, color, a = 1, r = 27) {
+  ctx.save(); ctx.globalAlpha *= a;
+  ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(8,13,19,.82)'; ctx.fill();
+  ctx.strokeStyle = alpha(color, .55); ctx.lineWidth = 1.2; ctx.stroke();
+  txt(text, x, y + 6, { size: 16, weight: 500, fam: 'mono', color, align: 'center', a });
+  ctx.restore();
+}
+function treeNode(x, y, text, color, a = 1) {
+  const w = Math.max(44, text.length * 15 + 20);
+  rr(x - w / 2, y - 19, w, 38, 7, 'rgba(7,11,17,.82)', alpha(color, .36), 1, a);
+  txt(text, x, y + 6, { size: 15, weight: 500, fam: 'mono', color, align: 'center', a });
+}
+function arrow(x1, y1, x2, y2, color, a = 1, w = 1) {
+  line(x1, y1, x2, y2, { color, w, a });
+  const ang = Math.atan2(y2 - y1, x2 - x1), s = 7;
+  ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = color;
+  ctx.beginPath(); ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - Math.cos(ang - .5) * s, y2 - Math.sin(ang - .5) * s);
+  ctx.lineTo(x2 - Math.cos(ang + .5) * s, y2 - Math.sin(ang + .5) * s);
+  ctx.closePath(); ctx.fill(); ctx.restore();
+}
+
+function source(t) {
+  const u = t - 12.5, k = ease.outCubic(seg(u, 0, 1.5));
+  scrimLeft();
+  sectionHead('预处理', 'PREPROCESSING', '宏展开 · 翻译单元 · 分别编译');
+  panel(120, 330, 560, 300, 12, C.data, .94);
+  label('main.c', 146, 366, { size: 12, color: alpha(C.data, .72) });
+  label('C / SOURCE', 650, 366, { size: 10, color: alpha(C.ink, .3), align: 'right' });
+  const size = 23;
+  monoParts([['#define ', C.ink], ['A', C.data, 12], [' 3', C.ink]], 148, 414, size);
+  monoParts([['int add(int, int);', C.ink]], 148, 452, size);
+  monoParts([['int main(void) {', C.ink]], 148, 490, size);
+  const useA = seg(u, 3.2, 5.2) < .5;
+  monoParts([['    return add(', C.ink], [useA ? 'A' : '3', C.data, useA ? 12 : 8], [', ', C.ink], ['4', C.accent, 8], [');', C.ink]], 148, 528, size);
+  monoParts([['}', C.ink]], 148, 566, size);
+  // macro token travel
+  if (u > 2.2 && u < 6.2) {
+    const q = ease.inOutCubic(seg(u, 2.2, 5.2));
+    const x = lerp(408, 442, q), y = lerp(414, 528, q);
+    bez([408, 414], [430, 450], [420, 500], [442, 528], { color: alpha(C.data, .4), w: 1, a: .8 });
+    orb(x, y, 3.2, C.data, .95, 12);
+  }
+  // translation units split
+  const split = ease.outCubic(seg(u, 4.5, 7));
+  if (split > 0) {
+    panel(760 + (1 - split) * 80, 330, 440, 300, 12, C.accent, split * .9);
+    label('add.c', 786 + (1 - split) * 80, 366, { size: 12, color: alpha(C.accent, .72 * split) });
+    monoParts([['int add(int x, int y) {', C.ink]], 788 + (1 - split) * 80, 414, 20, split);
+    monoParts([['  return x + y;', C.ink]], 788 + (1 - split) * 80, 452, 20, split);
+    monoParts([['}', C.ink]], 788 + (1 - split) * 80, 490, 20, split);
+    label('翻译单元 1', 146, 656, { size: 10, color: alpha(C.data, .55), a: split });
+    label('翻译单元 2', 786 + (1 - split) * 80, 656, { size: 10, color: alpha(C.accent, .55), a: split });
+  }
+  // two objects
+  const ob = ease.outCubic(seg(u, 7, 9.5));
+  if (ob > 0) {
+    const objs = [[120, 'main.o'], [760, 'add.o']];
+    objs.forEach(([x, n], i) => {
+      const c = i ? C.accent : C.data;
+      rr(x, 750, 240, 96, 9, 'rgba(8,12,18,.82)', alpha(c, .30), 1, ob);
+      label(n, x + 18, 782, { size: 13, color: alpha(c, .78), a: ob });
+      label('可重定位目标文件', x + 18, 808, { size: 10, color: alpha(C.ink, .35), a: ob });
+      label('分别编译', x + 18, 830, { size: 9, color: alpha(C.ink, .28), a: ob });
+      bez([x + 240, 630], [x + 300, 670], [x + 220, 710], [x + 120, 750], { color: alpha(c, .25), w: 1, a: ob });
+    });
+  }
+}
+
+function lexer(t) {
+  const u = t - 37.5;
+  sectionHead('词法分析', 'LEXICAL ANALYSIS', '正则表达式 → NFA → 子集构造 → DFA → 记号');
+  const code = 'return x + y;';
+  monoParts([[code, C.ink]], 120, 352, 32);
+  const chars = [...code];
+  chars.forEach((ch, i) => {
+    const k = ease.outCubic(seg(u, .4 + i * .08, 1.4 + i * .08));
+    if (k <= .01) return;
+    txt(ch, 130 + i * 18.5, 404, { size: 14, weight: 400, fam: 'mono', color: alpha(C.accent, .5), a: k });
+  });
+  // regex label
+  label('RE  /  [a-z]+  |  \\+  |  ;', 820, 300, { size: 12, color: alpha(C.data, .62), a: ease.outCubic(seg(u, 1.5, 3)) });
+  // NFA
+  const na = ease.outCubic(seg(u, .4, 2.4)) * (1 - .75 * ease.outCubic(seg(u, 5, 8)));
+  if (na > .01) {
+    label('NFA', 890, 330, { size: 12, color: alpha(C.accent, .7), a: na });
+    stateNode(820, 410, 'q0', C.accent, na);
+    stateNode(950, 360, 'q1', C.accent, na);
+    stateNode(950, 460, 'q2', C.accent, na);
+    stateNode(1080, 410, 'q3', C.accent, na);
+    bez([845, 397], [880, 370], [905, 360], [923, 360], { color: alpha(C.accent, .35), w: 1, a: na });
+    bez([845, 423], [880, 450], [905, 460], [923, 460], { color: alpha(C.accent, .35), w: 1, a: na });
+    bez([977, 380], [1010, 390], [1035, 400], [1053, 405], { color: alpha(C.accent, .35), w: 1, a: na });
+    bez([977, 440], [1010, 430], [1035, 420], [1053, 415], { color: alpha(C.accent, .35), w: 1, a: na });
+  }
+  // subset construction
+  const sc = ease.outCubic(seg(u, 3.5, 5.5));
+  if (sc > 0) {
+    line(1120, 410, 1220, 410, { color: alpha(C.data, .4), w: 1.2, a: sc, dash: [4, 6] });
+    label('子集构造', 1140, 390, { size: 11, color: alpha(C.data, .62), a: sc });
+  }
+  // DFA
+  const da = ease.outCubic(seg(u, 5, 7.5));
+  if (da > 0) {
+    label('DFA', 1320, 330, { size: 12, color: alpha(C.data, .7), a: da });
+    stateNode(1250, 410, 'A', C.data, da);
+    stateNode(1380, 360, 'B', C.data, da);
+    stateNode(1380, 460, 'C', C.data, da);
+    arrow(1277, 410, 1350, 370, alpha(C.accent, .35), da);
+    arrow(1277, 420, 1350, 455, alpha(C.accent, .35), da);
+    arrow(1407, 365, 1407, 435, alpha(C.accent, .35), da);
+  }
+  // tokens
+  const toks = ['return', 'x', '+', 'y', ';'];
+  toks.forEach((s, i) => {
+    const k = ease.outCubic(seg(u, 7.5 + i * .5, 8.2 + i * .5));
+    if (k <= .01) return;
+    const x = 170 + i * 230;
+    const col = i === 0 ? C.accent : i === 2 || i === 4 ? C.sub : C.data;
+    chip(x, 650, s, col, k, Math.max(92, s.length * 22));
+    if (i < 4) line(x + 60, 650, x + 150, 650, { color: alpha(C.ink, .16), w: 1, a: k });
+  });
+  if (u > 7.5) {
+    label('词素', 166, 704, { size: 10, color: alpha(C.data, .45) });
+    label('记号', 166, 724, { size: 10, color: alpha(C.accent, .45) });
+  }
+  const mth = ease.outCubic(seg(u, 3.5, 5.5));
+  if (mth > 0) {
+    label('数学基础', 1480, 300, { size: 10, color: alpha(C.ink, .32), a: mth });
+    label('并运算', 1480, 326, { size: 11, color: alpha(C.data, .52), a: mth });
+    label('幂集', 1480, 350, { size: 11, color: alpha(C.data, .52), a: mth });
+    label('二元关系', 1480, 374, { size: 11, color: alpha(C.accent, .52), a: mth });
+  }
+}
+
+function parse(t) {
+  const u = t - 62.5;
+  sectionHead('语法分析', 'SYNTAX ANALYSIS', '文法 → 语法树 → AST → 语义检查');
+  const ga = ease.outCubic(seg(u, 0, 1.2));
+  panel(120, 320, 430, 190, 10, C.data, .85 * ga);
+  label('上下文无关文法  /  CFG  /  教学简化', 144, 350, { size: 10, color: alpha(C.data, .62), a: ga });
+  monoParts([['S → return E ;', C.ink]], 144, 394, 19, ga);
+  monoParts([['E → id + id', C.ink]], 144, 426, 19, ga);
+  label('只用于解释结构，不冒充完整 C 文法', 144, 470, { size: 11, color: alpha(C.ink, .32), a: ga });
+  // tokens
+  ['return', 'x', '+', 'y', ';'].forEach((s, i) => {
+    const k = ease.outCubic(seg(u, 1.2 + i * .4, 2 + i * .4));
+    if (k > .01) chip(180 + i * 86, 568, s, i === 0 ? C.accent : C.data, k, s.length * 13 + 20);
+  });
+  // parse tree
+  const tree = ease.outCubic(seg(u, .8, 6.5));
+  if (tree > 0) {
+    const cx = 830, top = 350;
+    treeNode(cx, top, 'S', C.accent, tree);
+    treeNode(670, 440, 'return', C.ink, tree);
+    treeNode(cx, 440, 'E', C.accent, tree);
+    treeNode(990, 440, ';', C.ink, tree);
+    treeNode(720, 535, 'id', C.data, tree);
+    treeNode(cx, 535, '+', C.data, tree);
+    treeNode(940, 535, 'id', C.accent, tree);
+    treeNode(650, 620, 'x', C.data, tree);
+    treeNode(940, 620, 'y', C.accent, tree);
+    [[cx, 370, 670, 420], [cx, 370, cx, 420], [cx, 370, 990, 420], [720, 460, 720, 514], [cx, 460, cx, 514], [940, 460, 940, 514], [720, 555, 650, 600], [940, 555, 940, 600]].forEach(([x1, y1, x2, y2], i) => arrow(x1, y1, x2, y2, alpha(C.ink, .18), tree * (i < 3 ? 1 : .8)));
+    label('语法树  /  有序树', 830, 672, { size: 10, color: alpha(C.ink, .38), align: 'center', a: tree });
+    label('递归定义', 720, 720, { size: 10, color: alpha(C.data, .35), align: 'center', a: tree });
+  }
+  // AST
+  const ast = ease.outCubic(seg(u, 9, 12));
+  if (ast > 0) {
+    const ax = 1420;
+    label('AST', ax, 350, { size: 12, color: alpha(C.data, .7), align: 'center', a: ast });
+    treeNode(ax, 400, 'return', C.accent, ast);
+    treeNode(ax, 500, '+', C.data, ast);
+    treeNode(ax - 90, 590, 'x', C.data, ast);
+    treeNode(ax + 90, 590, 'y', C.accent, ast);
+    arrow(ax, 420, ax, 478, alpha(C.data, .35), ast);
+    arrow(ax, 522, ax - 80, 568, alpha(C.data, .35), ast);
+    arrow(ax, 522, ax + 80, 568, alpha(C.accent, .35), ast);
+    label('抽象语法树', ax, 652, { size: 10, color: alpha(C.ink, .38), align: 'center', a: ast });
+  }
+  // type check
+  const ty = ease.outCubic(seg(u, 15, 17));
+  if (ty > 0) {
+    label('int', 1330, 568, { size: 14, weight: 500, fam: 'mono', color: C.data, a: ty, glow: 8 });
+    label('int', 1510, 568, { size: 14, weight: 500, fam: 'mono', color: C.accent, a: ty, glow: 8 });
+    label('int', 1420, 470, { size: 15, weight: 600, fam: 'mono', color: C.ink, a: ty, glow: 8 });
+    label('语义检查通过', 1420, 700, { size: 11, color: alpha(C.data, .55), align: 'center', a: ty });
+  }
+}
+
+function ir(t) {
+  const u = t - 87.5;
+  sectionHead('中间表示', 'INTERMEDIATE REPRESENTATION', '三地址代码 · 基本块 · 活跃变量 · 寄存器分配');
+  // AST
+  const a = 1 - .55 * ease.outCubic(seg(u, 7, 10));
+  const ax = 240;
+  label('AST', ax, 350, { size: 11, color: alpha(C.ink, .4), align: 'center' });
+  treeNode(ax, 400, 'return', C.accent, a);
+  treeNode(ax, 490, '+', C.data, a);
+  treeNode(ax - 70, 580, 'x', C.data, a);
+  treeNode(ax + 70, 580, 'y', C.accent, a);
+  arrow(ax, 420, ax, 470, alpha(C.data, .3), a);
+  arrow(ax, 512, ax - 60, 558, alpha(C.data, .3), a);
+  arrow(ax, 512, ax + 60, 558, alpha(C.accent, .3), a);
+  // TAC
+  const tac = ease.outCubic(seg(u, 0, 1.4));
+  if (tac > 0) {
+    label('三地址代码', 690, 350, { size: 11, color: alpha(C.ink, .4), align: 'center' });
+    rr(560, 380, 460, 92, 10, 'rgba(8,13,19,.72)', alpha(C.accent, .26), 1, tac);
+    monoParts([['t0 = ', C.ink], ['x', C.data, 8], [' + ', C.sub], ['y', C.accent, 8]], 590, 438, 34, tac);
+  }
+  // single basic block
+  const bb = ease.outCubic(seg(u, 2.5, 4.5));
+  if (bb > 0) {
+    rr(560, 520, 460, 148, 10, 'rgba(8,13,19,.62)', alpha(C.data, .26), 1, bb);
+    label('B0  /  BASIC BLOCK', 584, 552, { size: 10, color: alpha(C.data, .62), a: bb });
+    label('控制流图（单块）', 560, 742, { size: 10, color: alpha(C.ink, .32), a: bb });
+    monoParts([['t0 = x + y', C.ink]], 590, 592, 22, bb);
+    label('entry', 584, 636, { size: 10, color: alpha(C.accent, .45), a: bb });
+    label('exit', 994, 636, { size: 10, color: alpha(C.accent, .45), align: 'right', a: bb });
+    label('无分支：一个基本块', 560, 698, { size: 11, color: alpha(C.ink, .38), a: bb });
+  }
+  // liveness
+  const lv = ease.outCubic(seg(u, 5, 7.5));
+  if (lv > 0) {
+    label('活跃变量分析', 1080, 350, { size: 11, color: alpha(C.ink, .4), a: lv });
+    label('数据流分析 · 有向图 · 不动点', 1080, 742, { size: 10, color: alpha(C.ink, .32), a: lv });
+    const rows = [['x', C.data, 330, 520], ['y', C.accent, 330, 520], ['t0', C.ink, 460, 660]];
+    rows.forEach(([n, c, x1, x2], i) => {
+      const y = 400 + i * 44;
+      label(n, 1080, y + 5, { size: 13, color: c, a: lv });
+      line(x1, y, x2, y, { color: alpha(c, .5), w: 4, a: .75 * lv });
+      txt('live', x2 + 12, y + 5, { size: 9, color: alpha(c, .45), a: lv });
+    });
+    label('x/y 进入 add，t0 带着结果离开', 1080, 560, { size: 10, color: alpha(C.ink, .35), a: lv });
+  }
+  // interference + coloring
+  const cl = ease.outCubic(seg(u, 9, 12));
+  if (cl > 0) {
+    label('干涉图 / 顶点着色', 1320, 350, { size: 11, color: alpha(C.ink, .4), align: 'center', a: cl });
+    stateNode(1260, 440, 'x', C.data, cl, 26);
+    stateNode(1390, 440, 'y', C.accent, cl, 26);
+    stateNode(1325, 550, 't0', C.data, cl, 26);
+    line(1287, 440, 1363, 440, { color: alpha(C.ink, .3), w: 1.2, a: cl });
+    line(1277, 464, 1315, 526, { color: alpha(C.data, .22), w: 1, a: cl });
+    line(1373, 464, 1335, 526, { color: alpha(C.accent, .22), w: 1, a: cl });
+    label('a0', 1260, 486, { size: 11, color: C.data, align: 'center', a: cl });
+    label('a1', 1390, 486, { size: 11, color: C.accent, align: 'center', a: cl });
+    label('a0', 1325, 596, { size: 11, color: C.data, align: 'center', a: cl });
+    label('2 色足够：x 与 y 冲突，t0 复用 a0', 1325, 640, { size: 10, color: alpha(C.ink, .35), align: 'center', a: cl });
+  }
+}
+
+function link(t) {
+  const u = t - 137.5;
+  sectionHead('链接', 'LINKING', '静态链接 · 符号解析 → 重定位 → 可执行文件');
+  const ma = ease.outCubic(seg(u, 0, .8));
+  const aa = ease.outCubic(seg(u, 1.2, 2.6));
+  const ea = ease.outCubic(seg(u, 6, 8));
+  function obj(x, title, color, a, rows) {
+    if (a <= 0) return;
+    panel(x, 320, 390, 300, 9, color, a * .95);
+    label(title, x + 20, 354, { size: 12, color: alpha(color, .72), a });
+    label('ET_REL', x + 370, 354, { size: 9, color: alpha(C.ink, .3), align: 'right', a });
+    rows.forEach((r, i) => {
+      const y = 392 + i * 38;
+      label(r[0], x + 20, y, { size: 10, color: alpha(r[2], .55), a });
+      label(r[1], x + 380, y, { size: 11, color: alpha(C.ink, .62), align: 'right', a });
+      line(x + 20, y + 12, x + 370, y + 12, { color: alpha(C.ink, .08), w: 1, a });
+    });
+  }
+  obj(110, 'main.o', C.data, ma, [
+    ['.text', 'jal ra, add', C.ink],
+    ['.rela.text', 'R_RISCV_JAL add', C.data],
+    ['.symtab', 'U add', C.data],
+    ['.strtab', '"main"', C.sub],
+  ]);
+  obj(620, 'add.o', C.accent, aa, [
+    ['.text', 'add a0, a0, a1', C.accent],
+    ['.symtab', 'T add', C.accent],
+    ['.strtab', '"add"', C.sub],
+    ['.rodata', '—', C.sub],
+  ]);
+  const br = ease.outCubic(seg(u, 2.5, 4.5));
+  if (br > 0) {
+    label('U add', 430, 558, { size: 14, weight: 500, fam: 'mono', color: C.data, a: br });
+    label('T add', 940, 558, { size: 14, weight: 500, fam: 'mono', color: C.accent, align: 'right', a: br });
+    bez([500, 552], [620, 520], [760, 520], [878, 552], { color: alpha(C.data, .55), w: 1.5, a: br, glow: 8 });
+    orb(690, 520, 3, C.data, .9, 12);
+    label('符号解析：引用找到定义', 690, 620, { size: 10, color: alpha(C.data, .55), align: 'center', a: br });
+  }
+  const rl = ease.outCubic(seg(u, 4, 6));
+  if (rl > 0) {
+    label('重定位槽', 110, 690, { size: 10, color: alpha(C.data, .5), a: rl });
+    monoParts([['jal ra, add   →   ', C.ink], [ea > .5 ? '0x00000097' : '???????', C.data, 6]], 110, 718, 14, rl);
+  }
+  if (ea > 0) {
+    panel(1140, 320, 560, 300, 9, C.accent, ea * .95);
+    label('a.out  /  ET_EXEC', 1164, 354, { size: 12, color: alpha(C.accent, .72), a: ea });
+    label('entry 0x10000', 1670, 354, { size: 10, color: alpha(C.ink, .35), align: 'right', a: ea });
+    [['.text', 'main + add', C.accent], ['.data', '—', C.sub], ['.symtab', 'add resolved', C.data]].forEach((r, i) => {
+      const y = 400 + i * 38;
+      label(r[0], 1164, y, { size: 10, color: alpha(r[2], .55), a: ea });
+      label(r[1], 1670, y, { size: 10, color: alpha(C.ink, .52), align: 'right', a: ea });
+      line(1164, y + 12, 1670, y + 12, { color: alpha(C.ink, .08), w: 1, a: ea });
+    });
+    label('可执行文件', 1420, 648, { size: 10, color: alpha(C.accent, .4), align: 'center', a: ea });
+  }
+}
+
+function load(t) {
+  const u = t - 155;
+  sectionHead('装载与地址转换', 'LOADING / ADDRESS TRANSLATION', '程序装载 · 进程地址空间 · 页表 · MMU');
+  const va = ease.outCubic(seg(u, 0, 1));
+  const pa = ease.outCubic(seg(u, 2, 3.5));
+  const ta = ease.outCubic(seg(u, 1.5, 3));
+  const xa = ease.outCubic(seg(u, 3.5, 5.5));
+  function box(x, title, color, a, w = 420, h = 390) {
+    if (a <= 0) return;
+    panel(x, 320, w, h, 9, color, a * .92);
+    label(title, x + 20, 354, { size: 10, color: alpha(color, .65), a });
+  }
+  box(110, 'PROCESS ADDRESS SPACE / 进程地址空间', C.accent, va);
+  if (va > 0) {
+    [['.text', '0x10000', C.accent], ['.data', '0x20000', C.data], ['stack', '0x7fff…', C.sub]].forEach((r, i) => {
+      const y = 400 + i * 56;
+      label(r[0], 136, y, { size: 12, color: alpha(r[2], .62), a: va });
+      label(r[1], 500, y, { size: 12, color: alpha(C.ink, .58), align: 'right', a: va });
+      line(136, y + 14, 500, y + 14, { color: alpha(C.ink, .1), w: 1, a: va });
+    });
+    label('进程 / PID 示意', 136, 640, { size: 10, color: alpha(C.ink, .3), a: va });
+  }
+  box(680, 'PAGE TABLE', C.data, ta, 500);
+  if (ta > 0) {
+    label('VPN', 704, 404, { size: 10, color: alpha(C.data, .55), a: ta });
+    label('PFN', 1040, 404, { size: 10, color: alpha(C.data, .55), align: 'right', a: ta });
+    [['0x10', '0x21'], ['0x11', '0x22'], ['0x12', '0x0  (缺页)']].forEach((r, i) => {
+      const y = 440 + i * 46;
+      label(r[0], 704, y, { size: 12, color: alpha(C.ink, .58), a: ta });
+      label(r[1], 1040, y, { size: 12, color: alpha(i === 2 ? C.mute : C.data, .7), align: 'right', a: ta });
+      line(704, y + 14, 1040, y + 14, { color: alpha(C.ink, .1), w: 1, a: ta });
+      if (i === 2) label('有效位 0', 870, y, { size: 9, color: alpha(C.mute, .55), align: 'center', a: ta });
+    });
+    label('4 KiB 页  /  示意值', 704, 650, { size: 10, color: alpha(C.ink, .3), a: ta });
+  }
+  box(1320, 'PHYSICAL MEMORY', C.data, xa);
+  if (xa > 0) {
+    label('PFN 0x21 + offset 0x000', 1344, 404, { size: 11, color: alpha(C.data, .55), a: xa });
+    label('0x21000', 1344, 470, { size: 28, weight: 500, fam: 'mono', color: C.data, a: xa, glow: 10 });
+    label('偏移不变', 1344, 510, { size: 10, color: alpha(C.ink, .35), a: xa });
+    label('PC = 0x10000', 1344, 620, { size: 12, color: alpha(C.accent, .6), a: xa });
+  }
+  // MMU
+  const ma = ease.outCubic(seg(u, 3, 5));
+  if (ma > 0) {
+    rr(835, 590, 190, 72, 8, 'rgba(8,13,19,.8)', alpha(C.accent, .3), 1, ma);
+    label('MMU', 860, 620, { size: 12, color: alpha(C.accent, .7), a: ma });
+    label('VPN → PFN', 860, 644, { size: 10, color: alpha(C.ink, .4), a: ma });
+  }
+  if (u > 3.5) {
+    label('VA 0x10000', 1150, 430, { size: 13, color: alpha(C.accent, .58), a: pa });
+  }
+  if (u > 8) {
+    label('PA 0x21000', 1150, 520, { size: 13, color: alpha(C.data, .58), a: xa });
+  }
+}
+
+function cpuAnatomy(t) {
+  const u = t - 202.5;
+  sectionHead('CPU 的组成', 'CPU ORGANIZATION', '控制单元 · 数据通路 · 时钟');
+  const ca = Math.min(ease.outCubic(seg(u, 0, .9)), 1 - ease.inCubic(seg(u, 35, 37.5)));
+  if (ca <= 0) return;
+  ctx.save(); ctx.globalAlpha *= ca;
+  // CPU boundary
+  [[100, 330, 1, 1], [1710, 330, -1, 1], [100, 700, 1, -1], [1710, 700, -1, -1]].forEach(([x, y, dx, dy]) => {
+    line(x, y, x + 24 * dx, y, { color: alpha(C.accent, .55), w: 1.2 });
+    line(x, y, x, y + 24 * dy, { color: alpha(C.accent, .55), w: 1.2 });
+  });
+  label('CPU  /  单周期（示意）', 106, 312, { size: 11, color: alpha(C.accent, .7) });
+  label('指令集体系结构（ISA） / RV32I', 1680, 312, { size: 10, color: alpha(C.ink, .35), align: 'right' });
+  // data path label + control group
+  label('数据通路', 122, 672, { size: 12, color: alpha(C.accent, .62) });
+  line(122, 652, 960, 652, { color: alpha(C.accent, .20), w: 1 });
+
+  // units
+  const unit = (x, y, w, h, name, sub, c, a) => {
+    rr(x, y, w, h, 8, 'rgba(9,14,21,.70)', alpha(c, .30 * a), 1, a);
+    label(name, x + 16, y + 27, { size: 11, color: alpha(c, .7), a });
+    if (sub) label(sub, x + 16, y + 47, { size: 9, color: alpha(C.ink, .32), a });
+  };
+  const da = ease.outCubic(seg(u, .5, 2.5));
+  const cc = ease.outCubic(seg(u, 2.5, 4.5));
+  if (da > 0) {
+    unit(130, 390, 170, 100, 'PC', '0x10010', C.accent, da);
+    unit(350, 370, 230, 145, 'INSTRUCTION MEMORY', '指令存储器', C.accent, da);
+    unit(1000, 365, 260, 210, 'REGISTER FILE', '寄存器堆', C.data, da);
+    unit(1380, 450, 240, 170, 'ALU', '算术逻辑单元', C.data, da);
+    line(300, 440, 350, 440, { color: alpha(C.accent, .4), w: 1.4, a: da });
+    line(580, 440, 650, 440, { color: alpha(C.accent, .4), w: 1.4, a: da });
+    line(900, 440, 1000, 440, { color: alpha(C.data, .4), w: 1.4, a: da });
+    bez([1260, 470], [1310, 470], [1340, 510], [1380, 520], { color: alpha(C.data, .42), w: 1.4, a: da });
+    bez([1620, 580], [1680, 620], [1100, 650], [1000, 520], { color: alpha(C.ink, .24), w: 1.1, a: da, dash: [4, 6] });
+  }
+  if (cc > 0) {
+    unit(700, 365, 220, 145, 'DECODER', '译码器', C.accent, cc);
+    unit(700, 560, 220, 95, 'CONTROL', '控制单元', C.data, cc);
+    line(920, 440, 1000, 440, { color: alpha(C.accent, .35), w: 1.2, a: cc });
+    line(810, 510, 810, 560, { color: alpha(C.data, .3), w: 1.1, a: cc, dash: [4, 5] });
+    bez([920, 600], [1170, 620], [1280, 590], [1380, 560], { color: alpha(C.data, .30), w: 1.2, a: cc, dash: [4, 6] });
+    label('opcode → 控制信号', 720, 685, { size: 10, color: alpha(C.data, .45), a: cc });
+  }
+  // clock
+  const ck = ease.outCubic(seg(u, 8, 11));
+  if (ck > 0) {
+    label('时钟', 1000, 730, { size: 10, color: alpha(C.data, .55), a: ck });
+    ctx.save(); ctx.globalAlpha *= ck; ctx.strokeStyle = alpha(C.data, .42); ctx.lineWidth = 1.3;
+    ctx.beginPath();
+    for (let i = 0; i < 6; i++) {
+      const x = 1050 + i * 62, y = 760 - (i % 2 ? 26 : 0);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      ctx.lineTo(x + 31, y); ctx.lineTo(x + 31, 760 - (i % 2 ? 0 : 26));
+    }
+    ctx.stroke(); ctx.restore();
+    label('一个边沿推进一拍', 1430, 760, { size: 10, color: alpha(C.ink, .35), a: ck });
+    label('时钟周期与频率', 1430, 780, { size: 10, color: alpha(C.data, .45), a: ck });
+  }
+  const sum = ease.outCubic(seg(u, 20, 23));
+  if (sum > 0) {
+    label('控制单元决定“做什么”，数据通路完成“怎么做”。', 120, 830, { size: 17, color: alpha(C.ink, .55), a: sum });
+  }
+  ctx.restore();
+}
+
+function andGate(x, y, w, h, a, color = C.accent) {
+  ctx.save(); ctx.globalAlpha *= a; ctx.strokeStyle = color; ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + w * .45, y);
+  ctx.arc(x + w * .45, y + h / 2, h / 2, -Math.PI / 2, Math.PI / 2);
+  ctx.lineTo(x, y + h); ctx.closePath(); ctx.stroke(); ctx.restore();
+}
+function xorGate(x, y, w, h, a, color = C.data) {
+  ctx.save(); ctx.globalAlpha *= a; ctx.strokeStyle = color; ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + w * .25, y + h / 2, x, y + h);
+  ctx.moveTo(x + 10, y); ctx.quadraticCurveTo(x + 10 + w * .25, y + h / 2, x + 10, y + h);
+  ctx.moveTo(x + 10, y); ctx.lineTo(x + w * .5, y);
+  ctx.arc(x + w * .5, y + h / 2, h / 2, -Math.PI / 2, Math.PI / 2);
+  ctx.lineTo(x + 10, y + h); ctx.stroke(); ctx.restore();
+}
+
+function aluLogic(t) {
+  const u = t - 240;
+  sectionHead('从 ALU 到门', 'ALU → ADDER → GATES', '算术逻辑单元 · 加法器 · 半加器 / 全加器 · 逻辑门');
+  const aa = ease.outCubic(seg(u, 0, 1.5));
+  const ba = ease.outCubic(seg(u, .5, 2.5)) * (1 - ease.inCubic(seg(u, 18, 20)));
+  if (aa > 0) {
+    rr(900, 330, 500, 210, 16, 'rgba(8,13,19,.78)', alpha(C.accent, .34), 1.4, aa);
+    label('ALU / 算术逻辑单元', 930, 365, { size: 13, color: alpha(C.accent, .75), a: aa });
+    label('a = 0011', 280, 410, { size: 17, weight: 500, fam: 'mono', color: C.data, a: aa });
+    label('b = 0100', 280, 470, { size: 17, weight: 500, fam: 'mono', color: C.accent, a: aa });
+    line(410, 405, 900, 405, { color: alpha(C.data, .35), w: 1.4, a: aa });
+    line(410, 465, 900, 465, { color: alpha(C.accent, .35), w: 1.4, a: aa });
+    ['加法器', '逻辑函数', '多路选择器'].forEach((s, i) => {
+      rr(930 + i * 150, 400, 130, 70, 6, 'rgba(10,16,24,.65)', alpha(i === 0 ? C.data : i === 1 ? C.accent : C.ink, .26), 1, aa);
+      label(s, 995 + i * 150, 440, { size: 12, color: alpha(i === 0 ? C.data : i === 1 ? C.accent : C.ink, .7), align: 'center', a: aa });
+    });
+    label('funct3 选择操作', 930, 510, { size: 10, color: alpha(C.ink, .35), a: aa });
+    label('7', 1480, 500, { size: 44, weight: 700, fam: 'mono', color: C.data, align: 'center', a: aa, glow: 16 });
+  }
+  // adder strip
+  if (ba > 0) {
+    label('4 位行波进位加法器 / 3 + 4', 250, 610, { size: 13, color: alpha(C.ink, .5), a: ba });
+    const aBits = '0011', bBits = '0100', sBits = '0111';
+    for (let i = 0; i < 4; i++) {
+      const x = 300 + i * 260;
+      const isHalf = i === 3; // bit0 is on the right, as in a conventional adder drawing
+      rr(x, 650, 190, 104, 8, 'rgba(8,13,19,.72)', alpha(isHalf ? C.accent : C.data, .30), 1.1, ba);
+      label(isHalf ? '半加器' : '全加器', x + 95, 680, { size: 11, color: alpha(isHalf ? C.accent : C.data, .7), align: 'center', a: ba });
+      txt(aBits[i], x + 52, 718, { size: 16, weight: 500, fam: 'mono', color: C.data, align: 'center', a: ba });
+      txt(bBits[i], x + 92, 718, { size: 16, weight: 500, fam: 'mono', color: C.accent, align: 'center', a: ba });
+      txt(sBits[i], x + 135, 718, { size: 18, weight: 600, fam: 'mono', color: C.ink, align: 'center', a: ba });
+      label(['bit3', 'bit2', 'bit1', 'bit0'][i], x + 95, 782, { size: 9, color: alpha(C.ink, .28), align: 'center', a: ba });
+      if (i > 0) arrow(x - 10, 692, x - 55, 692, alpha(C.data, .4), ba);
+    }
+    label('a', 250, 718, { size: 11, color: alpha(C.data, .55), a: ba });
+    label('b', 250, 742, { size: 11, color: alpha(C.accent, .55), a: ba });
+    label('sum', 250, 766, { size: 10, color: alpha(C.ink, .45), a: ba });
+    label('和位', 300, 810, { size: 10, color: alpha(C.data, .45), a: ba });
+    label('进位位 → 高位', 300, 830, { size: 10, color: alpha(C.data, .45), a: ba });
+  }
+  // half adder gate detail
+  const ga = ease.outCubic(seg(u, 18, 20)) * (1 - .55 * ease.outCubic(seg(u, 27, 29)));
+  if (ga > 0) {
+    label('半加器 / HALF ADDER', 250, 632, { size: 11, color: alpha(C.accent, .6), a: ga });
+    xorGate(320, 650, 120, 70, ga, C.data);
+    andGate(320, 780, 120, 70, ga, C.accent);
+    txt('A', 240, 680, { size: 15, fam: 'mono', color: C.data, a: ga });
+    txt('B', 240, 810, { size: 15, fam: 'mono', color: C.accent, a: ga });
+    line(255, 675, 320, 675, { color: alpha(C.data, .35), w: 1.2, a: ga });
+    line(255, 805, 320, 805, { color: alpha(C.accent, .35), w: 1.2, a: ga });
+    txt('S = A ⊕ B', 480, 685, { size: 16, fam: 'mono', color: C.data, a: ga });
+    txt('C = A ∧ B', 480, 815, { size: 16, fam: 'mono', color: C.accent, a: ga });
+    label('异或逻辑 → 和位', 660, 675, { size: 11, color: alpha(C.data, .55), a: ga });
+    label('与门 / 与逻辑 → 进位位', 660, 805, { size: 11, color: alpha(C.accent, .55), a: ga });
+    label('合取联结词 · 布尔代数 · 逻辑函数', 660, 880, { size: 10, color: alpha(C.ink, .34), a: ga });
+  }
+}
+
+function registerClock(t) {
+  const u = t - 275;
+  sectionHead('寄存器与时钟', 'REGISTER / CLOCK', 'D触发器 · 有效边沿 · 建立时间');
+  const d = ease.outCubic(seg(u, 0, 1.2));
+  if (d > 0) {
+    label('寄存器 = 多个 D 触发器并行', 250, 370, { size: 15, color: alpha(C.ink, .55), a: d });
+    for (let i = 0; i < 4; i++) {
+      const x = 300 + i * 300;
+      rr(x, 430, 200, 150, 10, 'rgba(8,13,19,.75)', alpha(i % 2 ? C.accent : C.data, .32), 1.2, d);
+      label('D触发器', x + 100, 466, { size: 12, color: alpha(i % 2 ? C.accent : C.data, .7), align: 'center', a: d });
+      label('D', x + 26, 530, { size: 13, color: C.ink, a: d });
+      label('Q', x + 174, 530, { size: 13, color: C.ink, a: d });
+      line(x + 20, 548, x + 180, 548, { color: alpha(C.ink, .14), w: 1, a: d });
+      // clock triangle
+      ctx.save(); ctx.globalAlpha *= d; ctx.strokeStyle = alpha(C.data, .5); ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(x + 88, 556); ctx.lineTo(x + 104, 566); ctx.lineTo(x + 88, 576); ctx.stroke(); ctx.restore();
+    }
+    label('寄存器', 250, 620, { size: 11, color: alpha(C.data, .5), a: d });
+  }
+  const e = ease.outCubic(seg(u, 4, 7));
+  if (e > 0) {
+    // clock + setup window
+    label('CLK', 300, 700, { size: 11, color: alpha(C.data, .55), a: e });
+    ctx.save(); ctx.globalAlpha *= e; ctx.strokeStyle = alpha(C.data, .45); ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    for (let i = 0; i < 6; i++) {
+      const x = 360 + i * 82, y = 740 - (i % 2 ? 30 : 0);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      ctx.lineTo(x + 41, y); ctx.lineTo(x + 41, 740 - (i % 2 ? 0 : 30));
+    }
+    ctx.stroke(); ctx.restore();
+    line(690, 700, 690, 770, { color: alpha(C.data, .5), w: 1, a: e, dash: [4, 4] });
+    label('时钟有效边沿', 706, 700, { size: 10, color: alpha(C.data, .55), a: e });
+    // setup window before edge
+    const g = ctx.createLinearGradient(610, 0, 690, 0);
+    g.addColorStop(0, alpha(C.accent, 0)); g.addColorStop(1, alpha(C.accent, .14 * e));
+    ctx.fillStyle = g; ctx.fillRect(610, 710, 80, 42);
+    label('建立时间', 610, 786, { size: 10, color: alpha(C.accent, .55), a: e });
+    label('数据必须在边沿前稳定', 610, 806, { size: 10, color: alpha(C.ink, .34), a: e });
+    label('时钟周期 T  /  频率 f = 1/T', 1050, 786, { size: 11, color: alpha(C.data, .5), a: e });
+    line(1050, 800, 1550, 800, { color: alpha(C.data, .2), w: 1, a: e });
+    label('T 变短 → f 提高，但不能短于建立时间约束', 1050, 830, { size: 10, color: alpha(C.ink, .34), a: e });
+  }
+}
+
+function payoff(t) {
+  const u = t - 290;
+  const a = ease.outCubic(seg(u, -.6, .6));
+  const b = ease.outCubic(seg(u, 2.2, 4.2));
+  if (a > 0) {
+    panel(690, 330, 540, 210, 10, C.data, a * .95);
+    label('$ ./a.out', 720, 382, { size: 15, color: alpha(C.ink, .7), a });
+    label('$ echo $?', 720, 424, { size: 15, color: alpha(C.ink, .7), a });
+    txt('7', 1160, 452, { size: 72, weight: 700, fam: 'mono', color: C.data, align: 'right', a, glow: 22 });
+    label('进程退出状态', 1160, 486, { size: 10, color: alpha(C.data, .55), align: 'right', a });
+  }
+  if (b > 0) {
+    txt('编译改变表示', 116, 700, { size: 44, weight: 800, color: C.ink, a: b });
+    txt('硬件保留意义', 116, 754, { size: 44, weight: 800, color: C.data, a: b });
+    label('从 C 源程序到机器执行  /  79 MEMBERS  ·  88 RELATIONS', 120, 820, { size: 11, color: alpha(C.ink, .4), a: b });
+  }
+}
+
+const SCENES = [
+  [0, 12.5, hook],
+  [12.5, 37.5, source],
+  [37.5, 62.5, lexer],
+  [62.5, 87.5, parse],
+  [87.5, 112.5, ir],
+  [112.5, 137.5, morph],
+  [137.5, 155, link],
+  [155, 172.5, load],
+  [172.5, 202.5, cpu],
+  [202.5, 240, cpuAnatomy],
+  [240, 275, aluLogic],
+  [275, 290, registerClock],
+  [290, 300, payoff],
+];
+
+const SWAP = .72;
+function drawScene(i, t, scale = 1) {
+  ctx.save();
+  ctx.translate(W / 2, H / 2); ctx.scale(scale, scale); ctx.translate(-W / 2, -H / 2);
+  SCENES[i][2](t);
+  ctx.restore();
+}
+function render(t) {
+  bg(t);
+  drawGraph(t);
+  centerScrim(.34);
+  let i = SCENES.findIndex(([a, b]) => t >= a && t < b);
+  if (i < 0) i = SCENES.length - 1;
+  const a = SCENES[i][0];
+  const drift = 1 + .006 * Math.sin(t * .37);
+  if (i > 0 && t < a + SWAP) {
+    // an opaque wipe, not a crossfade: the new layout covers the old one
+    const k = ease.inOutCubic(seg(t, a, a + SWAP));
+    const edge = W * k;
+    drawScene(i - 1, t, drift);
+    ctx.save();
+    ctx.beginPath(); ctx.rect(0, 0, edge, H); ctx.clip();
+    bg(t); centerScrim(.20);
+    drawScene(i, t, drift);
+    ctx.restore();
+    // the seam is a moving piece of light, not a hard cut
+    const g = ctx.createLinearGradient(edge - 90, 0, edge + 90, 0);
+    g.addColorStop(0, 'rgba(125,211,252,0)');
+    g.addColorStop(.46, 'rgba(125,211,252,.10)');
+    g.addColorStop(.5, 'rgba(235,248,255,.30)');
+    g.addColorStop(.54, 'rgba(125,211,252,.10)');
+    g.addColorStop(1, 'rgba(125,211,252,0)');
+    ctx.fillStyle = g; ctx.fillRect(edge - 90, 0, 180, H);
+    line(edge, 0, edge, H, { color: 'rgba(225,245,255,.55)', w: 1 });
+  } else {
+    drawScene(i, t, drift);
+  }
+  chrome(t);
+  drawSubs(t);
+  const fade = ease.inCubic(seg(t, 298.5, 299.8));
+  if (fade > 0) { ctx.fillStyle = `rgba(0,0,0,${fade})`; ctx.fillRect(0, 0, W, H); }
+}
+
+window.DUR = DUR;
+window.render = render;
+await loadFonts(['900 100px "NotoSC"', '400 40px "NotoSC"', '500 30px "Space"', '500 30px "Mono"']);
+render(0);
+window.READY = true;
+</script>
+</body>
+</html>

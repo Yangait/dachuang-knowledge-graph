@@ -1,0 +1,142 @@
+ai.ai	refined	人工智能	人工智能
+ai.history	refined	AI 发展简史	2.发展简史
+ai.turing_test	refined	图灵测试	2.图灵测试
+ai.agent	added	智能体	
+ai.rational_agent	added	理性智能体	
+ai.environment_types	added	环境类型	
+ai.agent_architecture	refined	智能体结构	13.智能体系统
+ai.ai_schools	refined	AI 流派	3.人工智能
+ai.perception_action	refined	感知—决策—行动	1.感知能力 | 2.机器感知
+ai.ai_applications	added	AI 应用版图	
+ai.state_space	refined	状态空间搜索	2.状态空间搜索
+ai.blind_search	refined	盲目搜索	5.盲目式搜索
+ai.bfs	refined	广度优先搜索 BFS	2.宽度优先BFS
+ai.dfs	refined	深度优先搜索 DFS	3.深度优先DFS
+ai.ucs	added	一致代价搜索	
+ai.heuristic_search	refined	启发式搜索	2.启发式搜索 | 6.启发式搜索
+ai.greedy_best_first	added	贪心最佳优先搜索	
+ai.astar	refined	A* 搜索	A、A*算法 | 6.A*搜索算法
+ai.astar_detail	refined	A* 可采纳性与一致性	2.可采纳性
+ai.local_search	added	局部搜索	
+ai.genetic_algorithm	refined	遗传算法	1.遗传算法 | 8.遗传算法及应用
+ai.game_tree	added	博弈树	
+ai.minimax	added	极小极大搜索	
+ai.alpha_beta	added	Alpha-Beta 剪枝	
+ai.csp	added	约束满足问题 CSP	
+ai.knowledge_representation	refined	知识表示	1.知识表示 | 3.知识表示
+ai.propositional_logic	refined	命题逻辑表示	1.命题逻辑 | 2.命题逻辑
+ai.predicate_logic	refined	谓词逻辑表示	2.谓词逻辑 | 3.谓词逻辑表示法
+ai.first_order_logic	added	一阶逻辑表示	
+ai.resolution	refined	归结推理	1.归结定义 | 5.归结反演
+ai.inference_direction	refined	推理方向	1.正向推理 | 2.逆向推理
+ai.production_system	refined	产生式系统	1.产生式 | 2.产生式系统
+ai.semantic_network	added	语义网络	
+ai.frame	refined	框架表示	1.框架表示法
+ai.ontology	added	本体	
+ai.knowledge_graph	added	知识图谱	
+ai.expert_system	refined	专家系统	专家系统
+ai.uncertainty	refined	不确定性	2.不确定性
+ai.probabilistic_reasoning	refined	概率推理	概率论
+ai.bayesian_reasoning	added	贝叶斯推理	
+ai.bayesian_network	added	贝叶斯网络	
+ai.hmm	added	隐马尔可夫模型 HMM	
+ai.fuzzy_set	refined	模糊集合	1.模糊集合的定义
+ai.fuzzy_reasoning	refined	模糊推理	4.模糊推理
+ai.evidence_theory	refined	证据理论	3.证据理论
+ai.uncertainty_application	added	不确定性推理应用	
+ai.machine_learning	refined	机器学习	1.机器学习 | 4.机器学习
+ai.supervised	refined	监督学习	1.监督学习（有教师学习）
+ai.unsupervised	refined	无监督学习	2.无监督学习（无教师学习）
+ai.semi_supervised	refined	半监督学习	半监督学习
+ai.feature_engineering	refined	特征工程	4.特征
+ai.data_split	added	训练/验证/测试集	
+ai.overfitting	added	过拟合与欠拟合	
+ai.bias_variance	added	偏差—方差权衡	
+ai.regularization	added	正则化	
+ai.cross_validation	added	交叉验证	
+ai.metrics	added	评估指标	
+ai.model_selection	added	模型选择	
+ai.linear_regression	added	线性回归	
+ai.logistic_regression	added	逻辑回归	
+ai.decision_tree	added	决策树	
+ai.random_forest	added	随机森林	
+ai.gbdt	added	梯度提升树	
+ai.svm	added	支持向量机	
+ai.kernel_method	added	核方法	
+ai.knn	added	k 近邻	
+ai.naive_bayes	added	朴素贝叶斯	
+ai.kmeans	added	K-means 聚类	
+ai.hierarchical_clustering	added	层次聚类	
+ai.dbscan	added	DBSCAN	
+ai.pca_dim	added	PCA 降维	
+ai.ensemble	added	集成学习	
+ai.neuron	refined	神经元	1.神经元和神经网络
+ai.perceptron	added	感知机	
+ai.mlp	added	多层感知机	
+ai.activation	refined	激活函数	3.非线性激活函数
+ai.loss	refined	损失函数	5.损失函数
+ai.backprop	refined	反向传播	反向传播 | 2.反向传播
+ai.backprop_detail	refined	反向传播计算	反向传播
+ai.gradient_descent	added	梯度下降	
+ai.optimizer	refined	优化器	2.优化方法
+ai.dropout	added	Dropout 与正则化	
+ai.cnn	refined	卷积神经网络	1.卷积神经网络
+ai.conv_pool	refined	卷积与池化	3.卷积运算 | 4.池化
+ai.rnn	added	循环神经网络	
+ai.lstm	added	LSTM 与 GRU	
+ai.attention	added	注意力机制	
+ai.transformer	added	Transformer	
+ai.transformer_detail	added	Transformer 结构	
+ai.nlp	added	自然语言处理	
+ai.tokenization	added	分词	
+ai.pos_tagging	added	词性标注	
+ai.parsing	added	句法分析	
+ai.semantic_analysis	added	语义理解	
+ai.word_embedding	added	词向量	
+ai.language_model	added	语言模型	
+ai.sequence_labeling	added	序列标注	
+ai.machine_translation	added	机器翻译	
+ai.question_answering	refined	问答系统	9.问答系统
+ai.sentiment	added	情感分析	
+ai.llm	added	大语言模型	
+ai.computer_vision	added	计算机视觉	
+ai.image_representation	refined	图像表示	0.图像
+ai.image_classification	added	图像分类	
+ai.object_detection	added	目标检测	
+ai.semantic_segmentation	added	语义分割	
+ai.instance_segmentation	added	实例分割	
+ai.face_recognition	added	人脸识别	
+ai.ocr	added	OCR	
+ai.video_understanding	added	视频理解	
+ai.three_d_vision	added	三维视觉	
+ai.asr	added	语音识别	
+ai.tts	added	语音合成	
+ai.multimodal	added	多模态学习	
+ai.image_text_matching	added	图文匹配	
+ai.generative_model	added	生成模型	
+ai.gan	added	生成对抗网络	
+ai.diffusion	added	扩散模型	
+ai.autoencoder	added	自编码器	
+ai.multimodal_llm	added	多模态大模型	
+ai.planning	added	自动规划	
+ai.strips	added	STRIPS 规划	
+ai.mdp	added	马尔可夫决策过程 MDP	
+ai.value_iteration	added	值迭代	
+ai.policy_iteration	added	策略迭代	
+ai.q_learning	added	Q-learning	
+ai.q_learning_detail	added	Q-learning 更新	
+ai.dqn	added	深度强化学习 DQN	
+ai.policy_gradient	added	策略梯度	
+ai.exploration	added	探索与利用	
+ai.multi_agent	added	多智能体系统	
+ai.alphago	added	AlphaGo/AlphaZero	
+ai.ai_ethics	added	AI 伦理	
+ai.bias	added	算法偏见	
+ai.fairness	added	公平性	
+ai.explainability	added	可解释性	
+ai.adversarial	added	对抗攻击	
+ai.ai_security	added	AI 安全与对齐	
+ai.alignment	added	对齐	
+ai.privacy	added	AI 隐私	
+ai.governance	added	AI 治理	
+ai.content_authenticity	added	生成内容标识	

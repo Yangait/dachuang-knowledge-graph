@@ -1,0 +1,14 @@
+﻿import { chromium } from "@playwright/test";
+const browser = await chromium.launch({ channel: "msedge" });
+const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+const errors=[]; page.on("pageerror",e=>errors.push(e.message));
+await page.goto("http://127.0.0.1:4176/", { waitUntil:"load" });
+await page.waitForSelector('#graph-status[data-loading="false"]', {timeout:60000});
+await page.locator('#plan').click();
+await page.waitForTimeout(500);
+await page.screenshot({path:"C:/Users/30275/Desktop/大创二dsh/__plan-page.png"});
+await page.getByRole('button', {name:'生成课程路径'}).click();
+await page.waitForTimeout(800);
+await page.screenshot({path:"C:/Users/30275/Desktop/大创二dsh/__plan-result.png"});
+console.log("cards", await page.locator('.step').count(), "errors", errors);
+await browser.close();

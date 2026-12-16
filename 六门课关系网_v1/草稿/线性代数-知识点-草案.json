@@ -1,0 +1,3194 @@
+{
+  "note": "线性代数知识点草案：只含课程、模块与知识点节点，不含关系；确认后再合并进 data/knowledge-graph.json。",
+  "course": {
+    "id": "la",
+    "label": "线性代数",
+    "domain": "math",
+    "color_dark": "#a9a3c9",
+    "color_light": "#5a547a"
+  },
+  "sources": [
+    {
+      "id": "la_mit1806",
+      "title": "MIT 18.06：Linear Algebra",
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+      "note": "方程组、向量空间、特征值与对称矩阵的课程主线。"
+    },
+    {
+      "id": "la_axler",
+      "title": "Linear Algebra Done Right",
+      "url": "https://linear.axler.net/",
+      "note": "线性映射、特征值、内积空间与谱定理。"
+    },
+    {
+      "id": "la_trefethen",
+      "title": "Numerical Linear Algebra",
+      "url": "https://people.maths.ox.ac.uk/trefethen/text.html",
+      "note": "LU/QR/SVD、最小二乘、条件数与数值稳定性。"
+    },
+    {
+      "id": "la_3b1b",
+      "title": "Essence of Linear Algebra（3Blue1Brown）",
+      "url": "https://www.3blue1brown.com/topics/linear-algebra",
+      "note": "用几何直观解释向量、矩阵、行列式与特征值。"
+    },
+    {
+      "id": "la_golub",
+      "title": "Matrix Computations（Golub & Van Loan）",
+      "url": "https://jhupbooks.press.jhu.edu/title/matrix-computations",
+      "note": "矩阵分解与数值算法的权威参考。"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "la.determinants",
+      "label": "行列式与展开",
+      "kind": "module",
+      "course": "la",
+      "parent": "course.la",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.determinant",
+      "label": "n 阶行列式",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.determinants",
+      "origin": "retained",
+      "original_labels": [
+        "n阶行列式"
+      ],
+      "aliases": [
+        "Determinant"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.permutation_inversion",
+      "label": "排列与逆序数",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.determinants",
+      "origin": "refined",
+      "original_labels": [
+        "逆序数"
+      ],
+      "aliases": [
+        "逆序数"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.determinant_properties",
+      "label": "行列式性质",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.determinants",
+      "origin": "refined",
+      "original_labels": [
+        "行列式行(列)四则运算值不变"
+      ],
+      "aliases": [
+        "行列式运算"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.cofactor",
+      "label": "余子式与代数余子式",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.determinants",
+      "origin": "refined",
+      "original_labels": [
+        "余子式",
+        "代数余子式"
+      ],
+      "aliases": [
+        "代数余子式"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.laplace_expansion",
+      "label": "按行/列展开",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.determinants",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "拉普拉斯展开"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.laplace_detail",
+      "label": "行列式展开计算",
+      "kind": "detail",
+      "course": "la",
+      "parent": "la.laplace_expansion",
+      "origin": "refined",
+      "original_labels": [
+        "行列式展开法则"
+      ],
+      "aliases": [
+        "展开法则"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.vandermonde",
+      "label": "范德蒙德行列式",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.determinants",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Vandermonde"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.triangular_determinant",
+      "label": "三角行列式",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.determinants",
+      "origin": "refined",
+      "original_labels": [
+        "上(下)三角行列式"
+      ],
+      "aliases": [
+        "上三角",
+        "下三角"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.block_diagonal_determinant",
+      "label": "分块对角行列式",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.determinants",
+      "origin": "refined",
+      "original_labels": [
+        "对角行列式"
+      ],
+      "aliases": [
+        "分块行列式"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.determinant_multiplication",
+      "label": "行列式乘法",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.determinants",
+      "origin": "refined",
+      "original_labels": [
+        "矩阵相乘行列式"
+      ],
+      "aliases": [
+        "行列式乘积"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.cramer",
+      "label": "克拉默法则",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.determinants",
+      "origin": "retained",
+      "original_labels": [
+        "克拉默法则"
+      ],
+      "aliases": [
+        "Cramer's Rule"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.determinant_invertibility",
+      "label": "行列式与可逆性",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.determinants",
+      "origin": "refined",
+      "original_labels": [
+        "可逆行列式不为零(充要)"
+      ],
+      "aliases": [
+        "非奇异"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.matrix_operations",
+      "label": "矩阵及其运算",
+      "kind": "module",
+      "course": "la",
+      "parent": "course.la",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.matrix",
+      "label": "矩阵",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.matrix_operations",
+      "origin": "retained",
+      "original_labels": [
+        "矩阵"
+      ],
+      "aliases": [
+        "Matrix"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.matrix_add_scalar",
+      "label": "矩阵加法与数乘",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.matrix_operations",
+      "origin": "refined",
+      "original_labels": [
+        "矩阵加法",
+        "数乘"
+      ],
+      "aliases": [
+        "矩阵线性运算"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.matrix_multiplication",
+      "label": "矩阵乘法",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.matrix_operations",
+      "origin": "refined",
+      "original_labels": [
+        "矩阵相乘"
+      ],
+      "aliases": [
+        "Matrix Multiplication"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.transpose",
+      "label": "矩阵转置",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.matrix_operations",
+      "origin": "retained",
+      "original_labels": [
+        "矩阵转置"
+      ],
+      "aliases": [
+        "Transpose"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.matrix_power",
+      "label": "方阵的幂",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.matrix_operations",
+      "origin": "refined",
+      "original_labels": [
+        "矩阵的幂"
+      ],
+      "aliases": [
+        "矩阵幂"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.inverse",
+      "label": "逆矩阵",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.matrix_operations",
+      "origin": "retained",
+      "original_labels": [
+        "逆矩阵"
+      ],
+      "aliases": [
+        "Inverse"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.adjugate",
+      "label": "伴随矩阵",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.matrix_operations",
+      "origin": "retained",
+      "original_labels": [
+        "伴随矩阵"
+      ],
+      "aliases": [
+        "Adjugate"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.block_matrix",
+      "label": "分块矩阵",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.matrix_operations",
+      "origin": "retained",
+      "original_labels": [
+        "分块矩阵"
+      ],
+      "aliases": [
+        "Block Matrix"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.elementary_matrix",
+      "label": "初等矩阵",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.matrix_operations",
+      "origin": "retained",
+      "original_labels": [
+        "初等矩阵"
+      ],
+      "aliases": [
+        "Elementary Matrix"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.matrix_equation",
+      "label": "矩阵方程",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.matrix_operations",
+      "origin": "retained",
+      "original_labels": [
+        "矩阵方程"
+      ],
+      "aliases": [
+        "Matrix Equation"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.special_matrices",
+      "label": "特殊矩阵",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.matrix_operations",
+      "origin": "refined",
+      "original_labels": [
+        "对称矩阵"
+      ],
+      "aliases": [
+        "对称矩阵",
+        "对角矩阵"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.noncommutativity",
+      "label": "矩阵乘法不满足交换律",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.matrix_operations",
+      "origin": "refined",
+      "original_labels": [
+        "不满足交换律"
+      ],
+      "aliases": [
+        "不可交换"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.systems",
+      "label": "初等变换与线性方程组",
+      "kind": "module",
+      "course": "la",
+      "parent": "course.la",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.elementary_row",
+      "label": "初等行变换",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.systems",
+      "origin": "retained",
+      "original_labels": [
+        "初等行变换"
+      ],
+      "aliases": [
+        "行变换"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.elementary_column",
+      "label": "初等列变换",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.systems",
+      "origin": "retained",
+      "original_labels": [
+        "初等列变换"
+      ],
+      "aliases": [
+        "列变换"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.gaussian_elimination",
+      "label": "高斯消元",
+      "kind": "detail",
+      "course": "la",
+      "parent": "la.elementary_row",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "消元法"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.row_echelon",
+      "label": "行阶梯形矩阵",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.systems",
+      "origin": "retained",
+      "original_labels": [
+        "行阶梯形矩阵"
+      ],
+      "aliases": [
+        "阶梯形"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.reduced_row_echelon",
+      "label": "行最简形矩阵",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.systems",
+      "origin": "retained",
+      "original_labels": [
+        "行最简形矩阵"
+      ],
+      "aliases": [
+        "最简形"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.matrix_equivalence",
+      "label": "矩阵等价",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.systems",
+      "origin": "retained",
+      "original_labels": [
+        "矩阵等价"
+      ],
+      "aliases": [
+        "等价矩阵"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.matrix_rank",
+      "label": "矩阵的秩",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.systems",
+      "origin": "retained",
+      "original_labels": [
+        "矩阵的秩"
+      ],
+      "aliases": [
+        "Rank"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.homogeneous_system",
+      "label": "齐次线性方程组",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.systems",
+      "origin": "refined",
+      "original_labels": [
+        "n元齐次"
+      ],
+      "aliases": [
+        "齐次方程组"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.nonhomogeneous_system",
+      "label": "非齐次线性方程组",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.systems",
+      "origin": "refined",
+      "original_labels": [
+        "n元非齐次"
+      ],
+      "aliases": [
+        "非齐次方程组"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.solution_structure",
+      "label": "解的结构",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.systems",
+      "origin": "refined",
+      "original_labels": [
+        "线性方程组解的结构"
+      ],
+      "aliases": [
+        "通解"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.fundamental_solution",
+      "label": "基础解系",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.systems",
+      "origin": "retained",
+      "original_labels": [
+        "基础解系"
+      ],
+      "aliases": [
+        "Fundamental Solution"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.augmented_matrix",
+      "label": "增广矩阵",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.systems",
+      "origin": "retained",
+      "original_labels": [
+        "增广矩阵"
+      ],
+      "aliases": [
+        "Augmented Matrix"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.solvability",
+      "label": "解的判定",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.systems",
+      "origin": "refined",
+      "original_labels": [
+        "有解充要条件",
+        "无解充要条件"
+      ],
+      "aliases": [
+        "有解",
+        "无解",
+        "唯一解"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.vector",
+      "label": "向量组与向量空间",
+      "kind": "module",
+      "course": "la",
+      "parent": "course.la",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.n_dim_vector",
+      "label": "n 维向量",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.vector",
+      "origin": "retained",
+      "original_labels": [
+        "n维向量"
+      ],
+      "aliases": [
+        "向量"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.linear_combination",
+      "label": "线性组合与线性表示",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.vector",
+      "origin": "refined",
+      "original_labels": [
+        "线性表示"
+      ],
+      "aliases": [
+        "线性表示"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.vector_group_equivalence",
+      "label": "向量组等价",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.vector",
+      "origin": "retained",
+      "original_labels": [
+        "向量组等价"
+      ],
+      "aliases": [
+        "等价向量组"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.linear_dependence",
+      "label": "线性相关与线性无关",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.vector",
+      "origin": "refined",
+      "original_labels": [
+        "向量组的线性相关"
+      ],
+      "aliases": [
+        "线性相关性"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.maximal_independent_group",
+      "label": "最大线性无关组",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.vector",
+      "origin": "retained",
+      "original_labels": [
+        "最大线性无关组"
+      ],
+      "aliases": [
+        "极大无关组"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.vector_group_rank",
+      "label": "向量组的秩",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.vector",
+      "origin": "retained",
+      "original_labels": [
+        "向量组的秩"
+      ],
+      "aliases": [
+        "向量组秩"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.vector_space",
+      "label": "向量空间",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.vector",
+      "origin": "retained",
+      "original_labels": [
+        "向量空间"
+      ],
+      "aliases": [
+        "Vector Space"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.subspace",
+      "label": "子空间",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.vector",
+      "origin": "retained",
+      "original_labels": [
+        "子空间"
+      ],
+      "aliases": [
+        "Subspace"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.basis_dimension",
+      "label": "基与维数",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.vector",
+      "origin": "refined",
+      "original_labels": [
+        "基"
+      ],
+      "aliases": [
+        "基",
+        "维数"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.coordinates",
+      "label": "坐标",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.vector",
+      "origin": "refined",
+      "original_labels": [
+        "向量在基下的坐标",
+        "坐标为分量"
+      ],
+      "aliases": [
+        "坐标向量"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.transition_matrix",
+      "label": "过渡矩阵",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.vector",
+      "origin": "retained",
+      "original_labels": [
+        "过渡矩阵"
+      ],
+      "aliases": [
+        "基变换"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.span",
+      "label": "生成空间",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.vector",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Span"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.rank_dimension",
+      "label": "秩与维数关系",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.vector",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "秩-维数"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.inner_product_spaces",
+      "label": "内积空间与正交性",
+      "kind": "module",
+      "course": "la",
+      "parent": "course.la",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "la_axler",
+        "la_mit1806"
+      ]
+    },
+    {
+      "id": "la.inner_product",
+      "label": "内积",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.inner_product_spaces",
+      "origin": "refined",
+      "original_labels": [
+        "向量内积"
+      ],
+      "aliases": [
+        "Inner Product"
+      ],
+      "source_refs": [
+        "la_axler",
+        "la_mit1806"
+      ]
+    },
+    {
+      "id": "la.norm",
+      "label": "范数",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.inner_product_spaces",
+      "origin": "refined",
+      "original_labels": [
+        "向量长度(范数)"
+      ],
+      "aliases": [
+        "向量长度"
+      ],
+      "source_refs": [
+        "la_axler",
+        "la_mit1806"
+      ]
+    },
+    {
+      "id": "la.orthogonality",
+      "label": "正交与正交向量组",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.inner_product_spaces",
+      "origin": "refined",
+      "original_labels": [
+        "正交向量组",
+        "两两正交线性无关"
+      ],
+      "aliases": [
+        "正交"
+      ],
+      "source_refs": [
+        "la_axler",
+        "la_mit1806"
+      ]
+    },
+    {
+      "id": "la.orthonormal_basis",
+      "label": "标准正交基",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.inner_product_spaces",
+      "origin": "retained",
+      "original_labels": [
+        "标准正交基"
+      ],
+      "aliases": [
+        "Orthonormal Basis"
+      ],
+      "source_refs": [
+        "la_axler",
+        "la_mit1806"
+      ]
+    },
+    {
+      "id": "la.gram_schmidt",
+      "label": "施密特正交化",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.inner_product_spaces",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Gram-Schmidt"
+      ],
+      "source_refs": [
+        "la_axler",
+        "la_mit1806"
+      ]
+    },
+    {
+      "id": "la.gram_schmidt_detail",
+      "label": "施密特正交化步骤",
+      "kind": "detail",
+      "course": "la",
+      "parent": "la.gram_schmidt",
+      "origin": "refined",
+      "original_labels": [
+        "施密特(Schmidt)正交化"
+      ],
+      "aliases": [
+        "正交化"
+      ],
+      "source_refs": [
+        "la_axler",
+        "la_mit1806"
+      ]
+    },
+    {
+      "id": "la.orthogonal_matrix",
+      "label": "正交矩阵",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.inner_product_spaces",
+      "origin": "retained",
+      "original_labels": [
+        "正交矩阵"
+      ],
+      "aliases": [
+        "Orthogonal Matrix"
+      ],
+      "source_refs": [
+        "la_axler",
+        "la_mit1806"
+      ]
+    },
+    {
+      "id": "la.orthogonal_transformation",
+      "label": "正交变换",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.inner_product_spaces",
+      "origin": "retained",
+      "original_labels": [
+        "正交变换"
+      ],
+      "aliases": [
+        "Orthogonal Transformation"
+      ],
+      "source_refs": [
+        "la_axler",
+        "la_mit1806"
+      ]
+    },
+    {
+      "id": "la.orthogonal_complement",
+      "label": "正交补",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.inner_product_spaces",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Orthogonal Complement"
+      ],
+      "source_refs": [
+        "la_axler",
+        "la_mit1806"
+      ]
+    },
+    {
+      "id": "la.orthogonal_projection",
+      "label": "正交投影",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.inner_product_spaces",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Projection"
+      ],
+      "source_refs": [
+        "la_axler",
+        "la_mit1806"
+      ]
+    },
+    {
+      "id": "la.eigen",
+      "label": "特征值与相似对角化",
+      "kind": "module",
+      "course": "la",
+      "parent": "course.la",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.eigenvalue",
+      "label": "特征值",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.eigen",
+      "origin": "refined",
+      "original_labels": [
+        "方阵的特征值与特征向量",
+        "特征值实数"
+      ],
+      "aliases": [
+        "Eigenvalue"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.eigenvector",
+      "label": "特征向量",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.eigen",
+      "origin": "refined",
+      "original_labels": [
+        "方阵的特征值与特征向量"
+      ],
+      "aliases": [
+        "Eigenvector"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.characteristic_polynomial",
+      "label": "特征多项式",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.eigen",
+      "origin": "refined",
+      "original_labels": [
+        "求解特征方程"
+      ],
+      "aliases": [
+        "特征方程"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.eigenvalue_properties",
+      "label": "特征值性质",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.eigen",
+      "origin": "refined",
+      "original_labels": [
+        "特征值与对应行列式的关系",
+        "相似特征值相等"
+      ],
+      "aliases": [
+        "迹",
+        "行列式"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.similar_matrix",
+      "label": "相似矩阵",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.eigen",
+      "origin": "retained",
+      "original_labels": [
+        "相似矩阵"
+      ],
+      "aliases": [
+        "Similar Matrix"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.diagonalizable",
+      "label": "可对角化条件",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.eigen",
+      "origin": "refined",
+      "original_labels": [
+        "可对角化充要条件"
+      ],
+      "aliases": [
+        "对角化"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.independent_eigenvectors",
+      "label": "特征向量线性无关",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.eigen",
+      "origin": "refined",
+      "original_labels": [
+        "不相等特征值对应特征向量线性无关"
+      ],
+      "aliases": [
+        "特征向量无关"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.real_symmetric",
+      "label": "实对称矩阵",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.eigen",
+      "origin": "refined",
+      "original_labels": [
+        "对称矩阵"
+      ],
+      "aliases": [
+        "Symmetric Matrix"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.orthogonal_diagonalization",
+      "label": "实对称矩阵正交对角化",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.eigen",
+      "origin": "refined",
+      "original_labels": [
+        "对称矩阵对角化",
+        "必可正交对角化"
+      ],
+      "aliases": [
+        "正交对角化"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.jordan_form",
+      "label": "若尔当标准形",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.eigen",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Jordan Form"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.trace_eigenvalues",
+      "label": "迹与特征值",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.eigen",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "特征值之和"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.quadratic_forms",
+      "label": "二次型与正定性",
+      "kind": "module",
+      "course": "la",
+      "parent": "course.la",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.quadratic_form",
+      "label": "二次型",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.quadratic_forms",
+      "origin": "retained",
+      "original_labels": [
+        "二次型"
+      ],
+      "aliases": [
+        "Quadratic Form"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.quadratic_matrix",
+      "label": "二次型矩阵",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.quadratic_forms",
+      "origin": "refined",
+      "original_labels": [
+        "二次型f的矩阵"
+      ],
+      "aliases": [
+        "对称矩阵表示"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.congruence",
+      "label": "合同变换",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.quadratic_forms",
+      "origin": "refined",
+      "original_labels": [
+        "合同"
+      ],
+      "aliases": [
+        "合同"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.standard_form",
+      "label": "标准形",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.quadratic_forms",
+      "origin": "refined",
+      "original_labels": [
+        "标准型"
+      ],
+      "aliases": [
+        "标准型"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.completing_square",
+      "label": "配方法",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.quadratic_forms",
+      "origin": "retained",
+      "original_labels": [
+        "配方法"
+      ],
+      "aliases": [
+        "配方法化标准形"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.orthogonal_standard",
+      "label": "正交变换化标准形",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.quadratic_forms",
+      "origin": "refined",
+      "original_labels": [
+        "正交变换"
+      ],
+      "aliases": [
+        "正交变换"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.inertia",
+      "label": "惯性定理",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.quadratic_forms",
+      "origin": "retained",
+      "original_labels": [
+        "惯性定理"
+      ],
+      "aliases": [
+        "正负惯性指数"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.positive_definite",
+      "label": "正定二次型",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.quadratic_forms",
+      "origin": "retained",
+      "original_labels": [
+        "正定二次型"
+      ],
+      "aliases": [
+        "Positive Definite"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.positive_definite_test",
+      "label": "正定判定",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.quadratic_forms",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "顺序主子式"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.negative_definite",
+      "label": "负定与半正定",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.quadratic_forms",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Negative Definite"
+      ],
+      "source_refs": [
+        "la_mit1806",
+        "la_axler"
+      ]
+    },
+    {
+      "id": "la.linear_maps",
+      "label": "线性映射与矩阵表示",
+      "kind": "module",
+      "course": "la",
+      "parent": "course.la",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "la_axler",
+        "la_mit1806"
+      ]
+    },
+    {
+      "id": "la.linear_map",
+      "label": "线性映射",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.linear_maps",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Linear Map"
+      ],
+      "source_refs": [
+        "la_axler",
+        "la_mit1806"
+      ]
+    },
+    {
+      "id": "la.kernel_image",
+      "label": "核与像",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.linear_maps",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Kernel"
+      ],
+      "source_refs": [
+        "la_axler",
+        "la_mit1806"
+      ]
+    },
+    {
+      "id": "la.matrix_representation",
+      "label": "矩阵表示",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.linear_maps",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "表示矩阵"
+      ],
+      "source_refs": [
+        "la_axler",
+        "la_mit1806"
+      ]
+    },
+    {
+      "id": "la.rank_nullity",
+      "label": "秩-零化度定理",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.linear_maps",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Rank-Nullity"
+      ],
+      "source_refs": [
+        "la_axler",
+        "la_mit1806"
+      ]
+    },
+    {
+      "id": "la.change_of_basis",
+      "label": "基变换与相似",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.linear_maps",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "相似变换"
+      ],
+      "source_refs": [
+        "la_axler",
+        "la_mit1806"
+      ]
+    },
+    {
+      "id": "la.invariant_subspace",
+      "label": "不变子空间",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.linear_maps",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Invariant Subspace"
+      ],
+      "source_refs": [
+        "la_axler",
+        "la_mit1806"
+      ]
+    },
+    {
+      "id": "la.isomorphism",
+      "label": "同构",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.linear_maps",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Isomorphism"
+      ],
+      "source_refs": [
+        "la_axler",
+        "la_mit1806"
+      ]
+    },
+    {
+      "id": "la.decomposition",
+      "label": "矩阵分解",
+      "kind": "module",
+      "course": "la",
+      "parent": "course.la",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "la_trefethen",
+        "la_golub"
+      ]
+    },
+    {
+      "id": "la.lu",
+      "label": "LU 分解",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.decomposition",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "LU"
+      ],
+      "source_refs": [
+        "la_trefethen",
+        "la_golub"
+      ]
+    },
+    {
+      "id": "la.qr",
+      "label": "QR 分解",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.decomposition",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "QR"
+      ],
+      "source_refs": [
+        "la_trefethen",
+        "la_golub"
+      ]
+    },
+    {
+      "id": "la.eigen_decomposition",
+      "label": "特征分解",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.decomposition",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Eigendecomposition"
+      ],
+      "source_refs": [
+        "la_trefethen",
+        "la_golub"
+      ]
+    },
+    {
+      "id": "la.svd",
+      "label": "奇异值分解",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.decomposition",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "SVD"
+      ],
+      "source_refs": [
+        "la_trefethen",
+        "la_golub"
+      ]
+    },
+    {
+      "id": "la.svd_detail",
+      "label": "SVD 计算与截断",
+      "kind": "detail",
+      "course": "la",
+      "parent": "la.svd",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "低秩近似"
+      ],
+      "source_refs": [
+        "la_trefethen",
+        "la_golub"
+      ]
+    },
+    {
+      "id": "la.polar_decomposition",
+      "label": "极分解",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.decomposition",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Polar Decomposition"
+      ],
+      "source_refs": [
+        "la_trefethen",
+        "la_golub"
+      ]
+    },
+    {
+      "id": "la.low_rank",
+      "label": "低秩近似",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.decomposition",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Low-rank"
+      ],
+      "source_refs": [
+        "la_trefethen",
+        "la_golub"
+      ]
+    },
+    {
+      "id": "la.pseudoinverse",
+      "label": "伪逆",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.decomposition",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Moore-Penrose"
+      ],
+      "source_refs": [
+        "la_trefethen",
+        "la_golub"
+      ]
+    },
+    {
+      "id": "la.pca",
+      "label": "主成分分析 PCA",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.decomposition",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "PCA"
+      ],
+      "source_refs": [
+        "la_trefethen",
+        "la_golub"
+      ]
+    },
+    {
+      "id": "la.applications",
+      "label": "应用与数值计算",
+      "kind": "module",
+      "course": "la",
+      "parent": "course.la",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "la_trefethen",
+        "la_mit1806"
+      ]
+    },
+    {
+      "id": "la.least_squares",
+      "label": "最小二乘",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.applications",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Least Squares"
+      ],
+      "source_refs": [
+        "la_trefethen",
+        "la_mit1806"
+      ]
+    },
+    {
+      "id": "la.linear_regression_matrix",
+      "label": "线性回归的矩阵形式",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.applications",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "正规方程"
+      ],
+      "source_refs": [
+        "la_trefethen",
+        "la_mit1806"
+      ]
+    },
+    {
+      "id": "la.image_transform",
+      "label": "图像变换与齐次坐标",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.applications",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "齐次坐标"
+      ],
+      "source_refs": [
+        "la_trefethen",
+        "la_mit1806"
+      ]
+    },
+    {
+      "id": "la.markov_stationary",
+      "label": "马尔可夫链平稳分布",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.applications",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "la_trefethen",
+        "la_mit1806"
+      ]
+    },
+    {
+      "id": "la.numerical_stability",
+      "label": "数值稳定性",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.applications",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Stability"
+      ],
+      "source_refs": [
+        "la_trefethen",
+        "la_mit1806"
+      ]
+    },
+    {
+      "id": "la.iterative_methods",
+      "label": "迭代法",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.applications",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Jacobi",
+        "共轭梯度"
+      ],
+      "source_refs": [
+        "la_trefethen",
+        "la_mit1806"
+      ]
+    },
+    {
+      "id": "la.condition_number",
+      "label": "条件数",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.applications",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Condition Number"
+      ],
+      "source_refs": [
+        "la_trefethen",
+        "la_mit1806"
+      ]
+    },
+    {
+      "id": "la.sparse_matrix",
+      "label": "稀疏矩阵存储",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.applications",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "la_trefethen",
+        "la_mit1806"
+      ]
+    },
+    {
+      "id": "la.randomized_svd",
+      "label": "随机化 SVD",
+      "kind": "concept",
+      "course": "la",
+      "parent": "la.applications",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Randomized SVD"
+      ],
+      "source_refs": [
+        "la_trefethen",
+        "la_mit1806"
+      ]
+    }
+  ],
+  "summary": {
+    "course": {
+      "id": "la",
+      "label": "线性代数",
+      "domain": "math",
+      "color_dark": "#a9a3c9",
+      "color_light": "#5a547a",
+      "principles": [
+        "按“行列式—矩阵—方程组—向量空间—内积—特征值—二次型—线性映射—矩阵分解—应用”组织。",
+        "计算与几何并重：每个核心概念尽量同时给出代数定义和几何直观。",
+        "补线性映射、矩阵分解与数值计算，和图形学、AI、数据挖掘衔接。",
+        "不把公式推导当知识点；行列式展开、高斯消元、施密特正交化、SVD 只做细分流程。",
+        "应用模块只收最小二乘、PCA、图像变换、马尔可夫平稳分布等有明确下游关系的点。"
+      ],
+      "sources": [
+        {
+          "id": "la_mit1806",
+          "title": "MIT 18.06：Linear Algebra",
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+          "note": "方程组、向量空间、特征值与对称矩阵的课程主线。"
+        },
+        {
+          "id": "la_axler",
+          "title": "Linear Algebra Done Right",
+          "url": "https://linear.axler.net/",
+          "note": "线性映射、特征值、内积空间与谱定理。"
+        },
+        {
+          "id": "la_trefethen",
+          "title": "Numerical Linear Algebra",
+          "url": "https://people.maths.ox.ac.uk/trefethen/text.html",
+          "note": "LU/QR/SVD、最小二乘、条件数与数值稳定性。"
+        },
+        {
+          "id": "la_3b1b",
+          "title": "Essence of Linear Algebra（3Blue1Brown）",
+          "url": "https://www.3blue1brown.com/topics/linear-algebra",
+          "note": "用几何直观解释向量、矩阵、行列式与特征值。"
+        },
+        {
+          "id": "la_golub",
+          "title": "Matrix Computations（Golub & Van Loan）",
+          "url": "https://jhupbooks.press.jhu.edu/title/matrix-computations",
+          "note": "矩阵分解与数值算法的权威参考。"
+        }
+      ],
+      "modules": [
+        [
+          "determinants",
+          "行列式与展开",
+          [
+            "la_mit1806",
+            "la_axler"
+          ],
+          [
+            [
+              "determinant",
+              "n 阶行列式",
+              [
+                "Determinant"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "permutation_inversion",
+              "排列与逆序数",
+              [
+                "逆序数"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "determinant_properties",
+              "行列式性质",
+              [
+                "行列式运算"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "cofactor",
+              "余子式与代数余子式",
+              [
+                "代数余子式"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "laplace_expansion",
+              "按行/列展开",
+              [
+                "拉普拉斯展开"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "laplace_detail",
+              "行列式展开计算",
+              [
+                "展开法则"
+              ],
+              "detail",
+              "la.laplace_expansion"
+            ],
+            [
+              "vandermonde",
+              "范德蒙德行列式",
+              [
+                "Vandermonde"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "triangular_determinant",
+              "三角行列式",
+              [
+                "上三角",
+                "下三角"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "block_diagonal_determinant",
+              "分块对角行列式",
+              [
+                "分块行列式"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "determinant_multiplication",
+              "行列式乘法",
+              [
+                "行列式乘积"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "cramer",
+              "克拉默法则",
+              [
+                "Cramer's Rule"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "determinant_invertibility",
+              "行列式与可逆性",
+              [
+                "非奇异"
+              ],
+              "concept",
+              null
+            ]
+          ]
+        ],
+        [
+          "matrix_operations",
+          "矩阵及其运算",
+          [
+            "la_mit1806",
+            "la_axler"
+          ],
+          [
+            [
+              "matrix",
+              "矩阵",
+              [
+                "Matrix"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "matrix_add_scalar",
+              "矩阵加法与数乘",
+              [
+                "矩阵线性运算"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "matrix_multiplication",
+              "矩阵乘法",
+              [
+                "Matrix Multiplication"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "transpose",
+              "矩阵转置",
+              [
+                "Transpose"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "matrix_power",
+              "方阵的幂",
+              [
+                "矩阵幂"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "inverse",
+              "逆矩阵",
+              [
+                "Inverse"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "adjugate",
+              "伴随矩阵",
+              [
+                "Adjugate"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "block_matrix",
+              "分块矩阵",
+              [
+                "Block Matrix"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "elementary_matrix",
+              "初等矩阵",
+              [
+                "Elementary Matrix"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "matrix_equation",
+              "矩阵方程",
+              [
+                "Matrix Equation"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "special_matrices",
+              "特殊矩阵",
+              [
+                "对称矩阵",
+                "对角矩阵"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "noncommutativity",
+              "矩阵乘法不满足交换律",
+              [
+                "不可交换"
+              ],
+              "concept",
+              null
+            ]
+          ]
+        ],
+        [
+          "systems",
+          "初等变换与线性方程组",
+          [
+            "la_mit1806",
+            "la_axler"
+          ],
+          [
+            [
+              "elementary_row",
+              "初等行变换",
+              [
+                "行变换"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "elementary_column",
+              "初等列变换",
+              [
+                "列变换"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "gaussian_elimination",
+              "高斯消元",
+              [
+                "消元法"
+              ],
+              "detail",
+              "la.elementary_row"
+            ],
+            [
+              "row_echelon",
+              "行阶梯形矩阵",
+              [
+                "阶梯形"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "reduced_row_echelon",
+              "行最简形矩阵",
+              [
+                "最简形"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "matrix_equivalence",
+              "矩阵等价",
+              [
+                "等价矩阵"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "matrix_rank",
+              "矩阵的秩",
+              [
+                "Rank"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "homogeneous_system",
+              "齐次线性方程组",
+              [
+                "齐次方程组"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "nonhomogeneous_system",
+              "非齐次线性方程组",
+              [
+                "非齐次方程组"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "solution_structure",
+              "解的结构",
+              [
+                "通解"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "fundamental_solution",
+              "基础解系",
+              [
+                "Fundamental Solution"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "augmented_matrix",
+              "增广矩阵",
+              [
+                "Augmented Matrix"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "solvability",
+              "解的判定",
+              [
+                "有解",
+                "无解",
+                "唯一解"
+              ],
+              "concept",
+              null
+            ]
+          ]
+        ],
+        [
+          "vector",
+          "向量组与向量空间",
+          [
+            "la_mit1806",
+            "la_axler"
+          ],
+          [
+            [
+              "n_dim_vector",
+              "n 维向量",
+              [
+                "向量"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "linear_combination",
+              "线性组合与线性表示",
+              [
+                "线性表示"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "vector_group_equivalence",
+              "向量组等价",
+              [
+                "等价向量组"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "linear_dependence",
+              "线性相关与线性无关",
+              [
+                "线性相关性"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "maximal_independent_group",
+              "最大线性无关组",
+              [
+                "极大无关组"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "vector_group_rank",
+              "向量组的秩",
+              [
+                "向量组秩"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "vector_space",
+              "向量空间",
+              [
+                "Vector Space"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "subspace",
+              "子空间",
+              [
+                "Subspace"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "basis_dimension",
+              "基与维数",
+              [
+                "基",
+                "维数"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "coordinates",
+              "坐标",
+              [
+                "坐标向量"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "transition_matrix",
+              "过渡矩阵",
+              [
+                "基变换"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "span",
+              "生成空间",
+              [
+                "Span"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "rank_dimension",
+              "秩与维数关系",
+              [
+                "秩-维数"
+              ],
+              "concept",
+              null
+            ]
+          ]
+        ],
+        [
+          "inner_product_spaces",
+          "内积空间与正交性",
+          [
+            "la_axler",
+            "la_mit1806"
+          ],
+          [
+            [
+              "inner_product",
+              "内积",
+              [
+                "Inner Product"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "norm",
+              "范数",
+              [
+                "向量长度"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "orthogonality",
+              "正交与正交向量组",
+              [
+                "正交"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "orthonormal_basis",
+              "标准正交基",
+              [
+                "Orthonormal Basis"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "gram_schmidt",
+              "施密特正交化",
+              [
+                "Gram-Schmidt"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "gram_schmidt_detail",
+              "施密特正交化步骤",
+              [
+                "正交化"
+              ],
+              "detail",
+              "la.gram_schmidt"
+            ],
+            [
+              "orthogonal_matrix",
+              "正交矩阵",
+              [
+                "Orthogonal Matrix"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "orthogonal_transformation",
+              "正交变换",
+              [
+                "Orthogonal Transformation"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "orthogonal_complement",
+              "正交补",
+              [
+                "Orthogonal Complement"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "orthogonal_projection",
+              "正交投影",
+              [
+                "Projection"
+              ],
+              "concept",
+              null
+            ]
+          ]
+        ],
+        [
+          "eigen",
+          "特征值与相似对角化",
+          [
+            "la_mit1806",
+            "la_axler"
+          ],
+          [
+            [
+              "eigenvalue",
+              "特征值",
+              [
+                "Eigenvalue"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "eigenvector",
+              "特征向量",
+              [
+                "Eigenvector"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "characteristic_polynomial",
+              "特征多项式",
+              [
+                "特征方程"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "eigenvalue_properties",
+              "特征值性质",
+              [
+                "迹",
+                "行列式"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "similar_matrix",
+              "相似矩阵",
+              [
+                "Similar Matrix"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "diagonalizable",
+              "可对角化条件",
+              [
+                "对角化"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "independent_eigenvectors",
+              "特征向量线性无关",
+              [
+                "特征向量无关"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "real_symmetric",
+              "实对称矩阵",
+              [
+                "Symmetric Matrix"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "orthogonal_diagonalization",
+              "实对称矩阵正交对角化",
+              [
+                "正交对角化"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "jordan_form",
+              "若尔当标准形",
+              [
+                "Jordan Form"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "trace_eigenvalues",
+              "迹与特征值",
+              [
+                "特征值之和"
+              ],
+              "concept",
+              null
+            ]
+          ]
+        ],
+        [
+          "quadratic_forms",
+          "二次型与正定性",
+          [
+            "la_mit1806",
+            "la_axler"
+          ],
+          [
+            [
+              "quadratic_form",
+              "二次型",
+              [
+                "Quadratic Form"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "quadratic_matrix",
+              "二次型矩阵",
+              [
+                "对称矩阵表示"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "congruence",
+              "合同变换",
+              [
+                "合同"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "standard_form",
+              "标准形",
+              [
+                "标准型"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "completing_square",
+              "配方法",
+              [
+                "配方法化标准形"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "orthogonal_standard",
+              "正交变换化标准形",
+              [
+                "正交变换"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "inertia",
+              "惯性定理",
+              [
+                "正负惯性指数"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "positive_definite",
+              "正定二次型",
+              [
+                "Positive Definite"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "positive_definite_test",
+              "正定判定",
+              [
+                "顺序主子式"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "negative_definite",
+              "负定与半正定",
+              [
+                "Negative Definite"
+              ],
+              "concept",
+              null
+            ]
+          ]
+        ],
+        [
+          "linear_maps",
+          "线性映射与矩阵表示",
+          [
+            "la_axler",
+            "la_mit1806"
+          ],
+          [
+            [
+              "linear_map",
+              "线性映射",
+              [
+                "Linear Map"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "kernel_image",
+              "核与像",
+              [
+                "Kernel"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "matrix_representation",
+              "矩阵表示",
+              [
+                "表示矩阵"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "rank_nullity",
+              "秩-零化度定理",
+              [
+                "Rank-Nullity"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "change_of_basis",
+              "基变换与相似",
+              [
+                "相似变换"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "invariant_subspace",
+              "不变子空间",
+              [
+                "Invariant Subspace"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "isomorphism",
+              "同构",
+              [
+                "Isomorphism"
+              ],
+              "concept",
+              null
+            ]
+          ]
+        ],
+        [
+          "decomposition",
+          "矩阵分解",
+          [
+            "la_trefethen",
+            "la_golub"
+          ],
+          [
+            [
+              "lu",
+              "LU 分解",
+              [
+                "LU"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "qr",
+              "QR 分解",
+              [
+                "QR"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "eigen_decomposition",
+              "特征分解",
+              [
+                "Eigendecomposition"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "svd",
+              "奇异值分解",
+              [
+                "SVD"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "svd_detail",
+              "SVD 计算与截断",
+              [
+                "低秩近似"
+              ],
+              "detail",
+              "la.svd"
+            ],
+            [
+              "polar_decomposition",
+              "极分解",
+              [
+                "Polar Decomposition"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "low_rank",
+              "低秩近似",
+              [
+                "Low-rank"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "pseudoinverse",
+              "伪逆",
+              [
+                "Moore-Penrose"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "pca",
+              "主成分分析 PCA",
+              [
+                "PCA"
+              ],
+              "concept",
+              null
+            ]
+          ]
+        ],
+        [
+          "applications",
+          "应用与数值计算",
+          [
+            "la_trefethen",
+            "la_mit1806"
+          ],
+          [
+            [
+              "least_squares",
+              "最小二乘",
+              [
+                "Least Squares"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "linear_regression_matrix",
+              "线性回归的矩阵形式",
+              [
+                "正规方程"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "image_transform",
+              "图像变换与齐次坐标",
+              [
+                "齐次坐标"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "markov_stationary",
+              "马尔可夫链平稳分布",
+              [],
+              "concept",
+              null
+            ],
+            [
+              "numerical_stability",
+              "数值稳定性",
+              [
+                "Stability"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "iterative_methods",
+              "迭代法",
+              [
+                "Jacobi",
+                "共轭梯度"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "condition_number",
+              "条件数",
+              [
+                "Condition Number"
+              ],
+              "concept",
+              null
+            ],
+            [
+              "sparse_matrix",
+              "稀疏矩阵存储",
+              [],
+              "concept",
+              null
+            ],
+            [
+              "randomized_svd",
+              "随机化 SVD",
+              [
+                "Randomized SVD"
+              ],
+              "concept",
+              null
+            ]
+          ]
+        ]
+      ]
+    },
+    "modules": 10,
+    "knowledge_points": 106,
+    "details": 4,
+    "from_svg": 69,
+    "added": 37,
+    "per_module": [
+      {
+        "module": "la.determinants",
+        "label": "行列式与展开",
+        "points": 12
+      },
+      {
+        "module": "la.matrix_operations",
+        "label": "矩阵及其运算",
+        "points": 12
+      },
+      {
+        "module": "la.systems",
+        "label": "初等变换与线性方程组",
+        "points": 13
+      },
+      {
+        "module": "la.vector",
+        "label": "向量组与向量空间",
+        "points": 13
+      },
+      {
+        "module": "la.inner_product_spaces",
+        "label": "内积空间与正交性",
+        "points": 10
+      },
+      {
+        "module": "la.eigen",
+        "label": "特征值与相似对角化",
+        "points": 11
+      },
+      {
+        "module": "la.quadratic_forms",
+        "label": "二次型与正定性",
+        "points": 10
+      },
+      {
+        "module": "la.linear_maps",
+        "label": "线性映射与矩阵表示",
+        "points": 7
+      },
+      {
+        "module": "la.decomposition",
+        "label": "矩阵分解",
+        "points": 9
+      },
+      {
+        "module": "la.applications",
+        "label": "应用与数值计算",
+        "points": 9
+      }
+    ],
+    "errors": []
+  }
+}

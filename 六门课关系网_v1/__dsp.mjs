@@ -1,0 +1,10 @@
+﻿import { chromium } from "@playwright/test";
+const browser = await chromium.launch({ channel: "msedge" });
+const page = await browser.newPage({ viewport: { width: 1600, height: 1000 } });
+await page.goto("http://127.0.0.1:4176/", { waitUntil: "load" });
+await page.waitForSelector('#graph-status[data-loading="false"]', { timeout: 60000 });
+await page.waitForTimeout(900);
+await page.locator('.legend-button', { hasText: '数据结构' }).click();
+await page.waitForTimeout(1400);
+await page.screenshot({ path: "C:/Users/30275/Desktop/大创二dsh/__ds-final.png" });
+await browser.close();

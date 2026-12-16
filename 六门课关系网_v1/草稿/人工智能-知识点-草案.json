@@ -1,0 +1,2688 @@
+{
+  "note": "人工智能知识点草案：只含课程、模块与知识点节点，不含关系；确认后再合并进 data/knowledge-graph.json。",
+  "course": {
+    "id": "ai",
+    "label": "人工智能",
+    "domain": "software",
+    "color_dark": "#8fb8c9",
+    "color_light": "#3f6478"
+  },
+  "sources": [
+    {
+      "id": "ai_russell",
+      "title": "Artificial Intelligence: A Modern Approach（AIMA）",
+      "url": "https://aima.cs.berkeley.edu/",
+      "note": "智能体、搜索、逻辑、不确定性、规划与学习。"
+    },
+    {
+      "id": "ai_mit",
+      "title": "MIT 6.034：Artificial Intelligence",
+      "url": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/",
+      "note": "搜索、知识表示、推理与机器学习的课程主线。"
+    },
+    {
+      "id": "ai_isl",
+      "title": "Introduction to Statistical Learning",
+      "url": "https://www.statlearning.com/",
+      "note": "经典机器学习、评估与模型选择。"
+    },
+    {
+      "id": "ai_d2l",
+      "title": "Dive into Deep Learning",
+      "url": "https://d2l.ai/",
+      "note": "神经网络、CNN/RNN/Transformer 与训练实践。"
+    },
+    {
+      "id": "ai_slp",
+      "title": "Speech and Language Processing（Jurafsky & Martin）",
+      "url": "https://web.stanford.edu/~jurafsky/slp3/",
+      "note": "NLP、语言模型、序列标注与机器翻译。"
+    },
+    {
+      "id": "ai_cs231n",
+      "title": "Stanford CS231n：Deep Learning for Computer Vision",
+      "url": "https://cs231n.stanford.edu/",
+      "note": "图像分类、检测、分割与视觉模型。"
+    },
+    {
+      "id": "ai_sutton",
+      "title": "Reinforcement Learning: An Introduction（Sutton & Barto）",
+      "url": "http://incompleteideas.net/book/the-book-2nd.html",
+      "note": "MDP、值迭代、Q-learning 与策略梯度。"
+    },
+    {
+      "id": "ai_oecd",
+      "title": "OECD AI Principles",
+      "url": "https://oecd.ai/en/ai-principles",
+      "note": "AI 伦理、公平、透明、安全与治理。"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "ai.intro",
+      "label": "AI 概述与智能体",
+      "kind": "module",
+      "course": "ai",
+      "parent": "course.ai",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ai_russell",
+        "ai_mit"
+      ]
+    },
+    {
+      "id": "ai.ai",
+      "label": "人工智能",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.intro",
+      "origin": "refined",
+      "original_labels": [
+        "人工智能"
+      ],
+      "aliases": [
+        "Artificial Intelligence"
+      ],
+      "source_refs": [
+        "ai_russell",
+        "ai_mit"
+      ]
+    },
+    {
+      "id": "ai.history",
+      "label": "AI 发展简史",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.intro",
+      "origin": "refined",
+      "original_labels": [
+        "2.发展简史"
+      ],
+      "aliases": [
+        "三次浪潮"
+      ],
+      "source_refs": [
+        "ai_russell",
+        "ai_mit"
+      ]
+    },
+    {
+      "id": "ai.turing_test",
+      "label": "图灵测试",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.intro",
+      "origin": "refined",
+      "original_labels": [
+        "2.图灵测试"
+      ],
+      "aliases": [
+        "Turing Test"
+      ],
+      "source_refs": [
+        "ai_russell",
+        "ai_mit"
+      ]
+    },
+    {
+      "id": "ai.agent",
+      "label": "智能体",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.intro",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Agent"
+      ],
+      "source_refs": [
+        "ai_russell",
+        "ai_mit"
+      ]
+    },
+    {
+      "id": "ai.rational_agent",
+      "label": "理性智能体",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.intro",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Rational Agent"
+      ],
+      "source_refs": [
+        "ai_russell",
+        "ai_mit"
+      ]
+    },
+    {
+      "id": "ai.environment_types",
+      "label": "环境类型",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.intro",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "完全可观察",
+        "随机环境"
+      ],
+      "source_refs": [
+        "ai_russell",
+        "ai_mit"
+      ]
+    },
+    {
+      "id": "ai.agent_architecture",
+      "label": "智能体结构",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.intro",
+      "origin": "refined",
+      "original_labels": [
+        "13.智能体系统"
+      ],
+      "aliases": [
+        "反应式",
+        "慎思式",
+        "混合式"
+      ],
+      "source_refs": [
+        "ai_russell",
+        "ai_mit"
+      ]
+    },
+    {
+      "id": "ai.ai_schools",
+      "label": "AI 流派",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.intro",
+      "origin": "refined",
+      "original_labels": [
+        "3.人工智能"
+      ],
+      "aliases": [
+        "符号主义",
+        "连接主义",
+        "行为主义"
+      ],
+      "source_refs": [
+        "ai_russell",
+        "ai_mit"
+      ]
+    },
+    {
+      "id": "ai.perception_action",
+      "label": "感知—决策—行动",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.intro",
+      "origin": "refined",
+      "original_labels": [
+        "1.感知能力",
+        "2.机器感知"
+      ],
+      "aliases": [
+        "感知行动循环"
+      ],
+      "source_refs": [
+        "ai_russell",
+        "ai_mit"
+      ]
+    },
+    {
+      "id": "ai.ai_applications",
+      "label": "AI 应用版图",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.intro",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "应用场景"
+      ],
+      "source_refs": [
+        "ai_russell",
+        "ai_mit"
+      ]
+    },
+    {
+      "id": "ai.search",
+      "label": "搜索与博弈",
+      "kind": "module",
+      "course": "ai",
+      "parent": "course.ai",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ai_russell",
+        "ai_mit"
+      ]
+    },
+    {
+      "id": "ai.state_space",
+      "label": "状态空间搜索",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.search",
+      "origin": "refined",
+      "original_labels": [
+        "2.状态空间搜索"
+      ],
+      "aliases": [
+        "状态空间"
+      ],
+      "source_refs": [
+        "ai_russell",
+        "ai_mit"
+      ]
+    },
+    {
+      "id": "ai.blind_search",
+      "label": "盲目搜索",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.search",
+      "origin": "refined",
+      "original_labels": [
+        "5.盲目式搜索"
+      ],
+      "aliases": [
+        "无信息搜索"
+      ],
+      "source_refs": [
+        "ai_russell",
+        "ai_mit"
+      ]
+    },
+    {
+      "id": "ai.bfs",
+      "label": "广度优先搜索 BFS",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.search",
+      "origin": "refined",
+      "original_labels": [
+        "2.宽度优先BFS"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "ai_russell",
+        "ai_mit"
+      ]
+    },
+    {
+      "id": "ai.dfs",
+      "label": "深度优先搜索 DFS",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.search",
+      "origin": "refined",
+      "original_labels": [
+        "3.深度优先DFS"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "ai_russell",
+        "ai_mit"
+      ]
+    },
+    {
+      "id": "ai.ucs",
+      "label": "一致代价搜索",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.search",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "UCS"
+      ],
+      "source_refs": [
+        "ai_russell",
+        "ai_mit"
+      ]
+    },
+    {
+      "id": "ai.heuristic_search",
+      "label": "启发式搜索",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.search",
+      "origin": "refined",
+      "original_labels": [
+        "2.启发式搜索",
+        "6.启发式搜索"
+      ],
+      "aliases": [
+        "Heuristic Search"
+      ],
+      "source_refs": [
+        "ai_russell",
+        "ai_mit"
+      ]
+    },
+    {
+      "id": "ai.greedy_best_first",
+      "label": "贪心最佳优先搜索",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.search",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Greedy Best-First"
+      ],
+      "source_refs": [
+        "ai_russell",
+        "ai_mit"
+      ]
+    },
+    {
+      "id": "ai.astar",
+      "label": "A* 搜索",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.search",
+      "origin": "refined",
+      "original_labels": [
+        "A、A*算法",
+        "6.A*搜索算法"
+      ],
+      "aliases": [
+        "A*",
+        "A 搜索"
+      ],
+      "source_refs": [
+        "ai_russell",
+        "ai_mit"
+      ]
+    },
+    {
+      "id": "ai.astar_detail",
+      "label": "A* 可采纳性与一致性",
+      "kind": "detail",
+      "course": "ai",
+      "parent": "ai.astar",
+      "origin": "refined",
+      "original_labels": [
+        "2.可采纳性"
+      ],
+      "aliases": [
+        "可采纳",
+        "一致启发"
+      ],
+      "source_refs": [
+        "ai_russell",
+        "ai_mit"
+      ]
+    },
+    {
+      "id": "ai.local_search",
+      "label": "局部搜索",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.search",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "爬山法",
+        "模拟退火"
+      ],
+      "source_refs": [
+        "ai_russell",
+        "ai_mit"
+      ]
+    },
+    {
+      "id": "ai.genetic_algorithm",
+      "label": "遗传算法",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.search",
+      "origin": "refined",
+      "original_labels": [
+        "1.遗传算法",
+        "8.遗传算法及应用"
+      ],
+      "aliases": [
+        "GA"
+      ],
+      "source_refs": [
+        "ai_russell",
+        "ai_mit"
+      ]
+    },
+    {
+      "id": "ai.game_tree",
+      "label": "博弈树",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.search",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Game Tree"
+      ],
+      "source_refs": [
+        "ai_russell",
+        "ai_mit"
+      ]
+    },
+    {
+      "id": "ai.minimax",
+      "label": "极小极大搜索",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.search",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Minimax"
+      ],
+      "source_refs": [
+        "ai_russell",
+        "ai_mit"
+      ]
+    },
+    {
+      "id": "ai.alpha_beta",
+      "label": "Alpha-Beta 剪枝",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.search",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "α-β 剪枝"
+      ],
+      "source_refs": [
+        "ai_russell",
+        "ai_mit"
+      ]
+    },
+    {
+      "id": "ai.csp",
+      "label": "约束满足问题 CSP",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.search",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "CSP"
+      ],
+      "source_refs": [
+        "ai_russell",
+        "ai_mit"
+      ]
+    },
+    {
+      "id": "ai.knowledge",
+      "label": "知识表示与推理",
+      "kind": "module",
+      "course": "ai",
+      "parent": "course.ai",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ai_russell",
+        "ai_mit"
+      ]
+    },
+    {
+      "id": "ai.knowledge_representation",
+      "label": "知识表示",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.knowledge",
+      "origin": "refined",
+      "original_labels": [
+        "1.知识表示",
+        "3.知识表示"
+      ],
+      "aliases": [
+        "Knowledge Representation"
+      ],
+      "source_refs": [
+        "ai_russell",
+        "ai_mit"
+      ]
+    },
+    {
+      "id": "ai.propositional_logic",
+      "label": "命题逻辑表示",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.knowledge",
+      "origin": "refined",
+      "original_labels": [
+        "1.命题逻辑",
+        "2.命题逻辑"
+      ],
+      "aliases": [
+        "Propositional Logic"
+      ],
+      "source_refs": [
+        "ai_russell",
+        "ai_mit"
+      ]
+    },
+    {
+      "id": "ai.predicate_logic",
+      "label": "谓词逻辑表示",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.knowledge",
+      "origin": "refined",
+      "original_labels": [
+        "2.谓词逻辑",
+        "3.谓词逻辑表示法"
+      ],
+      "aliases": [
+        "Predicate Logic"
+      ],
+      "source_refs": [
+        "ai_russell",
+        "ai_mit"
+      ]
+    },
+    {
+      "id": "ai.first_order_logic",
+      "label": "一阶逻辑表示",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.knowledge",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "First-Order Logic"
+      ],
+      "source_refs": [
+        "ai_russell",
+        "ai_mit"
+      ]
+    },
+    {
+      "id": "ai.resolution",
+      "label": "归结推理",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.knowledge",
+      "origin": "refined",
+      "original_labels": [
+        "1.归结定义",
+        "5.归结反演"
+      ],
+      "aliases": [
+        "Resolution"
+      ],
+      "source_refs": [
+        "ai_russell",
+        "ai_mit"
+      ]
+    },
+    {
+      "id": "ai.inference_direction",
+      "label": "推理方向",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.knowledge",
+      "origin": "refined",
+      "original_labels": [
+        "1.正向推理",
+        "2.逆向推理"
+      ],
+      "aliases": [
+        "正向推理",
+        "反向推理"
+      ],
+      "source_refs": [
+        "ai_russell",
+        "ai_mit"
+      ]
+    },
+    {
+      "id": "ai.production_system",
+      "label": "产生式系统",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.knowledge",
+      "origin": "refined",
+      "original_labels": [
+        "1.产生式",
+        "2.产生式系统"
+      ],
+      "aliases": [
+        "Production System"
+      ],
+      "source_refs": [
+        "ai_russell",
+        "ai_mit"
+      ]
+    },
+    {
+      "id": "ai.semantic_network",
+      "label": "语义网络",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.knowledge",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Semantic Network"
+      ],
+      "source_refs": [
+        "ai_russell",
+        "ai_mit"
+      ]
+    },
+    {
+      "id": "ai.frame",
+      "label": "框架表示",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.knowledge",
+      "origin": "refined",
+      "original_labels": [
+        "1.框架表示法"
+      ],
+      "aliases": [
+        "Frame"
+      ],
+      "source_refs": [
+        "ai_russell",
+        "ai_mit"
+      ]
+    },
+    {
+      "id": "ai.ontology",
+      "label": "本体",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.knowledge",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Ontology"
+      ],
+      "source_refs": [
+        "ai_russell",
+        "ai_mit"
+      ]
+    },
+    {
+      "id": "ai.knowledge_graph",
+      "label": "知识图谱",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.knowledge",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Knowledge Graph"
+      ],
+      "source_refs": [
+        "ai_russell",
+        "ai_mit"
+      ]
+    },
+    {
+      "id": "ai.expert_system",
+      "label": "专家系统",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.knowledge",
+      "origin": "refined",
+      "original_labels": [
+        "专家系统"
+      ],
+      "aliases": [
+        "Expert System"
+      ],
+      "source_refs": [
+        "ai_russell",
+        "ai_mit"
+      ]
+    },
+    {
+      "id": "ai.uncertain_reasoning",
+      "label": "不确定性推理",
+      "kind": "module",
+      "course": "ai",
+      "parent": "course.ai",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ai_russell",
+        "ai_mit"
+      ]
+    },
+    {
+      "id": "ai.uncertainty",
+      "label": "不确定性",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.uncertain_reasoning",
+      "origin": "refined",
+      "original_labels": [
+        "2.不确定性"
+      ],
+      "aliases": [
+        "Uncertainty"
+      ],
+      "source_refs": [
+        "ai_russell",
+        "ai_mit"
+      ]
+    },
+    {
+      "id": "ai.probabilistic_reasoning",
+      "label": "概率推理",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.uncertain_reasoning",
+      "origin": "refined",
+      "original_labels": [
+        "概率论"
+      ],
+      "aliases": [
+        "Probabilistic Reasoning"
+      ],
+      "source_refs": [
+        "ai_russell",
+        "ai_mit"
+      ]
+    },
+    {
+      "id": "ai.bayesian_reasoning",
+      "label": "贝叶斯推理",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.uncertain_reasoning",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Bayesian Reasoning"
+      ],
+      "source_refs": [
+        "ai_russell",
+        "ai_mit"
+      ]
+    },
+    {
+      "id": "ai.bayesian_network",
+      "label": "贝叶斯网络",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.uncertain_reasoning",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Bayesian Network"
+      ],
+      "source_refs": [
+        "ai_russell",
+        "ai_mit"
+      ]
+    },
+    {
+      "id": "ai.hmm",
+      "label": "隐马尔可夫模型 HMM",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.uncertain_reasoning",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "HMM"
+      ],
+      "source_refs": [
+        "ai_russell",
+        "ai_mit"
+      ]
+    },
+    {
+      "id": "ai.fuzzy_set",
+      "label": "模糊集合",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.uncertain_reasoning",
+      "origin": "refined",
+      "original_labels": [
+        "1.模糊集合的定义"
+      ],
+      "aliases": [
+        "Fuzzy Set"
+      ],
+      "source_refs": [
+        "ai_russell",
+        "ai_mit"
+      ]
+    },
+    {
+      "id": "ai.fuzzy_reasoning",
+      "label": "模糊推理",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.uncertain_reasoning",
+      "origin": "refined",
+      "original_labels": [
+        "4.模糊推理"
+      ],
+      "aliases": [
+        "Fuzzy Reasoning"
+      ],
+      "source_refs": [
+        "ai_russell",
+        "ai_mit"
+      ]
+    },
+    {
+      "id": "ai.evidence_theory",
+      "label": "证据理论",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.uncertain_reasoning",
+      "origin": "refined",
+      "original_labels": [
+        "3.证据理论"
+      ],
+      "aliases": [
+        "D-S 证据理论"
+      ],
+      "source_refs": [
+        "ai_russell",
+        "ai_mit"
+      ]
+    },
+    {
+      "id": "ai.uncertainty_application",
+      "label": "不确定性推理应用",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.uncertain_reasoning",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "专家系统应用"
+      ],
+      "source_refs": [
+        "ai_russell",
+        "ai_mit"
+      ]
+    },
+    {
+      "id": "ai.ml",
+      "label": "机器学习基础",
+      "kind": "module",
+      "course": "ai",
+      "parent": "course.ai",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ai_isl",
+        "ai_d2l"
+      ]
+    },
+    {
+      "id": "ai.machine_learning",
+      "label": "机器学习",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.ml",
+      "origin": "refined",
+      "original_labels": [
+        "1.机器学习",
+        "4.机器学习"
+      ],
+      "aliases": [
+        "Machine Learning"
+      ],
+      "source_refs": [
+        "ai_isl",
+        "ai_d2l"
+      ]
+    },
+    {
+      "id": "ai.supervised",
+      "label": "监督学习",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.ml",
+      "origin": "refined",
+      "original_labels": [
+        "1.监督学习（有教师学习）"
+      ],
+      "aliases": [
+        "Supervised Learning"
+      ],
+      "source_refs": [
+        "ai_isl",
+        "ai_d2l"
+      ]
+    },
+    {
+      "id": "ai.unsupervised",
+      "label": "无监督学习",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.ml",
+      "origin": "refined",
+      "original_labels": [
+        "2.无监督学习（无教师学习）"
+      ],
+      "aliases": [
+        "Unsupervised Learning"
+      ],
+      "source_refs": [
+        "ai_isl",
+        "ai_d2l"
+      ]
+    },
+    {
+      "id": "ai.semi_supervised",
+      "label": "半监督学习",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.ml",
+      "origin": "refined",
+      "original_labels": [
+        "半监督学习"
+      ],
+      "aliases": [
+        "Semi-supervised"
+      ],
+      "source_refs": [
+        "ai_isl",
+        "ai_d2l"
+      ]
+    },
+    {
+      "id": "ai.feature_engineering",
+      "label": "特征工程",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.ml",
+      "origin": "refined",
+      "original_labels": [
+        "4.特征"
+      ],
+      "aliases": [
+        "Feature Engineering"
+      ],
+      "source_refs": [
+        "ai_isl",
+        "ai_d2l"
+      ]
+    },
+    {
+      "id": "ai.data_split",
+      "label": "训练/验证/测试集",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.ml",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "数据划分"
+      ],
+      "source_refs": [
+        "ai_isl",
+        "ai_d2l"
+      ]
+    },
+    {
+      "id": "ai.overfitting",
+      "label": "过拟合与欠拟合",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.ml",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Overfitting"
+      ],
+      "source_refs": [
+        "ai_isl",
+        "ai_d2l"
+      ]
+    },
+    {
+      "id": "ai.bias_variance",
+      "label": "偏差—方差权衡",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.ml",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Bias-Variance"
+      ],
+      "source_refs": [
+        "ai_isl",
+        "ai_d2l"
+      ]
+    },
+    {
+      "id": "ai.regularization",
+      "label": "正则化",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.ml",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Regularization"
+      ],
+      "source_refs": [
+        "ai_isl",
+        "ai_d2l"
+      ]
+    },
+    {
+      "id": "ai.cross_validation",
+      "label": "交叉验证",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.ml",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Cross Validation"
+      ],
+      "source_refs": [
+        "ai_isl",
+        "ai_d2l"
+      ]
+    },
+    {
+      "id": "ai.metrics",
+      "label": "评估指标",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.ml",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "准确率",
+        "精确率",
+        "召回率",
+        "F1",
+        "ROC-AUC"
+      ],
+      "source_refs": [
+        "ai_isl",
+        "ai_d2l"
+      ]
+    },
+    {
+      "id": "ai.model_selection",
+      "label": "模型选择",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.ml",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Model Selection"
+      ],
+      "source_refs": [
+        "ai_isl",
+        "ai_d2l"
+      ]
+    },
+    {
+      "id": "ai.classic_ml",
+      "label": "经典机器学习",
+      "kind": "module",
+      "course": "ai",
+      "parent": "course.ai",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ai_isl",
+        "ai_d2l"
+      ]
+    },
+    {
+      "id": "ai.linear_regression",
+      "label": "线性回归",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.classic_ml",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Linear Regression"
+      ],
+      "source_refs": [
+        "ai_isl",
+        "ai_d2l"
+      ]
+    },
+    {
+      "id": "ai.logistic_regression",
+      "label": "逻辑回归",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.classic_ml",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Logistic Regression"
+      ],
+      "source_refs": [
+        "ai_isl",
+        "ai_d2l"
+      ]
+    },
+    {
+      "id": "ai.decision_tree",
+      "label": "决策树",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.classic_ml",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Decision Tree"
+      ],
+      "source_refs": [
+        "ai_isl",
+        "ai_d2l"
+      ]
+    },
+    {
+      "id": "ai.random_forest",
+      "label": "随机森林",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.classic_ml",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Random Forest"
+      ],
+      "source_refs": [
+        "ai_isl",
+        "ai_d2l"
+      ]
+    },
+    {
+      "id": "ai.gbdt",
+      "label": "梯度提升树",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.classic_ml",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "GBDT",
+        "XGBoost"
+      ],
+      "source_refs": [
+        "ai_isl",
+        "ai_d2l"
+      ]
+    },
+    {
+      "id": "ai.svm",
+      "label": "支持向量机",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.classic_ml",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "SVM"
+      ],
+      "source_refs": [
+        "ai_isl",
+        "ai_d2l"
+      ]
+    },
+    {
+      "id": "ai.kernel_method",
+      "label": "核方法",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.classic_ml",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Kernel Method"
+      ],
+      "source_refs": [
+        "ai_isl",
+        "ai_d2l"
+      ]
+    },
+    {
+      "id": "ai.knn",
+      "label": "k 近邻",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.classic_ml",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "KNN"
+      ],
+      "source_refs": [
+        "ai_isl",
+        "ai_d2l"
+      ]
+    },
+    {
+      "id": "ai.naive_bayes",
+      "label": "朴素贝叶斯",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.classic_ml",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Naive Bayes"
+      ],
+      "source_refs": [
+        "ai_isl",
+        "ai_d2l"
+      ]
+    },
+    {
+      "id": "ai.kmeans",
+      "label": "K-means 聚类",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.classic_ml",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "K-means"
+      ],
+      "source_refs": [
+        "ai_isl",
+        "ai_d2l"
+      ]
+    },
+    {
+      "id": "ai.hierarchical_clustering",
+      "label": "层次聚类",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.classic_ml",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Hierarchical Clustering"
+      ],
+      "source_refs": [
+        "ai_isl",
+        "ai_d2l"
+      ]
+    },
+    {
+      "id": "ai.dbscan",
+      "label": "DBSCAN",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.classic_ml",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "密度聚类"
+      ],
+      "source_refs": [
+        "ai_isl",
+        "ai_d2l"
+      ]
+    },
+    {
+      "id": "ai.pca_dim",
+      "label": "PCA 降维",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.classic_ml",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "主成分分析"
+      ],
+      "source_refs": [
+        "ai_isl",
+        "ai_d2l"
+      ]
+    },
+    {
+      "id": "ai.ensemble",
+      "label": "集成学习",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.classic_ml",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Ensemble Learning"
+      ],
+      "source_refs": [
+        "ai_isl",
+        "ai_d2l"
+      ]
+    },
+    {
+      "id": "ai.deep",
+      "label": "神经网络与深度学习",
+      "kind": "module",
+      "course": "ai",
+      "parent": "course.ai",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ai_d2l",
+        "ai_cs231n"
+      ]
+    },
+    {
+      "id": "ai.neuron",
+      "label": "神经元",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.deep",
+      "origin": "refined",
+      "original_labels": [
+        "1.神经元和神经网络"
+      ],
+      "aliases": [
+        "Neuron"
+      ],
+      "source_refs": [
+        "ai_d2l",
+        "ai_cs231n"
+      ]
+    },
+    {
+      "id": "ai.perceptron",
+      "label": "感知机",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.deep",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Perceptron"
+      ],
+      "source_refs": [
+        "ai_d2l",
+        "ai_cs231n"
+      ]
+    },
+    {
+      "id": "ai.mlp",
+      "label": "多层感知机",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.deep",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "MLP"
+      ],
+      "source_refs": [
+        "ai_d2l",
+        "ai_cs231n"
+      ]
+    },
+    {
+      "id": "ai.activation",
+      "label": "激活函数",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.deep",
+      "origin": "refined",
+      "original_labels": [
+        "3.非线性激活函数"
+      ],
+      "aliases": [
+        "Activation"
+      ],
+      "source_refs": [
+        "ai_d2l",
+        "ai_cs231n"
+      ]
+    },
+    {
+      "id": "ai.loss",
+      "label": "损失函数",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.deep",
+      "origin": "refined",
+      "original_labels": [
+        "5.损失函数"
+      ],
+      "aliases": [
+        "Loss Function"
+      ],
+      "source_refs": [
+        "ai_d2l",
+        "ai_cs231n"
+      ]
+    },
+    {
+      "id": "ai.backprop",
+      "label": "反向传播",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.deep",
+      "origin": "refined",
+      "original_labels": [
+        "反向传播",
+        "2.反向传播"
+      ],
+      "aliases": [
+        "Backpropagation"
+      ],
+      "source_refs": [
+        "ai_d2l",
+        "ai_cs231n"
+      ]
+    },
+    {
+      "id": "ai.backprop_detail",
+      "label": "反向传播计算",
+      "kind": "detail",
+      "course": "ai",
+      "parent": "ai.backprop",
+      "origin": "refined",
+      "original_labels": [
+        "反向传播"
+      ],
+      "aliases": [
+        "链式法则"
+      ],
+      "source_refs": [
+        "ai_d2l",
+        "ai_cs231n"
+      ]
+    },
+    {
+      "id": "ai.gradient_descent",
+      "label": "梯度下降",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.deep",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Gradient Descent"
+      ],
+      "source_refs": [
+        "ai_d2l",
+        "ai_cs231n"
+      ]
+    },
+    {
+      "id": "ai.optimizer",
+      "label": "优化器",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.deep",
+      "origin": "refined",
+      "original_labels": [
+        "2.优化方法"
+      ],
+      "aliases": [
+        "SGD",
+        "Adam"
+      ],
+      "source_refs": [
+        "ai_d2l",
+        "ai_cs231n"
+      ]
+    },
+    {
+      "id": "ai.dropout",
+      "label": "Dropout 与正则化",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.deep",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Dropout"
+      ],
+      "source_refs": [
+        "ai_d2l",
+        "ai_cs231n"
+      ]
+    },
+    {
+      "id": "ai.cnn",
+      "label": "卷积神经网络",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.deep",
+      "origin": "refined",
+      "original_labels": [
+        "1.卷积神经网络"
+      ],
+      "aliases": [
+        "CNN"
+      ],
+      "source_refs": [
+        "ai_d2l",
+        "ai_cs231n"
+      ]
+    },
+    {
+      "id": "ai.conv_pool",
+      "label": "卷积与池化",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.deep",
+      "origin": "refined",
+      "original_labels": [
+        "3.卷积运算",
+        "4.池化"
+      ],
+      "aliases": [
+        "Pooling"
+      ],
+      "source_refs": [
+        "ai_d2l",
+        "ai_cs231n"
+      ]
+    },
+    {
+      "id": "ai.rnn",
+      "label": "循环神经网络",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.deep",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "RNN"
+      ],
+      "source_refs": [
+        "ai_d2l",
+        "ai_cs231n"
+      ]
+    },
+    {
+      "id": "ai.lstm",
+      "label": "LSTM 与 GRU",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.deep",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "LSTM",
+        "GRU"
+      ],
+      "source_refs": [
+        "ai_d2l",
+        "ai_cs231n"
+      ]
+    },
+    {
+      "id": "ai.attention",
+      "label": "注意力机制",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.deep",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Attention"
+      ],
+      "source_refs": [
+        "ai_d2l",
+        "ai_cs231n"
+      ]
+    },
+    {
+      "id": "ai.transformer",
+      "label": "Transformer",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.deep",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Transformer"
+      ],
+      "source_refs": [
+        "ai_d2l",
+        "ai_cs231n"
+      ]
+    },
+    {
+      "id": "ai.transformer_detail",
+      "label": "Transformer 结构",
+      "kind": "detail",
+      "course": "ai",
+      "parent": "ai.transformer",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "自注意力",
+        "多头注意力"
+      ],
+      "source_refs": [
+        "ai_d2l",
+        "ai_cs231n"
+      ]
+    },
+    {
+      "id": "ai.natural_language",
+      "label": "自然语言处理技术",
+      "kind": "module",
+      "course": "ai",
+      "parent": "course.ai",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ai_slp",
+        "ai_d2l"
+      ]
+    },
+    {
+      "id": "ai.nlp",
+      "label": "自然语言处理",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.natural_language",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "NLP"
+      ],
+      "source_refs": [
+        "ai_slp",
+        "ai_d2l"
+      ]
+    },
+    {
+      "id": "ai.tokenization",
+      "label": "分词",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.natural_language",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Tokenization"
+      ],
+      "source_refs": [
+        "ai_slp",
+        "ai_d2l"
+      ]
+    },
+    {
+      "id": "ai.pos_tagging",
+      "label": "词性标注",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.natural_language",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "POS Tagging"
+      ],
+      "source_refs": [
+        "ai_slp",
+        "ai_d2l"
+      ]
+    },
+    {
+      "id": "ai.parsing",
+      "label": "句法分析",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.natural_language",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ai_slp",
+        "ai_d2l"
+      ]
+    },
+    {
+      "id": "ai.semantic_analysis",
+      "label": "语义理解",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.natural_language",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Semantic Analysis"
+      ],
+      "source_refs": [
+        "ai_slp",
+        "ai_d2l"
+      ]
+    },
+    {
+      "id": "ai.word_embedding",
+      "label": "词向量",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.natural_language",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Word Embedding",
+        "Word2Vec"
+      ],
+      "source_refs": [
+        "ai_slp",
+        "ai_d2l"
+      ]
+    },
+    {
+      "id": "ai.language_model",
+      "label": "语言模型",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.natural_language",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Language Model"
+      ],
+      "source_refs": [
+        "ai_slp",
+        "ai_d2l"
+      ]
+    },
+    {
+      "id": "ai.sequence_labeling",
+      "label": "序列标注",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.natural_language",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Sequence Labeling"
+      ],
+      "source_refs": [
+        "ai_slp",
+        "ai_d2l"
+      ]
+    },
+    {
+      "id": "ai.machine_translation",
+      "label": "机器翻译",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.natural_language",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Machine Translation"
+      ],
+      "source_refs": [
+        "ai_slp",
+        "ai_d2l"
+      ]
+    },
+    {
+      "id": "ai.question_answering",
+      "label": "问答系统",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.natural_language",
+      "origin": "refined",
+      "original_labels": [
+        "9.问答系统"
+      ],
+      "aliases": [
+        "QA"
+      ],
+      "source_refs": [
+        "ai_slp",
+        "ai_d2l"
+      ]
+    },
+    {
+      "id": "ai.sentiment",
+      "label": "情感分析",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.natural_language",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Sentiment Analysis"
+      ],
+      "source_refs": [
+        "ai_slp",
+        "ai_d2l"
+      ]
+    },
+    {
+      "id": "ai.llm",
+      "label": "大语言模型",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.natural_language",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "LLM"
+      ],
+      "source_refs": [
+        "ai_slp",
+        "ai_d2l"
+      ]
+    },
+    {
+      "id": "ai.vision",
+      "label": "计算机视觉技术",
+      "kind": "module",
+      "course": "ai",
+      "parent": "course.ai",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ai_cs231n",
+        "ai_d2l"
+      ]
+    },
+    {
+      "id": "ai.computer_vision",
+      "label": "计算机视觉",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.vision",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Computer Vision"
+      ],
+      "source_refs": [
+        "ai_cs231n",
+        "ai_d2l"
+      ]
+    },
+    {
+      "id": "ai.image_representation",
+      "label": "图像表示",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.vision",
+      "origin": "refined",
+      "original_labels": [
+        "0.图像"
+      ],
+      "aliases": [
+        "像素",
+        "颜色空间"
+      ],
+      "source_refs": [
+        "ai_cs231n",
+        "ai_d2l"
+      ]
+    },
+    {
+      "id": "ai.image_classification",
+      "label": "图像分类",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.vision",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Image Classification"
+      ],
+      "source_refs": [
+        "ai_cs231n",
+        "ai_d2l"
+      ]
+    },
+    {
+      "id": "ai.object_detection",
+      "label": "目标检测",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.vision",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Object Detection"
+      ],
+      "source_refs": [
+        "ai_cs231n",
+        "ai_d2l"
+      ]
+    },
+    {
+      "id": "ai.semantic_segmentation",
+      "label": "语义分割",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.vision",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Semantic Segmentation"
+      ],
+      "source_refs": [
+        "ai_cs231n",
+        "ai_d2l"
+      ]
+    },
+    {
+      "id": "ai.instance_segmentation",
+      "label": "实例分割",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.vision",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Instance Segmentation"
+      ],
+      "source_refs": [
+        "ai_cs231n",
+        "ai_d2l"
+      ]
+    },
+    {
+      "id": "ai.face_recognition",
+      "label": "人脸识别",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.vision",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Face Recognition"
+      ],
+      "source_refs": [
+        "ai_cs231n",
+        "ai_d2l"
+      ]
+    },
+    {
+      "id": "ai.ocr",
+      "label": "OCR",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.vision",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "光学字符识别"
+      ],
+      "source_refs": [
+        "ai_cs231n",
+        "ai_d2l"
+      ]
+    },
+    {
+      "id": "ai.video_understanding",
+      "label": "视频理解",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.vision",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Video Understanding"
+      ],
+      "source_refs": [
+        "ai_cs231n",
+        "ai_d2l"
+      ]
+    },
+    {
+      "id": "ai.three_d_vision",
+      "label": "三维视觉",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.vision",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "3D Vision"
+      ],
+      "source_refs": [
+        "ai_cs231n",
+        "ai_d2l"
+      ]
+    },
+    {
+      "id": "ai.speech_multimodal",
+      "label": "语音、多模态与生成",
+      "kind": "module",
+      "course": "ai",
+      "parent": "course.ai",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ai_d2l",
+        "ai_slp"
+      ]
+    },
+    {
+      "id": "ai.asr",
+      "label": "语音识别",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.speech_multimodal",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "ASR"
+      ],
+      "source_refs": [
+        "ai_d2l",
+        "ai_slp"
+      ]
+    },
+    {
+      "id": "ai.tts",
+      "label": "语音合成",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.speech_multimodal",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "TTS"
+      ],
+      "source_refs": [
+        "ai_d2l",
+        "ai_slp"
+      ]
+    },
+    {
+      "id": "ai.multimodal",
+      "label": "多模态学习",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.speech_multimodal",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Multimodal"
+      ],
+      "source_refs": [
+        "ai_d2l",
+        "ai_slp"
+      ]
+    },
+    {
+      "id": "ai.image_text_matching",
+      "label": "图文匹配",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.speech_multimodal",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Image-Text Matching"
+      ],
+      "source_refs": [
+        "ai_d2l",
+        "ai_slp"
+      ]
+    },
+    {
+      "id": "ai.generative_model",
+      "label": "生成模型",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.speech_multimodal",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Generative Model"
+      ],
+      "source_refs": [
+        "ai_d2l",
+        "ai_slp"
+      ]
+    },
+    {
+      "id": "ai.gan",
+      "label": "生成对抗网络",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.speech_multimodal",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "GAN"
+      ],
+      "source_refs": [
+        "ai_d2l",
+        "ai_slp"
+      ]
+    },
+    {
+      "id": "ai.diffusion",
+      "label": "扩散模型",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.speech_multimodal",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Diffusion"
+      ],
+      "source_refs": [
+        "ai_d2l",
+        "ai_slp"
+      ]
+    },
+    {
+      "id": "ai.autoencoder",
+      "label": "自编码器",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.speech_multimodal",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Autoencoder"
+      ],
+      "source_refs": [
+        "ai_d2l",
+        "ai_slp"
+      ]
+    },
+    {
+      "id": "ai.multimodal_llm",
+      "label": "多模态大模型",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.speech_multimodal",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "VLM"
+      ],
+      "source_refs": [
+        "ai_d2l",
+        "ai_slp"
+      ]
+    },
+    {
+      "id": "ai.rl",
+      "label": "规划、强化学习与多智能体",
+      "kind": "module",
+      "course": "ai",
+      "parent": "course.ai",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ai_sutton",
+        "ai_russell"
+      ]
+    },
+    {
+      "id": "ai.planning",
+      "label": "自动规划",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.rl",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Planning"
+      ],
+      "source_refs": [
+        "ai_sutton",
+        "ai_russell"
+      ]
+    },
+    {
+      "id": "ai.strips",
+      "label": "STRIPS 规划",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.rl",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "STRIPS"
+      ],
+      "source_refs": [
+        "ai_sutton",
+        "ai_russell"
+      ]
+    },
+    {
+      "id": "ai.mdp",
+      "label": "马尔可夫决策过程 MDP",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.rl",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "MDP"
+      ],
+      "source_refs": [
+        "ai_sutton",
+        "ai_russell"
+      ]
+    },
+    {
+      "id": "ai.value_iteration",
+      "label": "值迭代",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.rl",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Value Iteration"
+      ],
+      "source_refs": [
+        "ai_sutton",
+        "ai_russell"
+      ]
+    },
+    {
+      "id": "ai.policy_iteration",
+      "label": "策略迭代",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.rl",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Policy Iteration"
+      ],
+      "source_refs": [
+        "ai_sutton",
+        "ai_russell"
+      ]
+    },
+    {
+      "id": "ai.q_learning",
+      "label": "Q-learning",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.rl",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Q学习"
+      ],
+      "source_refs": [
+        "ai_sutton",
+        "ai_russell"
+      ]
+    },
+    {
+      "id": "ai.q_learning_detail",
+      "label": "Q-learning 更新",
+      "kind": "detail",
+      "course": "ai",
+      "parent": "ai.q_learning",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "时序差分"
+      ],
+      "source_refs": [
+        "ai_sutton",
+        "ai_russell"
+      ]
+    },
+    {
+      "id": "ai.dqn",
+      "label": "深度强化学习 DQN",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.rl",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "DQN"
+      ],
+      "source_refs": [
+        "ai_sutton",
+        "ai_russell"
+      ]
+    },
+    {
+      "id": "ai.policy_gradient",
+      "label": "策略梯度",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.rl",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Policy Gradient"
+      ],
+      "source_refs": [
+        "ai_sutton",
+        "ai_russell"
+      ]
+    },
+    {
+      "id": "ai.exploration",
+      "label": "探索与利用",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.rl",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Exploration-Exploitation"
+      ],
+      "source_refs": [
+        "ai_sutton",
+        "ai_russell"
+      ]
+    },
+    {
+      "id": "ai.multi_agent",
+      "label": "多智能体系统",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.rl",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Multi-Agent"
+      ],
+      "source_refs": [
+        "ai_sutton",
+        "ai_russell"
+      ]
+    },
+    {
+      "id": "ai.alphago",
+      "label": "AlphaGo/AlphaZero",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.rl",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "AlphaGo"
+      ],
+      "source_refs": [
+        "ai_sutton",
+        "ai_russell"
+      ]
+    },
+    {
+      "id": "ai.ethics",
+      "label": "AI 伦理、安全与治理",
+      "kind": "module",
+      "course": "ai",
+      "parent": "course.ai",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ai_oecd",
+        "ai_russell"
+      ]
+    },
+    {
+      "id": "ai.ai_ethics",
+      "label": "AI 伦理",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.ethics",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "AI Ethics"
+      ],
+      "source_refs": [
+        "ai_oecd",
+        "ai_russell"
+      ]
+    },
+    {
+      "id": "ai.bias",
+      "label": "算法偏见",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.ethics",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Bias"
+      ],
+      "source_refs": [
+        "ai_oecd",
+        "ai_russell"
+      ]
+    },
+    {
+      "id": "ai.fairness",
+      "label": "公平性",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.ethics",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Fairness"
+      ],
+      "source_refs": [
+        "ai_oecd",
+        "ai_russell"
+      ]
+    },
+    {
+      "id": "ai.explainability",
+      "label": "可解释性",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.ethics",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Explainability",
+        "XAI"
+      ],
+      "source_refs": [
+        "ai_oecd",
+        "ai_russell"
+      ]
+    },
+    {
+      "id": "ai.adversarial",
+      "label": "对抗攻击",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.ethics",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Adversarial Attack"
+      ],
+      "source_refs": [
+        "ai_oecd",
+        "ai_russell"
+      ]
+    },
+    {
+      "id": "ai.ai_security",
+      "label": "AI 安全与对齐",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.ethics",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "AI Safety"
+      ],
+      "source_refs": [
+        "ai_oecd",
+        "ai_russell"
+      ]
+    },
+    {
+      "id": "ai.alignment",
+      "label": "对齐",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.ethics",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Alignment"
+      ],
+      "source_refs": [
+        "ai_oecd",
+        "ai_russell"
+      ]
+    },
+    {
+      "id": "ai.privacy",
+      "label": "AI 隐私",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.ethics",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "ai_oecd",
+        "ai_russell"
+      ]
+    },
+    {
+      "id": "ai.governance",
+      "label": "AI 治理",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.ethics",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "AI Governance"
+      ],
+      "source_refs": [
+        "ai_oecd",
+        "ai_russell"
+      ]
+    },
+    {
+      "id": "ai.content_authenticity",
+      "label": "生成内容标识",
+      "kind": "concept",
+      "course": "ai",
+      "parent": "ai.ethics",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Content Authenticity"
+      ],
+      "source_refs": [
+        "ai_oecd",
+        "ai_russell"
+      ]
+    }
+  ],
+  "summary": {
+    "course": {
+      "id": "ai",
+      "label": "人工智能",
+      "domain": "software",
+      "color_dark": "#8fb8c9",
+      "color_light": "#3f6478"
+    },
+    "modules": 12,
+    "knowledge_points": 142,
+    "details": 4,
+    "from_svg": 42,
+    "added": 100,
+    "per_module": [
+      {
+        "module": "ai.intro",
+        "label": "AI 概述与智能体",
+        "points": 10
+      },
+      {
+        "module": "ai.search",
+        "label": "搜索与博弈",
+        "points": 15
+      },
+      {
+        "module": "ai.knowledge",
+        "label": "知识表示与推理",
+        "points": 12
+      },
+      {
+        "module": "ai.uncertain_reasoning",
+        "label": "不确定性推理",
+        "points": 9
+      },
+      {
+        "module": "ai.ml",
+        "label": "机器学习基础",
+        "points": 12
+      },
+      {
+        "module": "ai.classic_ml",
+        "label": "经典机器学习",
+        "points": 14
+      },
+      {
+        "module": "ai.deep",
+        "label": "神经网络与深度学习",
+        "points": 17
+      },
+      {
+        "module": "ai.natural_language",
+        "label": "自然语言处理技术",
+        "points": 12
+      },
+      {
+        "module": "ai.vision",
+        "label": "计算机视觉技术",
+        "points": 10
+      },
+      {
+        "module": "ai.speech_multimodal",
+        "label": "语音、多模态与生成",
+        "points": 9
+      },
+      {
+        "module": "ai.rl",
+        "label": "规划、强化学习与多智能体",
+        "points": 12
+      },
+      {
+        "module": "ai.ethics",
+        "label": "AI 伦理、安全与治理",
+        "points": 10
+      }
+    ],
+    "errors": []
+  }
+}

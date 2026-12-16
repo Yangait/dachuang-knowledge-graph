@@ -1,0 +1,1941 @@
+{
+  "note": "数据挖掘知识点草案：只含课程、模块与知识点节点，不含关系；确认后再合并进 data/knowledge-graph.json。",
+  "course": {
+    "id": "mining",
+    "label": "数据挖掘",
+    "domain": "software",
+    "color_dark": "#c98bb8",
+    "color_light": "#7a4a6a"
+  },
+  "sources": [
+    {
+      "id": "mining_han",
+      "title": "Data Mining: Concepts and Techniques（Han et al.）",
+      "url": "https://www.elsevier.com/books/data-mining/han/9780128117606",
+      "note": "预处理、关联、分类、聚类与异常检测。"
+    },
+    {
+      "id": "mining_mmds",
+      "title": "Mining of Massive Datasets",
+      "url": "http://www.mmds.org/",
+      "note": "频繁项集、相似度、链接分析与大规模挖掘。"
+    },
+    {
+      "id": "mining_isl",
+      "title": "Introduction to Statistical Learning",
+      "url": "https://www.statlearning.com/",
+      "note": "分类、回归、集成与评估。"
+    },
+    {
+      "id": "mining_sklearn",
+      "title": "scikit-learn User Guide",
+      "url": "https://scikit-learn.org/stable/user_guide.html",
+      "note": "聚类、分类、异常检测与模型评估。"
+    },
+    {
+      "id": "mining_dmbook",
+      "title": "数据挖掘导论（Introduction to Data Mining）",
+      "url": "https://www-users.cs.umn.edu/~kumar001/dmbook/index.php",
+      "note": "相似度、分类、聚类与关联。"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "mining.intro",
+      "label": "数据挖掘与知识发现",
+      "kind": "module",
+      "course": "mining",
+      "parent": "course.mining",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "mining_han",
+        "mining_mmds"
+      ]
+    },
+    {
+      "id": "mining.data_mining",
+      "label": "数据挖掘",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.intro",
+      "origin": "refined",
+      "original_labels": [
+        "数据挖掘"
+      ],
+      "aliases": [
+        "Data Mining"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_mmds"
+      ]
+    },
+    {
+      "id": "mining.kdd",
+      "label": "知识发现过程 KDD",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.intro",
+      "origin": "refined",
+      "original_labels": [
+        "知识发现的过程"
+      ],
+      "aliases": [
+        "KDD"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_mmds"
+      ]
+    },
+    {
+      "id": "mining.data_types",
+      "label": "数据类型",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.intro",
+      "origin": "refined",
+      "original_labels": [
+        "数据类型"
+      ],
+      "aliases": [
+        "结构化数据",
+        "事务数据"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_mmds"
+      ]
+    },
+    {
+      "id": "mining.mining_tasks",
+      "label": "挖掘任务",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.intro",
+      "origin": "refined",
+      "original_labels": [
+        "关联",
+        "聚类"
+      ],
+      "aliases": [
+        "分类",
+        "聚类",
+        "关联"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_mmds"
+      ]
+    },
+    {
+      "id": "mining.knowledge",
+      "label": "模式与知识",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.intro",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Pattern",
+        "Knowledge"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_mmds"
+      ]
+    },
+    {
+      "id": "mining.pattern",
+      "label": "频繁模式",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.intro",
+      "origin": "retained",
+      "original_labels": [
+        "频繁模式"
+      ],
+      "aliases": [
+        "Frequent Pattern"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_mmds"
+      ]
+    },
+    {
+      "id": "mining.learning_paradigms",
+      "label": "监督与无监督",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.intro",
+      "origin": "refined",
+      "original_labels": [
+        "监督式学习",
+        "无监督式学习"
+      ],
+      "aliases": [
+        "Supervised",
+        "Unsupervised"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_mmds"
+      ]
+    },
+    {
+      "id": "mining.applications",
+      "label": "数据挖掘应用",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.intro",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "mining_han",
+        "mining_mmds"
+      ]
+    },
+    {
+      "id": "mining.mining_ethics",
+      "label": "数据挖掘伦理",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.intro",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "隐私",
+        "公平"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_mmds"
+      ]
+    },
+    {
+      "id": "mining.preprocess",
+      "label": "数据与预处理",
+      "kind": "module",
+      "course": "mining",
+      "parent": "course.mining",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "mining_han",
+        "mining_dmbook"
+      ]
+    },
+    {
+      "id": "mining.data_quality",
+      "label": "数据质量",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.preprocess",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "缺失",
+        "不一致"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_dmbook"
+      ]
+    },
+    {
+      "id": "mining.cleaning",
+      "label": "数据清洗",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.preprocess",
+      "origin": "refined",
+      "original_labels": [
+        "数据清理"
+      ],
+      "aliases": [
+        "Data Cleaning"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_dmbook"
+      ]
+    },
+    {
+      "id": "mining.missing_values",
+      "label": "缺失值处理",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.preprocess",
+      "origin": "refined",
+      "original_labels": [
+        "缺失值的处理"
+      ],
+      "aliases": [
+        "Missing Values"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_dmbook"
+      ]
+    },
+    {
+      "id": "mining.noise",
+      "label": "噪声与离群点",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.preprocess",
+      "origin": "refined",
+      "original_labels": [
+        "噪声数据"
+      ],
+      "aliases": [
+        "Noise"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_dmbook"
+      ]
+    },
+    {
+      "id": "mining.integration",
+      "label": "数据集成",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.preprocess",
+      "origin": "refined",
+      "original_labels": [
+        "数据集成"
+      ],
+      "aliases": [
+        "Data Integration"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_dmbook"
+      ]
+    },
+    {
+      "id": "mining.transformation",
+      "label": "数据变换",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.preprocess",
+      "origin": "refined",
+      "original_labels": [
+        "数据变换"
+      ],
+      "aliases": [
+        "Data Transformation"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_dmbook"
+      ]
+    },
+    {
+      "id": "mining.normalization",
+      "label": "数据规范化",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.preprocess",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Min-Max",
+        "Z-Score"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_dmbook"
+      ]
+    },
+    {
+      "id": "mining.discretization",
+      "label": "数据离散化",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.preprocess",
+      "origin": "refined",
+      "original_labels": [
+        "离散化"
+      ],
+      "aliases": [
+        "Discretization"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_dmbook"
+      ]
+    },
+    {
+      "id": "mining.reduction",
+      "label": "数据归约",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.preprocess",
+      "origin": "refined",
+      "original_labels": [
+        "数据归约"
+      ],
+      "aliases": [
+        "Data Reduction"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_dmbook"
+      ]
+    },
+    {
+      "id": "mining.feature_selection",
+      "label": "特征选择",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.preprocess",
+      "origin": "refined",
+      "original_labels": [
+        "属性子集选择"
+      ],
+      "aliases": [
+        "Feature Selection"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_dmbook"
+      ]
+    },
+    {
+      "id": "mining.sampling",
+      "label": "抽样",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.preprocess",
+      "origin": "refined",
+      "original_labels": [
+        "抽样"
+      ],
+      "aliases": [
+        "Sampling"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_dmbook"
+      ]
+    },
+    {
+      "id": "mining.data_matrix",
+      "label": "数据矩阵与相异度矩阵",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.preprocess",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Data Matrix"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_dmbook"
+      ]
+    },
+    {
+      "id": "mining.explore",
+      "label": "数据探索与相似度",
+      "kind": "module",
+      "course": "mining",
+      "parent": "course.mining",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "mining_dmbook",
+        "mining_mmds"
+      ]
+    },
+    {
+      "id": "mining.descriptive_stats",
+      "label": "描述性统计",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.explore",
+      "origin": "refined",
+      "original_labels": [
+        "中心趋势度量"
+      ],
+      "aliases": [
+        "中位数"
+      ],
+      "source_refs": [
+        "mining_dmbook",
+        "mining_mmds"
+      ]
+    },
+    {
+      "id": "mining.histogram",
+      "label": "数据直方图",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.explore",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "mining_dmbook",
+        "mining_mmds"
+      ]
+    },
+    {
+      "id": "mining.boxplot",
+      "label": "箱线图",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.explore",
+      "origin": "retained",
+      "original_labels": [
+        "箱线图"
+      ],
+      "aliases": [
+        "Boxplot"
+      ],
+      "source_refs": [
+        "mining_dmbook",
+        "mining_mmds"
+      ]
+    },
+    {
+      "id": "mining.scatter",
+      "label": "散点图",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.explore",
+      "origin": "retained",
+      "original_labels": [
+        "散点图"
+      ],
+      "aliases": [
+        "Scatter Plot"
+      ],
+      "source_refs": [
+        "mining_dmbook",
+        "mining_mmds"
+      ]
+    },
+    {
+      "id": "mining.correlation",
+      "label": "相关性分析",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.explore",
+      "origin": "refined",
+      "original_labels": [
+        "相关性分析"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "mining_dmbook",
+        "mining_mmds"
+      ]
+    },
+    {
+      "id": "mining.similarity",
+      "label": "相似度与相异度",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.explore",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Similarity",
+        "Dissimilarity"
+      ],
+      "source_refs": [
+        "mining_dmbook",
+        "mining_mmds"
+      ]
+    },
+    {
+      "id": "mining.distance_metrics",
+      "label": "距离度量",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.explore",
+      "origin": "refined",
+      "original_labels": [
+        "欧几里得距离",
+        "曼哈顿距离"
+      ],
+      "aliases": [
+        "欧氏距离",
+        "曼哈顿距离"
+      ],
+      "source_refs": [
+        "mining_dmbook",
+        "mining_mmds"
+      ]
+    },
+    {
+      "id": "mining.proximity_matrix",
+      "label": "邻近度矩阵",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.explore",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Proximity Matrix"
+      ],
+      "source_refs": [
+        "mining_dmbook",
+        "mining_mmds"
+      ]
+    },
+    {
+      "id": "mining.data_visualization",
+      "label": "数据可视化",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.explore",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "mining_dmbook",
+        "mining_mmds"
+      ]
+    },
+    {
+      "id": "mining.data_exploration",
+      "label": "数据探索",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.explore",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "EDA"
+      ],
+      "source_refs": [
+        "mining_dmbook",
+        "mining_mmds"
+      ]
+    },
+    {
+      "id": "mining.association",
+      "label": "关联规则挖掘",
+      "kind": "module",
+      "course": "mining",
+      "parent": "course.mining",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "mining_han",
+        "mining_mmds"
+      ]
+    },
+    {
+      "id": "mining.association_rules",
+      "label": "关联规则",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.association",
+      "origin": "refined",
+      "original_labels": [
+        "关联规则"
+      ],
+      "aliases": [
+        "Association Rules"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_mmds"
+      ]
+    },
+    {
+      "id": "mining.itemset",
+      "label": "项集",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.association",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Itemset"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_mmds"
+      ]
+    },
+    {
+      "id": "mining.support_confidence",
+      "label": "支持度与置信度",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.association",
+      "origin": "refined",
+      "original_labels": [
+        "支持度",
+        "置信度"
+      ],
+      "aliases": [
+        "Support",
+        "Confidence"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_mmds"
+      ]
+    },
+    {
+      "id": "mining.frequent_itemset",
+      "label": "频繁项集",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.association",
+      "origin": "refined",
+      "original_labels": [
+        "频繁项集"
+      ],
+      "aliases": [
+        "Frequent Itemset"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_mmds"
+      ]
+    },
+    {
+      "id": "mining.apriori",
+      "label": "Apriori 算法",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.association",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Apriori"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_mmds"
+      ]
+    },
+    {
+      "id": "mining.apriori_detail",
+      "label": "Apriori 剪枝步骤",
+      "kind": "detail",
+      "course": "mining",
+      "parent": "mining.apriori",
+      "origin": "refined",
+      "original_labels": [
+        "先验原理"
+      ],
+      "aliases": [
+        "先验原理"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_mmds"
+      ]
+    },
+    {
+      "id": "mining.fp_growth",
+      "label": "FP-growth",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.association",
+      "origin": "refined",
+      "original_labels": [
+        "FP-growth算法"
+      ],
+      "aliases": [
+        "FP-Tree"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_mmds"
+      ]
+    },
+    {
+      "id": "mining.candidate_generation",
+      "label": "候选集生成",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.association",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Candidate Generation"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_mmds"
+      ]
+    },
+    {
+      "id": "mining.rule_generation",
+      "label": "规则生成",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.association",
+      "origin": "refined",
+      "original_labels": [
+        "关联规则的生成"
+      ],
+      "aliases": [
+        "Rule Generation"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_mmds"
+      ]
+    },
+    {
+      "id": "mining.lift",
+      "label": "提升度",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.association",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Lift"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_mmds"
+      ]
+    },
+    {
+      "id": "mining.sequential_patterns",
+      "label": "序列模式",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.association",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Sequential Pattern"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_mmds"
+      ]
+    },
+    {
+      "id": "mining.classify",
+      "label": "分类与评估",
+      "kind": "module",
+      "course": "mining",
+      "parent": "course.mining",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "mining_han",
+        "mining_isl"
+      ]
+    },
+    {
+      "id": "mining.classification",
+      "label": "分类",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.classify",
+      "origin": "refined",
+      "original_labels": [
+        "分类"
+      ],
+      "aliases": [
+        "Classification"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_isl"
+      ]
+    },
+    {
+      "id": "mining.decision_tree",
+      "label": "决策树分类",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.classify",
+      "origin": "refined",
+      "original_labels": [
+        "决策树归纳"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "mining_han",
+        "mining_isl"
+      ]
+    },
+    {
+      "id": "mining.id3_c45",
+      "label": "ID3/C4.5",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.classify",
+      "origin": "refined",
+      "original_labels": [
+        "ID3",
+        "C4.5"
+      ],
+      "aliases": [
+        "ID3",
+        "C4.5"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_isl"
+      ]
+    },
+    {
+      "id": "mining.information_gain",
+      "label": "信息增益",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.classify",
+      "origin": "refined",
+      "original_labels": [
+        "信息增益"
+      ],
+      "aliases": [
+        "Information Gain"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_isl"
+      ]
+    },
+    {
+      "id": "mining.pruning",
+      "label": "剪枝",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.classify",
+      "origin": "refined",
+      "original_labels": [
+        "剪枝"
+      ],
+      "aliases": [
+        "Pruning"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_isl"
+      ]
+    },
+    {
+      "id": "mining.naive_bayes",
+      "label": "朴素贝叶斯分类器",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.classify",
+      "origin": "refined",
+      "original_labels": [
+        "朴素贝叶斯分类"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "mining_han",
+        "mining_isl"
+      ]
+    },
+    {
+      "id": "mining.knn",
+      "label": "K 近邻分类",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.classify",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "mining_han",
+        "mining_isl"
+      ]
+    },
+    {
+      "id": "mining.neural_classifier",
+      "label": "神经网络分类",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.classify",
+      "origin": "refined",
+      "original_labels": [
+        "神经网络"
+      ],
+      "aliases": [
+        "Neural Network"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_isl"
+      ]
+    },
+    {
+      "id": "mining.svm",
+      "label": "支持向量机分类",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.classify",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "mining_han",
+        "mining_isl"
+      ]
+    },
+    {
+      "id": "mining.ensemble",
+      "label": "集成分类",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.classify",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "mining_han",
+        "mining_isl"
+      ]
+    },
+    {
+      "id": "mining.class_imbalance",
+      "label": "类别不平衡",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.classify",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Imbalanced Data"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_isl"
+      ]
+    },
+    {
+      "id": "mining.evaluation_metrics",
+      "label": "分类评估指标",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.classify",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Accuracy"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_isl"
+      ]
+    },
+    {
+      "id": "mining.cross_validation",
+      "label": "挖掘交叉验证",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.classify",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "mining_han",
+        "mining_isl"
+      ]
+    },
+    {
+      "id": "mining.roc_auc",
+      "label": "ROC 与 AUC",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.classify",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "ROC",
+        "AUC"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_isl"
+      ]
+    },
+    {
+      "id": "mining.regress",
+      "label": "回归与预测",
+      "kind": "module",
+      "course": "mining",
+      "parent": "course.mining",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "mining_isl",
+        "mining_han"
+      ]
+    },
+    {
+      "id": "mining.regression",
+      "label": "回归分析",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.regress",
+      "origin": "refined",
+      "original_labels": [
+        "回归"
+      ],
+      "aliases": [
+        "Regression"
+      ],
+      "source_refs": [
+        "mining_isl",
+        "mining_han"
+      ]
+    },
+    {
+      "id": "mining.linear_regression",
+      "label": "线性回归挖掘",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.regress",
+      "origin": "refined",
+      "original_labels": [
+        "一元线性回归"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "mining_isl",
+        "mining_han"
+      ]
+    },
+    {
+      "id": "mining.multiple_regression",
+      "label": "多元回归挖掘",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.regress",
+      "origin": "refined",
+      "original_labels": [
+        "多元线性回归"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "mining_isl",
+        "mining_han"
+      ]
+    },
+    {
+      "id": "mining.polynomial_regression",
+      "label": "多项式回归",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.regress",
+      "origin": "refined",
+      "original_labels": [
+        "多项式回归"
+      ],
+      "aliases": [
+        "Polynomial Regression"
+      ],
+      "source_refs": [
+        "mining_isl",
+        "mining_han"
+      ]
+    },
+    {
+      "id": "mining.logistic_regression",
+      "label": "逻辑回归分类",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.regress",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "mining_isl",
+        "mining_han"
+      ]
+    },
+    {
+      "id": "mining.least_squares",
+      "label": "最小二乘拟合",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.regress",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "mining_isl",
+        "mining_han"
+      ]
+    },
+    {
+      "id": "mining.goodness_of_fit",
+      "label": "拟合优度",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.regress",
+      "origin": "refined",
+      "original_labels": [
+        "拟合优度"
+      ],
+      "aliases": [
+        "R²"
+      ],
+      "source_refs": [
+        "mining_isl",
+        "mining_han"
+      ]
+    },
+    {
+      "id": "mining.residual_analysis",
+      "label": "残差分析",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.regress",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Residual"
+      ],
+      "source_refs": [
+        "mining_isl",
+        "mining_han"
+      ]
+    },
+    {
+      "id": "mining.prediction",
+      "label": "预测建模",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.regress",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "mining_isl",
+        "mining_han"
+      ]
+    },
+    {
+      "id": "mining.cluster",
+      "label": "聚类分析",
+      "kind": "module",
+      "course": "mining",
+      "parent": "course.mining",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "mining_han",
+        "mining_dmbook"
+      ]
+    },
+    {
+      "id": "mining.clustering",
+      "label": "聚类",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.cluster",
+      "origin": "refined",
+      "original_labels": [
+        "聚类"
+      ],
+      "aliases": [
+        "Clustering"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_dmbook"
+      ]
+    },
+    {
+      "id": "mining.cluster_distance",
+      "label": "聚类距离与相似度",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.cluster",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "相似度"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_dmbook"
+      ]
+    },
+    {
+      "id": "mining.kmeans",
+      "label": "K-means 聚类挖掘",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.cluster",
+      "origin": "refined",
+      "original_labels": [
+        "k-均值的聚类算法"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "mining_han",
+        "mining_dmbook"
+      ]
+    },
+    {
+      "id": "mining.kmeans_detail",
+      "label": "K-means 迭代步骤",
+      "kind": "detail",
+      "course": "mining",
+      "parent": "mining.kmeans",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "簇中心"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_dmbook"
+      ]
+    },
+    {
+      "id": "mining.kmedoids",
+      "label": "K-中心点",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.cluster",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "K-medoids"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_dmbook"
+      ]
+    },
+    {
+      "id": "mining.hierarchical",
+      "label": "层次聚类挖掘",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.cluster",
+      "origin": "refined",
+      "original_labels": [
+        "基于层次的聚类"
+      ],
+      "aliases": [],
+      "source_refs": [
+        "mining_han",
+        "mining_dmbook"
+      ]
+    },
+    {
+      "id": "mining.agglomerative",
+      "label": "凝聚层次聚类",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.cluster",
+      "origin": "refined",
+      "original_labels": [
+        "凝聚的层次聚类"
+      ],
+      "aliases": [
+        "AGNES"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_dmbook"
+      ]
+    },
+    {
+      "id": "mining.divisive",
+      "label": "分裂层次聚类",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.cluster",
+      "origin": "refined",
+      "original_labels": [
+        "分裂的层次聚类"
+      ],
+      "aliases": [
+        "DIANA"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_dmbook"
+      ]
+    },
+    {
+      "id": "mining.density_clustering",
+      "label": "密度聚类挖掘",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.cluster",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "mining_han",
+        "mining_dmbook"
+      ]
+    },
+    {
+      "id": "mining.dbscan",
+      "label": "DBSCAN 聚类",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.cluster",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "mining_han",
+        "mining_dmbook"
+      ]
+    },
+    {
+      "id": "mining.spectral",
+      "label": "谱聚类",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.cluster",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Spectral Clustering"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_dmbook"
+      ]
+    },
+    {
+      "id": "mining.cluster_evaluation",
+      "label": "聚类评估",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.cluster",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Silhouette"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_dmbook"
+      ]
+    },
+    {
+      "id": "mining.anomaly",
+      "label": "异常检测",
+      "kind": "module",
+      "course": "mining",
+      "parent": "course.mining",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "mining_han",
+        "mining_sklearn"
+      ]
+    },
+    {
+      "id": "mining.outlier",
+      "label": "离群点分析",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.anomaly",
+      "origin": "refined",
+      "original_labels": [
+        "离群点分析"
+      ],
+      "aliases": [
+        "Outlier"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_sklearn"
+      ]
+    },
+    {
+      "id": "mining.outlier_types",
+      "label": "离群点类型",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.anomaly",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "全局离群",
+        "局部离群"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_sklearn"
+      ]
+    },
+    {
+      "id": "mining.statistical_outlier",
+      "label": "统计方法",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.anomaly",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "3σ"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_sklearn"
+      ]
+    },
+    {
+      "id": "mining.distance_outlier",
+      "label": "基于距离的方法",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.anomaly",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Distance-based"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_sklearn"
+      ]
+    },
+    {
+      "id": "mining.density_outlier",
+      "label": "基于密度的方法",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.anomaly",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Density-based"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_sklearn"
+      ]
+    },
+    {
+      "id": "mining.lof",
+      "label": "LOF",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.anomaly",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Local Outlier Factor"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_sklearn"
+      ]
+    },
+    {
+      "id": "mining.isolation_forest",
+      "label": "孤立森林",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.anomaly",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Isolation Forest"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_sklearn"
+      ]
+    },
+    {
+      "id": "mining.one_class_svm",
+      "label": "One-Class SVM",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.anomaly",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "One-Class SVM"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_sklearn"
+      ]
+    },
+    {
+      "id": "mining.complex",
+      "label": "文本、图与复杂数据",
+      "kind": "module",
+      "course": "mining",
+      "parent": "course.mining",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "mining_mmds",
+        "mining_han"
+      ]
+    },
+    {
+      "id": "mining.text_mining",
+      "label": "文本挖掘",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.complex",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Text Mining"
+      ],
+      "source_refs": [
+        "mining_mmds",
+        "mining_han"
+      ]
+    },
+    {
+      "id": "mining.text_preprocessing",
+      "label": "文本挖掘预处理",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.complex",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "停用词"
+      ],
+      "source_refs": [
+        "mining_mmds",
+        "mining_han"
+      ]
+    },
+    {
+      "id": "mining.topic_model",
+      "label": "主题模型",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.complex",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "LDA"
+      ],
+      "source_refs": [
+        "mining_mmds",
+        "mining_han"
+      ]
+    },
+    {
+      "id": "mining.graph_mining",
+      "label": "图挖掘",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.complex",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Graph Mining"
+      ],
+      "source_refs": [
+        "mining_mmds",
+        "mining_han"
+      ]
+    },
+    {
+      "id": "mining.social_network",
+      "label": "社交网络分析",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.complex",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Social Network"
+      ],
+      "source_refs": [
+        "mining_mmds",
+        "mining_han"
+      ]
+    },
+    {
+      "id": "mining.link_analysis",
+      "label": "链接分析",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.complex",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "PageRank"
+      ],
+      "source_refs": [
+        "mining_mmds",
+        "mining_han"
+      ]
+    },
+    {
+      "id": "mining.recommender",
+      "label": "推荐系统",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.complex",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Recommender"
+      ],
+      "source_refs": [
+        "mining_mmds",
+        "mining_han"
+      ]
+    },
+    {
+      "id": "mining.time_series",
+      "label": "时间序列挖掘",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.complex",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Time Series"
+      ],
+      "source_refs": [
+        "mining_mmds",
+        "mining_han"
+      ]
+    },
+    {
+      "id": "mining.warehouse",
+      "label": "数据仓库、OLAP 与应用",
+      "kind": "module",
+      "course": "mining",
+      "parent": "course.mining",
+      "origin": "refined",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "mining_han",
+        "mining_mmds"
+      ]
+    },
+    {
+      "id": "mining.data_warehouse",
+      "label": "挖掘数据仓库",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.warehouse",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "mining_han",
+        "mining_mmds"
+      ]
+    },
+    {
+      "id": "mining.olap",
+      "label": "OLAP",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.warehouse",
+      "origin": "refined",
+      "original_labels": [
+        "联机分析处理"
+      ],
+      "aliases": [
+        "联机分析处理"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_mmds"
+      ]
+    },
+    {
+      "id": "mining.data_cube",
+      "label": "数据立方体",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.warehouse",
+      "origin": "retained",
+      "original_labels": [
+        "数据立方体"
+      ],
+      "aliases": [
+        "Data Cube"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_mmds"
+      ]
+    },
+    {
+      "id": "mining.etl",
+      "label": "数据仓库 ETL",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.warehouse",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "mining_han",
+        "mining_mmds"
+      ]
+    },
+    {
+      "id": "mining.star_snowflake",
+      "label": "星型/雪花模型",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.warehouse",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Star Schema"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_mmds"
+      ]
+    },
+    {
+      "id": "mining.business_intelligence",
+      "label": "商业智能",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.warehouse",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "BI"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_mmds"
+      ]
+    },
+    {
+      "id": "mining.mining_applications",
+      "label": "挖掘应用",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.warehouse",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "mining_han",
+        "mining_mmds"
+      ]
+    },
+    {
+      "id": "mining.privacy_preserving",
+      "label": "隐私保护挖掘",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.warehouse",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [],
+      "source_refs": [
+        "mining_han",
+        "mining_mmds"
+      ]
+    },
+    {
+      "id": "mining.model_deployment",
+      "label": "模型部署",
+      "kind": "concept",
+      "course": "mining",
+      "parent": "mining.warehouse",
+      "origin": "added",
+      "original_labels": [],
+      "aliases": [
+        "Model Deployment"
+      ],
+      "source_refs": [
+        "mining_han",
+        "mining_mmds"
+      ]
+    }
+  ],
+  "summary": {
+    "modules": 10,
+    "knowledge_points": 102,
+    "details": 2,
+    "from_svg": 46,
+    "added": 56,
+    "per_module": [
+      {
+        "module": "mining.intro",
+        "label": "数据挖掘与知识发现",
+        "points": 9
+      },
+      {
+        "module": "mining.preprocess",
+        "label": "数据与预处理",
+        "points": 12
+      },
+      {
+        "module": "mining.explore",
+        "label": "数据探索与相似度",
+        "points": 10
+      },
+      {
+        "module": "mining.association",
+        "label": "关联规则挖掘",
+        "points": 11
+      },
+      {
+        "module": "mining.classify",
+        "label": "分类与评估",
+        "points": 14
+      },
+      {
+        "module": "mining.regress",
+        "label": "回归与预测",
+        "points": 9
+      },
+      {
+        "module": "mining.cluster",
+        "label": "聚类分析",
+        "points": 12
+      },
+      {
+        "module": "mining.anomaly",
+        "label": "异常检测",
+        "points": 8
+      },
+      {
+        "module": "mining.complex",
+        "label": "文本、图与复杂数据",
+        "points": 8
+      },
+      {
+        "module": "mining.warehouse",
+        "label": "数据仓库、OLAP 与应用",
+        "points": 9
+      }
+    ],
+    "errors": []
+  }
+}
